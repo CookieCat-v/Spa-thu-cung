@@ -65,7 +65,13 @@ namespace QuanLy.Views
 
             }
         }
-       
+
+        private void BtnCustomerList_Click(object sender, RoutedEventArgs e)
+        {
+            // Thay MainContent bằng tên x:Name của ContentControl/Frame trong MainMenu.xaml
+            MainFrame.Content = new CustomerListView();
+        }
+
         private void Logout()
         {
             _windowService.ShowLoginWindow();

@@ -6,7 +6,8 @@ namespace QuanLy.Data
     {
         public DbSet<Appointment> Appointments { get; set; }
         public DbSet<Pet> Pets { get; set; }
-
+        public DbSet<Customer> Customers { get; set; }
+        public DbSet<User> Users { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlite("Data Source=petspa.db");

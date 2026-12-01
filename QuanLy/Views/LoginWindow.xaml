@@ -109,6 +109,17 @@
                             Command="{Binding GuestLoginCommand}"
                             Grid.Column="1"
                             Style="{StaticResource MaterialDesignRaisedButton}" Margin="160,10,50,238"/>
+                        
+                        <Button x:Name="BtnOpenRegister"
+                                Content="Create Customer Account"
+                                Click="BtnOpenRegister_Click"
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                Background="LightSeaGreen"
+                                BorderBrush="LightSeaGreen"
+                                Foreground="White"
+                                Style="{StaticResource MaterialDesignRaisedButton}"
+                                Margin="10,55,50,193"/>
                         <Image Source="https://www.shutterstock.com/image-vector/dog-pet-grooming-washing-logo-260nw-2516343051.jpg" Grid.RowSpan="4" Margin="0,-107,0,107"/>
                     </Grid>
                 </materialDesign:ColorZone>

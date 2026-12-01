@@ -65,9 +65,32 @@ namespace QuanLy.Migrations
                     b.ToTable("Appointments");
                 });
 
+            modelBuilder.Entity("QuanLy.Models.Customer", b =>
+                {
+                    b.Property<string>("CCCD")
+                        .HasMaxLength(12)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("CCCD");
+
+                    b.ToTable("Customers");
+                });
+
             modelBuilder.Entity("QuanLy.Models.Pet", b =>
                 {
                     b.Property<string>("PetId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CustomerCCCD")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OwnerName")
@@ -88,7 +111,42 @@ namespace QuanLy.Migrations
 
                     b.HasKey("PetId");
 
+                    b.HasIndex("CustomerCCCD");
+
                     b.ToTable("Pets");
+                });
+
+            modelBuilder.Entity("QuanLy.Models.User", b =>
+                {
+                    b.Property<string>("Username")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Username");
+
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("QuanLy.Models.Pet", b =>
+                {
+                    b.HasOne("QuanLy.Models.Customer", "Customer")
+                        .WithMany("Pets")
+                        .HasForeignKey("CustomerCCCD")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("QuanLy.Models.Customer", b =>
+                {
+                    b.Navigation("Pets");
                 });
 #pragma warning restore 612, 618
         }

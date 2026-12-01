@@ -1,13 +1,13 @@
-﻿using QuanLy.Models;
-using System;
+﻿using QuanLy.Data;
+using QuanLy.Models;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 
 namespace QuanLy.Services
 {
     public class Authentication
     {
-        private readonly List<User> _users = new()
+        private readonly List<User> _defaultUsers = new()
         {
             new User
             {
@@ -19,14 +19,23 @@ namespace QuanLy.Services
             {
                 Username = "customer01",
                 Password = "123",
-                Role = UserRole.Customer,
-
+                Role = UserRole.Customer
             }
         };
 
         public User? Login(string username, string password)
         {
-            return _users.FirstOrDefault(u =>
+            using (var context = new AppDbContext())
+            {
+                var dbUser = context.Users.FirstOrDefault(u =>
+                    u.Username == username &&
+                    u.Password == password);
+
+                if (dbUser != null)
+                    return dbUser;
+            }
+
+            return _defaultUsers.FirstOrDefault(u =>
                 u.Username == username &&
                 u.Password == password);
         }

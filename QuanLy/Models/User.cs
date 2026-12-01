@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace QuanLy.Models
 {
@@ -9,11 +7,12 @@ namespace QuanLy.Models
         Clerk,
         Customer
     }
+
     public class User
     {
+        [Key]
         public string Username { get; set; } = "";
         public string Password { get; set; } = "";
         public UserRole Role { get; set; }
-
     }
 }

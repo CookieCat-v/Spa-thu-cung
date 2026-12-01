@@ -81,9 +81,14 @@ namespace QuanLy
             services.AddTransient<AppointmentPage>();
             services.AddTransient<DashboardPage>();
             services.AddTransient<PetPage>();
+
+            services.AddTransient<CustomerRegisterViewModel>();
+            services.AddTransient<CustomerRegisterView>();
+
             _services = services.BuildServiceProvider();
             _services.GetRequiredService<ILogger<App>>()
             .LogInformation("Application started.");
+
 
             var loginWindow =
         _services.GetRequiredService<LoginWindow>();

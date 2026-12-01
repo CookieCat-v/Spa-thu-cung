@@ -131,6 +131,12 @@
                             Style="{StaticResource SidebarButtonStyle}"
                              Command="{Binding NavigationCommand}"
                             />
+                    <Button x:Name="BtnCustomerList"
+                            Content="Customer List"
+                        Tag="Customer List"
+                        Click="BtnCustomerList_Click"
+                        Style="{StaticResource SidebarButtonStyle}"/>
+
 
                     <!-- SERVICES -->
                   
