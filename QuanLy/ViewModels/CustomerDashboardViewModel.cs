@@ -27,19 +27,19 @@ namespace QuanLy.ViewModels
             get => _selectedAppointment;
             set
             {
-                if (_selectedAppointment!=null)
+              /*  if (_selectedAppointment!=null)
                     _selectedAppointment.PropertyChanged -= Appointement_PropertyChanged;
                 _selectedAppointment = value;
                 if (_selectedAppointment!=null)
                     _selectedAppointment.PropertyChanged += Appointement_PropertyChanged;
                 OnPropertyChanged();
-                BookAppointmentCommand.RaiseCanExecuteChanged();
+                BookAppointmentCommand.RaiseCanExecuteChanged();*/
             }
         }
 
         public CustomerDashboardViewModel(AppointmentService appointmentService, IWindowService windowService)
         {
-            _appointmentService = appointmentService;
+           /* _appointmentService = appointmentService;
             _windowService = windowService;
             BookAppointmentCommand = new RelayCommand
             (
@@ -50,7 +50,7 @@ namespace QuanLy.ViewModels
             LogOutCommand = new RelayCommand(
                 execute: _ => LogOut()
                 );
-            _selectedAppointment.PropertyChanged += Appointement_PropertyChanged;
+            _selectedAppointment.PropertyChanged += Appointement_PropertyChanged;*/
 
         }
         
@@ -68,22 +68,17 @@ namespace QuanLy.ViewModels
         }
         private void BookAppointment()
         {
-            var s = _selectedAppointment;
+          /*  var s = _selectedAppointment;
             var newAppointment = new Appointment
             {
-                PetName = s.PetName,
-                PetType = s.PetType,
-                CustomerName = s.CustomerName,
-                Phone = s.Phone,
-                Notes = s.Notes,
-                ServiceName = s.ServiceName,
+               
                 AppointmentDate = s.AppointmentDate,
-                Status = "Pending"
+                AppointmentStatus = "Pending"
 
             };
             _appointmentService.AddAppointment(newAppointment);
             Clear();
-            MessageBox.Show("Book successfully");
+            MessageBox.Show("Book successfully");*/
             
         }
         

@@ -38,11 +38,7 @@ namespace QuanLy
 
         protected override void OnStartup(StartupEventArgs e)
         {
-            using (var context = new AppDbContext())
-            {
-                context.Database.Migrate();
-              
-            }
+            
             var logDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
 
             Log.Logger = new LoggerConfiguration()
@@ -66,8 +62,13 @@ namespace QuanLy
 
             RegisteredGlobalExceptionHandler();
             services.AddSingleton<IWindowService, WindowService>();
+            Directory.CreateDirectory(
+     Path.GetDirectoryName(DatabaseConfig.DbPath)!);
 
-            services.AddSingleton<Authentication>();
+            services.AddDbContext<AppDbContext>(options =>
+                options.UseSqlite(DatabaseConfig.ConnectionString));
+            services.AddScoped<AuthenticationService>();
+            services.AddScoped<RegistrationService>();
             services.AddSingleton<AppointmentService>();
             //services.AddTransient<ValidatableViewModel>();
             services.AddTransient<CustomerDashboardViewModel>();

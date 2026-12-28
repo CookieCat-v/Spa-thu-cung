@@ -4,19 +4,27 @@ using System.Collections.Generic;
 using System.Text;
 using QuanLy.Data;
 using System.Windows;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 namespace QuanLy.Services
 {
     public class AppointmentService
     {
+        private AppDbContext _context;
+        public AppointmentService(AppDbContext context)
+        {
+            _context = context;
+        }
         public List<Appointment> GetAppointment()
         {
-            using var context = new AppDbContext();
-            return context.Appointments.ToList();
+           
+            return _context.Appointments.ToList();
         }
+      
 
         public void AddAppointment(Appointment appointment)
         {
-            using var context = new AppDbContext();
+           /* using var context = new AppDbContext();
 
             context.Appointments.Add(appointment);
             try
@@ -27,11 +35,11 @@ namespace QuanLy.Services
             {
                 MessageBox.Show("Error saving appointment");
                 return;
-            }
+            } */
         }
         public void DeleteAppointment(Appointment appointment)
         {
-            using var context = new AppDbContext();
+           /* using var context = new AppDbContext();
             if (appointment != null)
             {
                 context.Appointments.Remove(appointment);
@@ -44,11 +52,11 @@ namespace QuanLy.Services
                     MessageBox.Show("Error deleting appointment");
                     return;
                 }
-            }
+            }*/
         }
         public void UpdateAppointment(Appointment appointment)
         {
-            using var context = new AppDbContext();
+           /* using var context = new AppDbContext();
             var currAppointment = context.Appointments.FirstOrDefault(s => s.Id == appointment.Id);
             if (currAppointment == null)
             {
@@ -64,7 +72,7 @@ namespace QuanLy.Services
             {
                 MessageBox.Show("Error updating appointment");
                 return;
-            }
+            } */
         }
     }
 }

@@ -18,10 +18,13 @@ namespace QuanLy
     /// </summary>
     public partial class MainWindow : Window
     {
-        
-        public MainWindow(User user, IServiceProvider services,CustomerDashboardViewModel vm)
+        private readonly Customer _customer;
+        private readonly IServiceProvider _services;
+        public MainWindow(Customer customer, IServiceProvider services,CustomerDashboardViewModel vm)
         {
             InitializeComponent();
+            _customer = customer;
+            _services = services;
             DataContext = vm;
         }
 

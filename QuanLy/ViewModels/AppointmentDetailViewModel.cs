@@ -28,7 +28,7 @@ namespace QuanLy.ViewModels
            
 
             // Create a separate editable copy
-            _editedAppointment = new Appointment
+         /*   _editedAppointment = new Appointment
             {
                 Id = appointment.Id,
                 CustomerId = appointment.CustomerId,
@@ -43,7 +43,7 @@ namespace QuanLy.ViewModels
                 ServiceName = appointment.ServiceName,
                 AppointmentDate = appointment.AppointmentDate,
                 Notes = appointment.Notes
-            };
+            };*/
 
             SaveCommand = new RelayCommand(
                 _ => SaveChanges());
@@ -51,9 +51,9 @@ namespace QuanLy.ViewModels
             DeleteCommand = new RelayCommand(
                 _ => DeleteAppointment());
         }
-
+     
         // Customer information
-        public string CustomerName
+     /*   public string CustomerName
         {
             get => _editedAppointment.CustomerName;
             set
@@ -136,7 +136,7 @@ namespace QuanLy.ViewModels
                 _editedAppointment.Status = value;
                 OnPropertyChanged();
             }
-        }
+        } */
 
         // Commands
         public RelayCommand SaveCommand { get; }
@@ -144,7 +144,7 @@ namespace QuanLy.ViewModels
 
         private void SaveChanges()
         {
-            try
+          /*  try
             {
                 // Update database using the edited copy
                 _appointmentService.UpdateAppointment(
@@ -189,7 +189,7 @@ namespace QuanLy.ViewModels
                     "Error",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
-            }
+            } */
         }
 
         private void DeleteAppointment()

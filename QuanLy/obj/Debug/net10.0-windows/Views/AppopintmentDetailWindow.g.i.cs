@@ -55,7 +55,7 @@ namespace QuanLy.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/QuanLy;V1.0.0.0;component/views/appopintmentdetailwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/QuanLy;component/views/appopintmentdetailwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\AppopintmentDetailWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
