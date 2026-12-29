@@ -1,6 +1,8 @@
-﻿using QuanLy.Models;
+﻿using QuanLy.Commands;
+using QuanLy.Models;
 using QuanLy.Services;
 using QuanLy.Views;
+using QuanLy.Views.Pages;
 using Serilog;
 using System;
 using System.Collections.Generic;
@@ -14,46 +16,66 @@ namespace QuanLy.ViewModels
 {
     public class CustomerDashboardViewModel : INotifyPropertyChanged
     {
-        private Appointment _selectedAppointment = new Appointment();
+        private readonly int _customerId;
+        private BookingRequest _selectedBooking = new BookingRequest();
+        private readonly ServiceSelectionViewModel _serviceSelectionVM;
         private readonly IWindowService _windowService;
 
         
-        public RelayCommand BookAppointmentCommand { get; set; }
+        public AsyncRelayCommand BookAppointmentCommand { get; set; }
         public RelayCommand LogOutCommand { get; set; }
        
         private AppointmentService _appointmentService;
-        public Appointment SelectedAppointment
+        public BookingRequest SelectedBooking
         {
-            get => _selectedAppointment;
+            get => _selectedBooking;
             set
             {
-              /*  if (_selectedAppointment!=null)
-                    _selectedAppointment.PropertyChanged -= Appointement_PropertyChanged;
-                _selectedAppointment = value;
-                if (_selectedAppointment!=null)
-                    _selectedAppointment.PropertyChanged += Appointement_PropertyChanged;
+                if (_selectedBooking != null)
+                    _selectedBooking.PropertyChanged -= Booking_PropertyChanged;
+                _selectedBooking = value;
+                if (_selectedBooking != null)
+                    _selectedBooking.PropertyChanged += Booking_PropertyChanged;
                 OnPropertyChanged();
-                BookAppointmentCommand.RaiseCanExecuteChanged();*/
+                BookAppointmentCommand.RaiseCanExecuteChanged();
             }
         }
 
-        public CustomerDashboardViewModel(AppointmentService appointmentService, IWindowService windowService)
+        public CustomerDashboardViewModel(
+    int customerId,
+    AppointmentService appointmentService,
+    IWindowService windowService,
+    ServiceSelectionViewModel serviceSelectionVM)
         {
-           /* _appointmentService = appointmentService;
-            _windowService = windowService;
-            BookAppointmentCommand = new RelayCommand
-            (
-                execute: _ => BookAppointment(),
-               // canExecute: _ => true
-                canExecute: _ => _selectedAppointment != null && !string.IsNullOrWhiteSpace(_selectedAppointment.CustomerName) && !string.IsNullOrWhiteSpace(_selectedAppointment.Phone) && !string.IsNullOrWhiteSpace(_selectedAppointment.PetType) && !string.IsNullOrWhiteSpace(_selectedAppointment.ServiceName)
-                );
-            LogOutCommand = new RelayCommand(
-                execute: _ => LogOut()
-                );
-            _selectedAppointment.PropertyChanged += Appointement_PropertyChanged;*/
+            _customerId = customerId;
 
+            _appointmentService = appointmentService;
+            _serviceSelectionVM = serviceSelectionVM;
+            _windowService = windowService;
+
+            BookAppointmentCommand = new AsyncRelayCommand(
+                async () => await BookAppointment(),
+                CanBookAppointment);
+
+            LogOutCommand = new RelayCommand(execute: _ => LogOut());
+
+            _selectedBooking.PropertyChanged += Booking_PropertyChanged;
+            _serviceSelectionVM.PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(
+                    ServiceSelectionViewModel.HasSelectedServices))
+                {
+                    BookAppointmentCommand.RaiseCanExecuteChanged();
+                }
+            };
         }
-        
+        private bool CanBookAppointment()
+        {
+            return !string.IsNullOrWhiteSpace(_selectedBooking.CustomerName)
+                && !string.IsNullOrWhiteSpace(_selectedBooking.Phone)
+                && _selectedBooking.AppointmentDate != default
+                && _serviceSelectionVM.HasSelectedServices;
+        }
         private void LogOut()
         {
 
@@ -61,30 +83,38 @@ namespace QuanLy.ViewModels
 
 
         }
-        private void Appointement_PropertyChanged(object? sender,PropertyChangedEventArgs e)
+        private void Booking_PropertyChanged(object? sender,PropertyChangedEventArgs e)
         {
 
             BookAppointmentCommand.RaiseCanExecuteChanged();
         }
-        private void BookAppointment()
+        private async Task BookAppointment()
         {
-          /*  var s = _selectedAppointment;
-            var newAppointment = new Appointment
-            {
-               
-                AppointmentDate = s.AppointmentDate,
-                AppointmentStatus = "Pending"
+            if (!_serviceSelectionVM.ValidateSelection())
+                return;
 
+            var request = new BookingRequest
+            {
+                CustomerId = _customerId,
+
+                CustomerName = _selectedBooking.CustomerName,
+                Phone = _selectedBooking.Phone,
+                Email = _selectedBooking.Email,
+
+                AppointmentDate = _selectedBooking.AppointmentDate,
+                Notes = _selectedBooking.Notes,
+
+                ServiceIds = _serviceSelectionVM.SelectedServiceIds
             };
-            _appointmentService.AddAppointment(newAppointment);
+
+            await _appointmentService.AddAppointmentAsync(request);
+
             Clear();
-            MessageBox.Show("Book successfully");*/
-            
         }
-        
+
         private void Clear()
         {
-            SelectedAppointment = new Appointment();
+            SelectedBooking = new BookingRequest();
         }
         public event PropertyChangedEventHandler? PropertyChanged;
 

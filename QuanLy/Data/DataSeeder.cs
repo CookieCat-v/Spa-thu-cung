@@ -1,0 +1,34 @@
+﻿using Microsoft.EntityFrameworkCore;
+using QuanLy.Models;
+using QuanLy.Services;
+
+namespace QuanLy.Data
+{
+    public static class DataSeeder
+    {
+        public static async Task SeedEmployeeAsync(
+            AppDbContext context)
+        {
+            const string username = "clerk01";
+
+            // Kiểm tra tài khoản đã tồn tại chưa
+            bool exists = await context.Users
+                .AnyAsync(u => u.Username == username);
+
+            if (exists)
+                return;
+
+            var employee = new User
+            {
+                Username = username,
+                PasswordHash = PasswordHasher.HashPassword("12345678"),
+                Role = UserRole.Employee,
+                IsActive = true
+            };
+
+            context.Users.Add(employee);
+
+            await context.SaveChangesAsync();
+        }
+    }
+}

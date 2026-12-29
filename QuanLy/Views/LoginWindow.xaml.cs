@@ -78,6 +78,10 @@ namespace QuanLy.Views
 
         private void OpenCustomerDashboard(Customer customer)
         {
+            var currentCustomer =
+    _services.GetRequiredService<CurrentCustomer>();
+
+            currentCustomer.CustomerId = customer.CustomerId;
             var dashboard =
                 ActivatorUtilities.CreateInstance<MainWindow>(
                     _services, customer);

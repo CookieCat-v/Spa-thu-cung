@@ -20,22 +20,119 @@ namespace QuanLy.Services
            
             return _context.Appointments.ToList();
         }
-      
 
-        public void AddAppointment(Appointment appointment)
+
+        public async Task AddAppointmentAsync(BookingRequest request)
         {
-           /* using var context = new AppDbContext();
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync();
 
-            context.Appointments.Add(appointment);
             try
             {
-                context.SaveChanges();
+                // 1. Kiểm tra thông tin booking
+                if (string.IsNullOrWhiteSpace(request.CustomerName))
+                    throw new Exception("Vui lòng nhập tên khách hàng.");
+
+                if (string.IsNullOrWhiteSpace(request.Phone))
+                    throw new Exception("Vui lòng nhập số điện thoại.");
+
+                if (request.AppointmentDate == default)
+                    throw new Exception("Ngày đặt lịch không hợp lệ.");
+
+                // 2. Tìm Customer theo CustomerId hiện tại
+                Customer? customer = null;
+
+                if (request.CustomerId.HasValue)
+                {
+                    customer = await _context.Customers
+                        .FirstOrDefaultAsync(c =>
+                            c.CustomerId == request.CustomerId.Value);
+                }
+
+                // Nếu chưa có CustomerId hoặc ID không tồn tại,
+                // thử tìm theo số điện thoại
+                if (customer == null)
+                {
+                    customer = await _context.Customers
+                        .FirstOrDefaultAsync(c =>
+                            c.Phone == request.Phone.Trim());
+                }
+
+                // 3. Nếu Customer chưa tồn tại thì tạo mới
+                if (customer == null)
+                {
+                    customer = new Customer
+                    {
+                        FullName = request.CustomerName.Trim(),
+                        Phone = request.Phone.Trim(),
+                        Email = request.Email?.Trim()
+                    };
+
+                    _context.Customers.Add(customer);
+
+                    await _context.SaveChangesAsync();
+                }
+
+                // 4. Kiểm tra danh sách dịch vụ
+                var serviceIds = request.ServiceIds
+                    .Distinct()
+                    .ToList();
+
+                if (serviceIds.Count == 0)
+                    throw new Exception("Vui lòng chọn ít nhất một dịch vụ.");
+
+                var services = await _context.Services
+                    .Where(s =>
+                        serviceIds.Contains(s.ServiceId) &&
+                        s.IsActive)
+                    .ToListAsync();
+
+                if (services.Count != serviceIds.Count)
+                    throw new Exception("Một hoặc nhiều dịch vụ không hợp lệ.");
+
+                // 5. Tạo Appointment
+                var appointment = new Appointment
+                {
+                    CustomerId = customer.CustomerId,
+
+                    // Chưa chọn Pet
+                    PetId = null,
+
+                    // Lưu thông tin Customer tại thời điểm booking
+                    CustomerName = request.CustomerName.Trim(),
+                    Phone = request.Phone.Trim(),
+                    Email = request.Email?.Trim(),
+
+                    AppointmentDate = request.AppointmentDate,
+                    Status = "Pending",
+                    Notes = request.Notes,
+                    CreatedAt = DateTime.Now
+                };
+
+                // 6. Tạo AppointmentDetail cho từng dịch vụ
+                foreach (var service in services)
+                {
+                    appointment.Details.Add(new AppointmentDetail
+                    {
+                        ServiceId = service.ServiceId,
+                        Quantity = 1,
+                        UnitPrice = service.Price,
+                        EmployeeId = null,
+                        Notes = null
+                    });
+                }
+
+                _context.Appointments.Add(appointment);
+
+                await _context.SaveChangesAsync();
+
+                await transaction.CommitAsync();
             }
             catch
             {
-                MessageBox.Show("Error saving appointment");
-                return;
-            } */
+                await transaction.RollbackAsync();
+                throw;
+            }
         }
         public void DeleteAppointment(Appointment appointment)
         {

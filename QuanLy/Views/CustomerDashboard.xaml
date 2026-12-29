@@ -344,7 +344,7 @@
                                 <TextBox x:Name="PetNameTextBox"
                                          Style="{StaticResource MaterialDesignOutlinedTextBox}"
                                          ToolTip="Enter your pet's name"
-                                         Text="{Binding SelectedAppointment.PetName,UpdateSourceTrigger=PropertyChanged}"
+                                         Text="{Binding SelectedBooking.PetName,UpdateSourceTrigger=PropertyChanged}"
                                          Margin="0,0,0,15"/>
 
                                 <TextBlock Text="Pet Type"
@@ -355,27 +355,23 @@
                                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                                           ToolTip="Select pet type"
                                            SelectedValuePath="Content"
-                                          SelectedValue="{Binding SelectedAppointment.PetType,UpdateSourceTrigger=PropertyChanged}"
+                                          SelectedIndex="{Binding SelectedBooking.PetTypeId,UpdateSourceTrigger=PropertyChanged}"
                                           Margin="0,0,0,15">
                                     <ComboBoxItem Content="Dog"/>
                                     <ComboBoxItem Content="Cat"/>
                                     <ComboBoxItem Content="Other"/>
                                 </ComboBox>
 
-                                <TextBlock Text="Service"
+                                <TextBlock Text="Email"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,5"/>
 
-                                <ComboBox x:Name="ServiceComboBox"
-                                          Style="{StaticResource MaterialDesignOutlinedComboBox}"
-                                          SelectedValuePath="Content"
-                                          SelectedValue="{Binding SelectedAppointment.ServiceName,UpdateSourceTrigger=PropertyChanged}"
-                                          ToolTip="Select a service"
-                                          Margin="0,0,0,15">
-                                    <ComboBoxItem Content="Bath &amp; Cleaning"/>
-                                    <ComboBoxItem Content="Haircut &amp; Styling"/>
-                                    <ComboBoxItem Content="Nail &amp; Paw Care"/>
-                                </ComboBox>
+                                <TextBox x:Name="EmailTextBox"
+                                           Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                           ToolTip="Enter your pet's name"
+                                           Text="{Binding SelectedBooking.Email,UpdateSourceTrigger=PropertyChanged}"
+  Margin="0,0,0,15">
+                                </TextBox>
 
                             </StackPanel>
 
@@ -390,7 +386,7 @@
                                 <TextBox x:Name="CustomerNameTextBox"
                                          Style="{StaticResource MaterialDesignOutlinedTextBox}"
                                          ToolTip="Enter your name"
-                                         Text="{Binding SelectedAppointment.CustomerName,UpdateSourceTrigger=PropertyChanged}"
+                                         Text="{Binding SelectedBooking.CustomerName,UpdateSourceTrigger=PropertyChanged}"
                                          Margin="0,0,0,15"/>
 
                                 <TextBlock Text="Phone Number"
@@ -401,30 +397,34 @@
                                 <TextBox x:Name="PhoneTextBox"
                                          Style="{StaticResource MaterialDesignOutlinedTextBox}"
                                          ToolTip="Enter your phone number"
-                                          Text="{Binding SelectedAppointment.Phone,UpdateSourceTrigger=PropertyChanged}"
+                                          Text="{Binding SelectedBooking.Phone,UpdateSourceTrigger=PropertyChanged}"
                                          Margin="0,0,0,15"/>
 
                                 <TextBlock Text="Appointment Date"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,5"/>
 
-                                <DatePicker x:Name="AppointmentDatePicker"
-                                            Style="{StaticResource MaterialDesignOutlinedDatePicker}"
-                                            Text="{Binding SelectedAppointment.AppointmentDate,UpdateSourceTrigger=PropertyChanged}"
-                                            SelectedDateFormat="Long"
-                                            Margin="0,0,0,15"/>
+                                <DatePicker
+    x:Name="AppointmentDatePicker"
+    Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+    SelectedDate="{Binding SelectedBooking.AppointmentDate,
+                           Mode=TwoWay,
+                           UpdateSourceTrigger=PropertyChanged}"
+    SelectedDateFormat="Long"
+    Margin="0,0,0,15"/>
 
                             </StackPanel>
                         </Grid>
-
+                        <ContentControl
+                x:Name="ServiceSelectionContainer"/>
                         <TextBlock Text="Additional Notes"
                                    FontWeight="SemiBold"
                                    Margin="0,5,0,5"/>
-
+                        
                         <TextBox x:Name="NotesTextBox"
                                  Style="{StaticResource MaterialDesignOutlinedTextBox}"
                                  ToolTip="Special requests or information about your pet..."
-                                 Text="{Binding SelectedAppointment.Notes, UpdateSourceTrigger=PropertyChanged}"
+                                 Text="{Binding SelectedBooking.Notes, UpdateSourceTrigger=PropertyChanged}"
                                  AcceptsReturn="True"
                                  TextWrapping="Wrap"
                                  MinHeight="80"

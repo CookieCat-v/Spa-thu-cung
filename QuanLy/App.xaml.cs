@@ -2,9 +2,12 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using QuanLy.Data;
+using QuanLy.Data.Seeders;
+using QuanLy.Models;
 using QuanLy.Services;
 using QuanLy.ViewModels;
 using QuanLy.Views;
+using QuanLy.Views.Controls;
 using QuanLy.Views.Pages;
 using Serilog;
 using System.Configuration;
@@ -36,7 +39,7 @@ namespace QuanLy
         }
 
 
-        protected override void OnStartup(StartupEventArgs e)
+        protected override async void OnStartup(StartupEventArgs e)
         {
             
             var logDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Log");
@@ -71,7 +74,19 @@ namespace QuanLy
             services.AddScoped<RegistrationService>();
             services.AddSingleton<AppointmentService>();
             //services.AddTransient<ValidatableViewModel>();
-            services.AddTransient<CustomerDashboardViewModel>();
+            services.AddSingleton<CurrentCustomer>();
+            services.AddTransient<CustomerDashboardViewModel>(provider =>
+            {
+                var appointmentService =
+                    provider.GetRequiredService<AppointmentService>();
+                var windowService = provider.GetRequiredService<IWindowService>();
+
+                var vm = provider.GetRequiredService<ServiceSelectionViewModel>();
+                var customerId =
+       provider.GetRequiredService<CurrentCustomer>().CustomerId;
+                return new CustomerDashboardViewModel(customerId,
+                    appointmentService,windowService, vm);
+            });
             services.AddTransient<AppointmentDetailViewModel>();
             services.AddTransient<AppopintmentDetailWindow>();
             services.AddTransient<MainMenuViewModel>();
@@ -82,10 +97,31 @@ namespace QuanLy
             services.AddTransient<AppointmentPage>();
             services.AddTransient<DashboardPage>();
             services.AddTransient<PetPage>();
+            services.AddTransient<ServiceCatalogService>();
+            services.AddTransient<AppointmentService>();
+
+            services.AddSingleton<ServiceSelectionViewModel>();
+
+            services.AddTransient<ServiceSelectionView>(provider =>
+            {
+                var vm = provider.GetRequiredService<ServiceSelectionViewModel>();
+
+                return new ServiceSelectionView(vm);
+            });
             _services = services.BuildServiceProvider();
             _services.GetRequiredService<ILogger<App>>()
             .LogInformation("Application started.");
+            using (var scope = _services.CreateScope())
+            {
+                var db = scope.ServiceProvider
+                    .GetRequiredService<AppDbContext>();
 
+                // Áp dụng migration trước khi tạo tài khoản
+                await db.Database.MigrateAsync();
+                await ServiceCategorySeeder.SeedAsync(db);
+                await ServiceSeeder.SeedAsync(db);
+                await DataSeeder.SeedEmployeeAsync(db);
+            }
             var loginWindow =
         _services.GetRequiredService<LoginWindow>();
 

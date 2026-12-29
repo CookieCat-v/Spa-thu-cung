@@ -3,12 +3,8 @@
   "WorkspaceRootPath": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\customerdashboard.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\customerdashboard.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\viewmodels\\customerdashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:viewmodels\\customerdashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -17,6 +13,114 @@
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\customerdashboard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\customerdashboard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\bookingrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\bookingrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\customerdashboard.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\customerdashboard.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\appopintmentdetailwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\appopintmentdetailwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\services\\appointmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:services\\appointmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\pages\\dashboardpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\dashboardpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\pages\\dashboardpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\dashboardpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\viewmodels\\mainmenuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:viewmodels\\mainmenuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\mainmenu.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\mainmenu.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261229082934_AddCustomerSnapshotToAppointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20261229082934_AddCustomerSnapshotToAppointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\currentcustomer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\currentcustomer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\pet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\pet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\appointmentdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\appointmentdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\viewmodels\\serviceselectionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:viewmodels\\serviceselectionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\controls\\serviceselectionview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\controls\\serviceselectionview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\controls\\serviceselectionview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\controls\\serviceselectionview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\data\\seeders\\serviceseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:data\\seeders\\serviceseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\data\\seeders\\servicecategoryseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:data\\seeders\\servicecategoryseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\servicecategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\servicecategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\viewmodels\\serviceitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:viewmodels\\serviceitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\services\\servicecatalogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:services\\servicecatalogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\data\\dataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:data\\dataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\data\\appdbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -43,24 +147,8 @@
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:commands\\asyncrelaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228100841_AddUser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20261228100841_AddUser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228101107_AddUsersTable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20261228101107_AddUsersTable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\mainmenu.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\mainmenu.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -79,28 +167,8 @@
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:services\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\bookingrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\bookingrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\viewmodels\\appointmentdetailviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:viewmodels\\appointmentdetailviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\services\\appointmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:services\\appointmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228090921_AddAppointmentDetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20261228090921_AddAppointmentDetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\viewmodels\\customerdashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:viewmodels\\customerdashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\pages\\appointmentpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -111,32 +179,8 @@
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:services\\windowservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\appointmentdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\appointmentdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\pettype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\pettype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\pet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\pet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\servicecategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\servicecategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\migrations\\20261127102919_addcustomerandpetidtoappointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -149,22 +193,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\pages\\petpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\petpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\pages\\dashboardpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\dashboardpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\pages\\dashboardpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\dashboardpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\appopintmentdetailwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\appopintmentdetailwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\viewmodels\\mainmenuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:viewmodels\\mainmenuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\views\\mainmenu.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -208,6 +236,18 @@
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\migrations\\20261228100841_adduser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:migrations\\20261228100841_adduser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\migrations\\20261228101107_adduserstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:migrations\\20261228101107_adduserstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|d:\\study\\it008\\spa thu cung\\quanly\\migrations\\20261228090921_addappointmentdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:migrations\\20261228090921_addappointmentdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -217,7 +257,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -225,7 +265,33 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CustomerDashboardViewModel.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\CustomerDashboardViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\CustomerDashboardViewModel.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\CustomerDashboardViewModel.cs*",
+              "RelativeToolTip": "ViewModels\\CustomerDashboardViewModel.cs*",
+              "ViewState": "AgIAACwAAAAAAAAAAAAAAEUAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T08:56:02.146Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "BookingRequest.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\BookingRequest.cs",
+              "RelativeDocumentMoniker": "Models\\BookingRequest.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\BookingRequest.cs",
+              "RelativeToolTip": "Models\\BookingRequest.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAiwGAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T09:12:51.733Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "CustomerDashboard.xaml",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\CustomerDashboard.xaml",
               "RelativeDocumentMoniker": "Views\\CustomerDashboard.xaml",
@@ -237,39 +303,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "CustomerDashboard.xaml.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\CustomerDashboard.xaml.cs",
-              "RelativeDocumentMoniker": "Views\\CustomerDashboard.xaml.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\CustomerDashboard.xaml.cs*",
-              "RelativeToolTip": "Views\\CustomerDashboard.xaml.cs*",
-              "ViewState": "AgIAABcAAAAAAAAAAAAAABoAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-10T05:26:05.985Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "LoginWindow.xaml.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\LoginWindow.xaml.cs",
-              "RelativeDocumentMoniker": "Views\\LoginWindow.xaml.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\LoginWindow.xaml.cs",
-              "RelativeToolTip": "Views\\LoginWindow.xaml.cs",
-              "ViewState": "AgIAADsAAAAAAAAAAAAuwFsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-12T04:03:14.758Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
               "Title": "App.xaml.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\App.xaml.cs",
               "RelativeDocumentMoniker": "App.xaml.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\App.xaml.cs",
-              "RelativeToolTip": "App.xaml.cs",
-              "ViewState": "AgIAADUAAAAAAAAAAAAAwEQAAABEAAAAAAAAAA==",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\App.xaml.cs*",
+              "RelativeToolTip": "App.xaml.cs*",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAAwGYAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-12T03:29:08.474Z",
               "EditorCaption": ""
@@ -277,440 +317,57 @@
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "AppDbContextFactory.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\AppDbContextFactory.cs",
-              "RelativeDocumentMoniker": "Data\\AppDbContextFactory.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\AppDbContextFactory.cs",
-              "RelativeToolTip": "Data\\AppDbContextFactory.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Title": "CustomerDashboard.xaml.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\CustomerDashboard.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\CustomerDashboard.xaml.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\CustomerDashboard.xaml.cs",
+              "RelativeToolTip": "Views\\CustomerDashboard.xaml.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAA/wDUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T09:08:34.508Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "AuthenticationService.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\AuthenticationService.cs",
-              "RelativeDocumentMoniker": "Services\\AuthenticationService.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\AuthenticationService.cs",
-              "RelativeToolTip": "Services\\AuthenticationService.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAgwCAAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T09:25:25.643Z",
+              "WhenOpened": "2026-11-10T05:26:05.985Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "DatabaseConfig.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\DatabaseConfig.cs",
-              "RelativeDocumentMoniker": "Data\\DatabaseConfig.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\DatabaseConfig.cs",
-              "RelativeToolTip": "Data\\DatabaseConfig.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T10:21:12.29Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "IWindowService.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\IWindowService.cs",
-              "RelativeDocumentMoniker": "Services\\IWindowService.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\IWindowService.cs",
-              "RelativeToolTip": "Services\\IWindowService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T11:28:52.728Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "AsyncRelayCommand.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Commands\\AsyncRelayCommand.cs",
-              "RelativeDocumentMoniker": "Commands\\AsyncRelayCommand.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Commands\\AsyncRelayCommand.cs",
-              "RelativeToolTip": "Commands\\AsyncRelayCommand.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAowDUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T09:53:22.932Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "AppDBContext.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\AppDBContext.cs",
-              "RelativeDocumentMoniker": "Data\\AppDBContext.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\AppDBContext.cs",
-              "RelativeToolTip": "Data\\AppDBContext.cs",
-              "ViewState": "AgIAAD0AAAAAAAAAAAAAwF4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T07:53:11.516Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "20261228100841_AddUser.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228100841_AddUser.cs",
-              "RelativeDocumentMoniker": "Migrations\\20261228100841_AddUser.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228100841_AddUser.cs",
-              "RelativeToolTip": "Migrations\\20261228100841_AddUser.cs",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAowEEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T10:08:41.593Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "User.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\User.cs",
-              "RelativeDocumentMoniker": "Models\\User.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\User.cs",
-              "RelativeToolTip": "Models\\User.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T03:10:49.276Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "20261228101107_AddUsersTable.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228101107_AddUsersTable.cs",
-              "RelativeDocumentMoniker": "Migrations\\20261228101107_AddUsersTable.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228101107_AddUsersTable.cs",
-              "RelativeToolTip": "Migrations\\20261228101107_AddUsersTable.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T10:11:08.064Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "LoginWindow.xaml",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\LoginWindow.xaml",
-              "RelativeDocumentMoniker": "Views\\LoginWindow.xaml",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\LoginWindow.xaml",
-              "RelativeToolTip": "Views\\LoginWindow.xaml",
+              "Title": "AppopintmentDetailWindow.xaml",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\AppopintmentDetailWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\AppopintmentDetailWindow.xaml",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\AppopintmentDetailWindow.xaml",
+              "RelativeToolTip": "Views\\AppopintmentDetailWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-12T03:24:15.777Z",
+              "WhenOpened": "2026-11-27T10:13:23.068Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "MainMenu.xaml",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\MainMenu.xaml",
-              "RelativeDocumentMoniker": "Views\\MainMenu.xaml",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\MainMenu.xaml",
-              "RelativeToolTip": "Views\\MainMenu.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-24T08:10:26.859Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "LoginViewModel.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\LoginViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\LoginViewModel.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\LoginViewModel.cs",
-              "RelativeToolTip": "ViewModels\\LoginViewModel.cs",
-              "ViewState": "AgIAAPgAAAAAAAAAAAAQwPsAAAA6AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T03:15:54.966Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "App.xaml",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\App.xaml",
-              "RelativeDocumentMoniker": "App.xaml",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\App.xaml",
-              "RelativeToolTip": "App.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-12T03:29:45.571Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "RegistrationService.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\RegistrationService.cs",
-              "RelativeDocumentMoniker": "Services\\RegistrationService.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\RegistrationService.cs",
-              "RelativeToolTip": "Services\\RegistrationService.cs",
-              "ViewState": "AgIAAEgAAAAAAAAAAAAAAGEAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T03:06:58.627Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "PasswordHasher.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\PasswordHasher.cs",
-              "RelativeDocumentMoniker": "Services\\PasswordHasher.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\PasswordHasher.cs",
-              "RelativeToolTip": "Services\\PasswordHasher.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T09:20:03.207Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Customer.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Customer.cs",
-              "RelativeDocumentMoniker": "Models\\Customer.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Customer.cs",
-              "RelativeToolTip": "Models\\Customer.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAowB4AAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T07:42:20.196Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "BookingRequest.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\BookingRequest.cs",
-              "RelativeDocumentMoniker": "Models\\BookingRequest.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\BookingRequest.cs",
-              "RelativeToolTip": "Models\\BookingRequest.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABkAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T09:12:51.733Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 6,
               "Title": "AppointmentService.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\AppointmentService.cs",
               "RelativeDocumentMoniker": "Services\\AppointmentService.cs",
               "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\AppointmentService.cs",
               "RelativeToolTip": "Services\\AppointmentService.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAACoAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T08:05:20.968Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "20261228090921_AddAppointmentDetail.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228090921_AddAppointmentDetail.cs",
-              "RelativeDocumentMoniker": "Migrations\\20261228090921_AddAppointmentDetail.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228090921_AddAppointmentDetail.cs",
-              "RelativeToolTip": "Migrations\\20261228090921_AddAppointmentDetail.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 9,
+              "Title": "MainMenuViewModel.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\MainMenuViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\MainMenuViewModel.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\MainMenuViewModel.cs",
+              "RelativeToolTip": "ViewModels\\MainMenuViewModel.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAkwCgAAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T09:09:22.056Z",
+              "WhenOpened": "2026-11-25T04:35:36.299Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "AppointmentDetailViewModel.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\AppointmentDetailViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\AppointmentDetailViewModel.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\AppointmentDetailViewModel.cs",
-              "RelativeToolTip": "ViewModels\\AppointmentDetailViewModel.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAAMQAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T10:33:48.105Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "CustomerDashboardViewModel.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\CustomerDashboardViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\CustomerDashboardViewModel.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\CustomerDashboardViewModel.cs",
-              "RelativeToolTip": "ViewModels\\CustomerDashboardViewModel.cs",
-              "ViewState": "AgIAADoAAAAAAAAAAAAIwFAAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T08:56:02.146Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "AppointmentPage.xaml.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\AppointmentPage.xaml.cs",
-              "RelativeDocumentMoniker": "Views\\Pages\\AppointmentPage.xaml.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\AppointmentPage.xaml.cs",
-              "RelativeToolTip": "Views\\Pages\\AppointmentPage.xaml.cs",
-              "ViewState": "AgIAAEQAAAAAAAAAAADgv1oAAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T04:31:22.311Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "WindowService.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\WindowService.cs",
-              "RelativeDocumentMoniker": "Services\\WindowService.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\WindowService.cs",
-              "RelativeToolTip": "Services\\WindowService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T11:29:28.902Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "AppointmentDetail.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\AppointmentDetail.cs",
-              "RelativeDocumentMoniker": "Models\\AppointmentDetail.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\AppointmentDetail.cs",
-              "RelativeToolTip": "Models\\AppointmentDetail.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAA9wCQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T08:43:41.583Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "PetType.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\PetType.cs",
-              "RelativeDocumentMoniker": "Models\\PetType.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\PetType.cs",
-              "RelativeToolTip": "Models\\PetType.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T08:42:56.856Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "Pet.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Pet.cs",
-              "RelativeDocumentMoniker": "Models\\Pet.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Pet.cs",
-              "RelativeToolTip": "Models\\Pet.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAA1wCcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T07:33:25.067Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "Employee.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Employee.cs",
-              "RelativeDocumentMoniker": "Models\\Employee.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Employee.cs",
-              "RelativeToolTip": "Models\\Employee.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAYwB8AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T08:48:52.022Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "ServiceCategory.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\ServiceCategory.cs",
-              "RelativeDocumentMoniker": "Models\\ServiceCategory.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\ServiceCategory.cs",
-              "RelativeToolTip": "Models\\ServiceCategory.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T08:48:14.065Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "Appointment.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Appointment.cs",
-              "RelativeDocumentMoniker": "Models\\Appointment.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Appointment.cs",
-              "RelativeToolTip": "Models\\Appointment.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T04:31:35.533Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "Service.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Service.cs",
-              "RelativeDocumentMoniker": "Models\\Service.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Service.cs",
-              "RelativeToolTip": "Models\\Service.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAQwCAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-28T07:47:38.639Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "20261127102919_AddCustomerAndPetIdToAppointment.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261127102919_AddCustomerAndPetIdToAppointment.cs",
-              "RelativeDocumentMoniker": "Migrations\\20261127102919_AddCustomerAndPetIdToAppointment.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261127102919_AddCustomerAndPetIdToAppointment.cs",
-              "RelativeToolTip": "Migrations\\20261127102919_AddCustomerAndPetIdToAppointment.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T10:29:19.414Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "PetPage.xaml.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\PetPage.xaml.cs",
-              "RelativeDocumentMoniker": "Views\\Pages\\PetPage.xaml.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\PetPage.xaml.cs",
-              "RelativeToolTip": "Views\\Pages\\PetPage.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T07:33:34.052Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 37,
-              "Title": "DashboardPage.xaml",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\DashboardPage.xaml",
-              "RelativeDocumentMoniker": "Views\\Pages\\DashboardPage.xaml",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\DashboardPage.xaml",
-              "RelativeToolTip": "Views\\Pages\\DashboardPage.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-24T08:08:57.864Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
-              "Title": "PetPage.xaml",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\PetPage.xaml",
-              "RelativeDocumentMoniker": "Views\\Pages\\PetPage.xaml",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\PetPage.xaml",
-              "RelativeToolTip": "Views\\Pages\\PetPage.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-24T08:09:34.802Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 7,
               "Title": "DashboardPage.xaml.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\DashboardPage.xaml.cs",
               "RelativeDocumentMoniker": "Views\\Pages\\DashboardPage.xaml.cs",
@@ -723,30 +380,526 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
-              "Title": "AppopintmentDetailWindow.xaml",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\AppopintmentDetailWindow.xaml",
-              "RelativeDocumentMoniker": "Views\\AppopintmentDetailWindow.xaml",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\AppopintmentDetailWindow.xaml",
-              "RelativeToolTip": "Views\\AppopintmentDetailWindow.xaml",
+              "DocumentIndex": 8,
+              "Title": "DashboardPage.xaml",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\DashboardPage.xaml",
+              "RelativeDocumentMoniker": "Views\\Pages\\DashboardPage.xaml",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\DashboardPage.xaml",
+              "RelativeToolTip": "Views\\Pages\\DashboardPage.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-27T10:13:23.068Z"
+              "WhenOpened": "2026-11-24T08:08:57.864Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MainMenu.xaml",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\MainMenu.xaml",
+              "RelativeDocumentMoniker": "Views\\MainMenu.xaml",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\MainMenu.xaml",
+              "RelativeToolTip": "Views\\MainMenu.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-24T08:10:26.859Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "20261229082934_AddCustomerSnapshotToAppointment.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261229082934_AddCustomerSnapshotToAppointment.cs",
+              "RelativeDocumentMoniker": "Migrations\\20261229082934_AddCustomerSnapshotToAppointment.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261229082934_AddCustomerSnapshotToAppointment.cs",
+              "RelativeToolTip": "Migrations\\20261229082934_AddCustomerSnapshotToAppointment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T08:29:34.685Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CurrentCustomer.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\CurrentCustomer.cs",
+              "RelativeDocumentMoniker": "Models\\CurrentCustomer.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\CurrentCustomer.cs",
+              "RelativeToolTip": "Models\\CurrentCustomer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T08:27:07.041Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "LoginWindow.xaml.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\LoginWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\LoginWindow.xaml.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\LoginWindow.xaml.cs",
+              "RelativeToolTip": "Views\\LoginWindow.xaml.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAAFMAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T04:03:14.758Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Appointment.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Appointment.cs",
+              "RelativeDocumentMoniker": "Models\\Appointment.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Appointment.cs",
+              "RelativeToolTip": "Models\\Appointment.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAYwBMAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T04:31:35.533Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Models\\User.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\User.cs",
+              "RelativeToolTip": "Models\\User.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAcAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T03:10:49.276Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Customer.cs",
+              "RelativeDocumentMoniker": "Models\\Customer.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Customer.cs",
+              "RelativeToolTip": "Models\\Customer.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAiwBYAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T07:42:20.196Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Service.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Service.cs",
+              "RelativeDocumentMoniker": "Models\\Service.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Service.cs",
+              "RelativeToolTip": "Models\\Service.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAA3wCAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T07:47:38.639Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Pet.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Pet.cs",
+              "RelativeDocumentMoniker": "Models\\Pet.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Pet.cs",
+              "RelativeToolTip": "Models\\Pet.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAmwCcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T07:33:25.067Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AppointmentDetail.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\AppointmentDetail.cs",
+              "RelativeDocumentMoniker": "Models\\AppointmentDetail.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\AppointmentDetail.cs",
+              "RelativeToolTip": "Models\\AppointmentDetail.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAYwCQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T08:43:41.583Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ServiceSelectionViewModel.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\ServiceSelectionViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\ServiceSelectionViewModel.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\ServiceSelectionViewModel.cs",
+              "RelativeToolTip": "ViewModels\\ServiceSelectionViewModel.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAFwAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T07:27:30.669Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ServiceSelectionView.xaml",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Controls\\ServiceSelectionView.xaml",
+              "RelativeDocumentMoniker": "Views\\Controls\\ServiceSelectionView.xaml",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Controls\\ServiceSelectionView.xaml",
+              "RelativeToolTip": "Views\\Controls\\ServiceSelectionView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-29T07:28:19.034Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "ServiceSelectionView.xaml.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Controls\\ServiceSelectionView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\Controls\\ServiceSelectionView.xaml.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Controls\\ServiceSelectionView.xaml.cs",
+              "RelativeToolTip": "Views\\Controls\\ServiceSelectionView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T07:29:20.414Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ServiceSeeder.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\Seeders\\ServiceSeeder.cs",
+              "RelativeDocumentMoniker": "Data\\Seeders\\ServiceSeeder.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\Seeders\\ServiceSeeder.cs",
+              "RelativeToolTip": "Data\\Seeders\\ServiceSeeder.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAiwFoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T07:56:58.488Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ServiceCategorySeeder.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\Seeders\\ServiceCategorySeeder.cs",
+              "RelativeDocumentMoniker": "Data\\Seeders\\ServiceCategorySeeder.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\Seeders\\ServiceCategorySeeder.cs",
+              "RelativeToolTip": "Data\\Seeders\\ServiceCategorySeeder.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAiwDUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T07:58:19.086Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ServiceCategory.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\ServiceCategory.cs",
+              "RelativeDocumentMoniker": "Models\\ServiceCategory.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\ServiceCategory.cs",
+              "RelativeToolTip": "Models\\ServiceCategory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T08:48:14.065Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ServiceItemViewModel.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\ServiceItemViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\ServiceItemViewModel.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\ServiceItemViewModel.cs",
+              "RelativeToolTip": "ViewModels\\ServiceItemViewModel.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAswDUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T07:26:50.45Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ServiceCatalogService.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\ServiceCatalogService.cs",
+              "RelativeDocumentMoniker": "Services\\ServiceCatalogService.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\ServiceCatalogService.cs",
+              "RelativeToolTip": "Services\\ServiceCatalogService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAmwCMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T07:26:10.484Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "DataSeeder.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\DataSeeder.cs",
+              "RelativeDocumentMoniker": "Data\\DataSeeder.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\DataSeeder.cs",
+              "RelativeToolTip": "Data\\DataSeeder.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABIAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T06:50:06.234Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Employee.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Employee.cs",
+              "RelativeDocumentMoniker": "Models\\Employee.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\Employee.cs",
+              "RelativeToolTip": "Models\\Employee.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T08:48:52.022Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "AppDbContextFactory.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\AppDbContextFactory.cs",
+              "RelativeDocumentMoniker": "Data\\AppDbContextFactory.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\AppDbContextFactory.cs",
+              "RelativeToolTip": "Data\\AppDbContextFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T09:08:34.508Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "AuthenticationService.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\AuthenticationService.cs",
+              "RelativeDocumentMoniker": "Services\\AuthenticationService.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\AuthenticationService.cs",
+              "RelativeToolTip": "Services\\AuthenticationService.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAgwCAAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T09:25:25.643Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "DatabaseConfig.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\DatabaseConfig.cs",
+              "RelativeDocumentMoniker": "Data\\DatabaseConfig.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\DatabaseConfig.cs",
+              "RelativeToolTip": "Data\\DatabaseConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T10:21:12.29Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "IWindowService.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\IWindowService.cs",
+              "RelativeDocumentMoniker": "Services\\IWindowService.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\IWindowService.cs",
+              "RelativeToolTip": "Services\\IWindowService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T11:28:52.728Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "AsyncRelayCommand.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Commands\\AsyncRelayCommand.cs",
+              "RelativeDocumentMoniker": "Commands\\AsyncRelayCommand.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Commands\\AsyncRelayCommand.cs",
+              "RelativeToolTip": "Commands\\AsyncRelayCommand.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAowDUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T09:53:22.932Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "AppDBContext.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\AppDBContext.cs",
+              "RelativeDocumentMoniker": "Data\\AppDBContext.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Data\\AppDBContext.cs",
+              "RelativeToolTip": "Data\\AppDBContext.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAAwF4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T07:53:11.516Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "20261228100841_AddUser.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228100841_AddUser.cs",
+              "RelativeDocumentMoniker": "Migrations\\20261228100841_AddUser.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228100841_AddUser.cs",
+              "RelativeToolTip": "Migrations\\20261228100841_AddUser.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAowEEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T10:08:41.593Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "20261228101107_AddUsersTable.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228101107_AddUsersTable.cs",
+              "RelativeDocumentMoniker": "Migrations\\20261228101107_AddUsersTable.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228101107_AddUsersTable.cs",
+              "RelativeToolTip": "Migrations\\20261228101107_AddUsersTable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T10:11:08.064Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "LoginWindow.xaml",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\LoginWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\LoginWindow.xaml",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\LoginWindow.xaml",
+              "RelativeToolTip": "Views\\LoginWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-12T03:24:15.777Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\LoginViewModel.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\LoginViewModel.cs",
+              "RelativeToolTip": "ViewModels\\LoginViewModel.cs",
+              "ViewState": "AgIAAPgAAAAAAAAAAAAQwPsAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T03:15:54.966Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "App.xaml",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\App.xaml",
+              "RelativeDocumentMoniker": "App.xaml",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\App.xaml",
+              "RelativeToolTip": "App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-12T03:29:45.571Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "RegistrationService.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\RegistrationService.cs",
+              "RelativeDocumentMoniker": "Services\\RegistrationService.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\RegistrationService.cs",
+              "RelativeToolTip": "Services\\RegistrationService.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAGEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T03:06:58.627Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 40,
-              "Title": "MainMenuViewModel.cs",
-              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\MainMenuViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\MainMenuViewModel.cs",
-              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\MainMenuViewModel.cs",
-              "RelativeToolTip": "ViewModels\\MainMenuViewModel.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAowCgAAAALAAAAAAAAAA==",
+              "Title": "PasswordHasher.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\PasswordHasher.cs",
+              "RelativeDocumentMoniker": "Services\\PasswordHasher.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\PasswordHasher.cs",
+              "RelativeToolTip": "Services\\PasswordHasher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T04:35:36.299Z"
+              "WhenOpened": "2026-12-28T09:20:03.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "20261228090921_AddAppointmentDetail.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228090921_AddAppointmentDetail.cs",
+              "RelativeDocumentMoniker": "Migrations\\20261228090921_AddAppointmentDetail.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261228090921_AddAppointmentDetail.cs",
+              "RelativeToolTip": "Migrations\\20261228090921_AddAppointmentDetail.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T09:09:22.056Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 41,
+              "Title": "AppointmentDetailViewModel.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\AppointmentDetailViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\AppointmentDetailViewModel.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\AppointmentDetailViewModel.cs",
+              "RelativeToolTip": "ViewModels\\AppointmentDetailViewModel.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAMQAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T10:33:48.105Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "AppointmentPage.xaml.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\AppointmentPage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\Pages\\AppointmentPage.xaml.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\AppointmentPage.xaml.cs",
+              "RelativeToolTip": "Views\\Pages\\AppointmentPage.xaml.cs",
+              "ViewState": "AgIAAEQAAAAAAAAAAADgv1oAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T04:31:22.311Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "WindowService.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\WindowService.cs",
+              "RelativeDocumentMoniker": "Services\\WindowService.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Services\\WindowService.cs",
+              "RelativeToolTip": "Services\\WindowService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T11:29:28.902Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "PetType.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\PetType.cs",
+              "RelativeDocumentMoniker": "Models\\PetType.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Models\\PetType.cs",
+              "RelativeToolTip": "Models\\PetType.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T08:42:56.856Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "20261127102919_AddCustomerAndPetIdToAppointment.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261127102919_AddCustomerAndPetIdToAppointment.cs",
+              "RelativeDocumentMoniker": "Migrations\\20261127102919_AddCustomerAndPetIdToAppointment.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Migrations\\20261127102919_AddCustomerAndPetIdToAppointment.cs",
+              "RelativeToolTip": "Migrations\\20261127102919_AddCustomerAndPetIdToAppointment.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T10:29:19.414Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "PetPage.xaml.cs",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\PetPage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\Pages\\PetPage.xaml.cs",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\PetPage.xaml.cs",
+              "RelativeToolTip": "Views\\Pages\\PetPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T07:33:34.052Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "PetPage.xaml",
+              "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\PetPage.xaml",
+              "RelativeDocumentMoniker": "Views\\Pages\\PetPage.xaml",
+              "ToolTip": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\PetPage.xaml",
+              "RelativeToolTip": "Views\\Pages\\PetPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-24T08:09:34.802Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
               "Title": "MainMenu.xaml.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\MainMenu.xaml.cs",
               "RelativeDocumentMoniker": "Views\\MainMenu.xaml.cs",
@@ -758,7 +911,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 49,
               "Title": "AppointmentPage.xaml",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\Pages\\AppointmentPage.xaml",
               "RelativeDocumentMoniker": "Views\\Pages\\AppointmentPage.xaml",
@@ -769,7 +922,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 50,
               "Title": "AppopintmentDetailWindow.xaml.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Views\\AppopintmentDetailWindow.xaml.cs",
               "RelativeDocumentMoniker": "Views\\AppopintmentDetailWindow.xaml.cs",
@@ -781,7 +934,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 51,
               "Title": "RelayCommand.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\Commands\\RelayCommand.cs",
               "RelativeDocumentMoniker": "Commands\\RelayCommand.cs",
@@ -793,7 +946,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 52,
               "Title": "FieldsViewModel.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\FieldsViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\FieldsViewModel.cs",
@@ -805,7 +958,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 53,
               "Title": "QuanLy.csproj",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\QuanLy.csproj",
               "RelativeDocumentMoniker": "QuanLy.csproj",
@@ -817,7 +970,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 54,
               "Title": "NavigationButtonConverter.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\NavigationButtonConverter.cs",
               "RelativeDocumentMoniker": "NavigationButtonConverter.cs",
@@ -829,7 +982,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 55,
               "Title": "AssemblyInfo.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\AssemblyInfo.cs",
               "RelativeDocumentMoniker": "AssemblyInfo.cs",
@@ -841,7 +994,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 58,
               "Title": "ViewModelBase.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\ViewModelBase.cs",
               "RelativeDocumentMoniker": "ViewModels\\ViewModelBase.cs",
@@ -853,7 +1006,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 56,
               "Title": "ResourcePart.cs",
               "DocumentMoniker": "C:\\Users\\TUF\\AppData\\Local\\Temp\\.vsdbgsrc\\8646a45aed9b4ef7416dfd57c3236af05a7ffe9a232b7b6c9cfed2434fb72a85\\ResourcePart.cs",
               "ToolTip": "C:\\Users\\TUF\\AppData\\Local\\Temp\\.vsdbgsrc\\8646a45aed9b4ef7416dfd57c3236af05a7ffe9a232b7b6c9cfed2434fb72a85\\ResourcePart.cs [Read Only]",
@@ -864,7 +1017,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 57,
               "Title": "NotEmptyValidationRule.cs",
               "DocumentMoniker": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\ViewModels\\NotEmptyValidationRule.cs",
               "RelativeDocumentMoniker": "ViewModels\\NotEmptyValidationRule.cs",

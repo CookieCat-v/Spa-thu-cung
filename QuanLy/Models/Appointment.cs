@@ -10,8 +10,14 @@ namespace QuanLy.Models
         [Required]
         public int CustomerId { get; set; }
 
-        [Required]
-        public int PetId { get; set; }
+        public int? PetId { get; set; }
+        [Required, MaxLength(100)]
+        public string CustomerName { get; set; } = string.Empty;
+
+        [Required, MaxLength(15)]
+        public string Phone { get; set; } = string.Empty;
+
+        public string? Email { get; set; }
 
         [Required]
         public DateTime AppointmentDate { get; set; }
