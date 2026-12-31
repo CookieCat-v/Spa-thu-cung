@@ -114,14 +114,10 @@ namespace QuanLy.Views.Pages
          
         }
 
-        private void AppointmentGrid_SelectionChanged(
-            object sender, SelectionChangedEventArgs e)
+        private void AppointmentGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (AppointmentGrid.SelectedItem is Appointment appointment)
-            {
-                
                 OpenAppointmentDetail(appointment);
-            }
         }
     }
 }

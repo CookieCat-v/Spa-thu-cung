@@ -1,7 +1,5 @@
-﻿
-using System;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Windows;
 using QuanLy.Models;
 using QuanLy.Services;
@@ -10,228 +8,125 @@ namespace QuanLy.ViewModels
 {
     public class AppointmentDetailViewModel : INotifyPropertyChanged
     {
-        private readonly Appointment _originalAppointment;
-        private readonly Appointment _editedAppointment;
+        private readonly Appointment _original;
+        private readonly AppointmentService _service;
+        private Pet? _selectedPet;
 
-        private readonly AppointmentService _appointmentService;
         public event Action? RequestClose;
-
+        public event Action? AddPetRequested;
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public AppointmentDetailViewModel(
-            Appointment appointment,
-            AppointmentService appointmentService
-            )
+        public AppointmentDetailViewModel(Appointment appointment, AppointmentService appointmentService)
         {
-            _originalAppointment = appointment;
-            _appointmentService = appointmentService;
-           
+            _service = appointmentService;
+            _original = _service.GetById(appointment.AppointmentId) ?? appointment;
 
-            // Create a separate editable copy
-         /*   _editedAppointment = new Appointment
-            {
-                Id = appointment.Id,
-                CustomerId = appointment.CustomerId,
-                PetId = appointment.PetId,
+            CustomerName = _original.CustomerName;
+            Phone = _original.Phone;
+            Email = _original.Email;
+            AppointmentDate = _original.AppointmentDate;
+            Status = _original.Status;
+            Notes = _original.Notes;
 
-                CustomerName = appointment.CustomerName,
-                Phone = appointment.Phone,
+            Pets = new ObservableCollection<Pet>(_service.GetPets(_original.CustomerId));
+            _selectedPet = Pets.FirstOrDefault(p => p.PetId == _original.PetId);
 
-                PetName = appointment.PetName,
-                PetType = appointment.PetType,
-
-                ServiceName = appointment.ServiceName,
-                AppointmentDate = appointment.AppointmentDate,
-                Notes = appointment.Notes
-            };*/
-
-            SaveCommand = new RelayCommand(
-                _ => SaveChanges());
-
-            DeleteCommand = new RelayCommand(
-                _ => DeleteAppointment());
+            SaveCommand = new RelayCommand(_ => Save(Status));
+            ConfirmCommand = new RelayCommand(_ => Save("Confirmed"));
+            DeleteCommand = new RelayCommand(_ => Delete());
+            AddPetCommand = new RelayCommand(_ => AddPetRequested?.Invoke());
         }
-     
-        // Customer information
-     /*   public string CustomerName
+
+        // Các ô nhập giữ bản nháp, chỉ ghi xuống DB khi bấm Save/Confirm
+        public string CustomerName { get; set; }
+        public string Phone { get; set; }
+        public string? Email { get; set; }
+        public DateTime AppointmentDate { get; set; }
+        public string Status { get; set; }
+        public string? Notes { get; set; }
+
+        public int AppointmentId => _original.AppointmentId;
+        public int CustomerId => _original.CustomerId;
+        public DateTime CreatedAt => _original.CreatedAt;
+        public string? RequestedPetName => _original.RequestedPetName;
+        public IEnumerable<AppointmentDetail> Details => _original.Details;
+        public decimal Total => _original.Details.Sum(d => d.TotalPrice);
+        public ObservableCollection<Pet> Pets { get; }
+
+        public Pet? SelectedPet
         {
-            get => _editedAppointment.CustomerName;
+            get => _selectedPet;
             set
             {
-                _editedAppointment.CustomerName = value;
-                OnPropertyChanged();
+                _selectedPet = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedPet)));
             }
         }
 
-        public string Phone
-        {
-            get => _editedAppointment.Phone;
-            set
-            {
-                _editedAppointment.Phone = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public int CustomerId => _editedAppointment.CustomerId;
-
-        // Pet information
-        public string PetName
-        {
-            get => _editedAppointment.PetName;
-            set
-            {
-                _editedAppointment.PetName = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string PetType
-        {
-            get => _editedAppointment.PetType;
-            set
-            {
-                _editedAppointment.PetType = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public int PetId => _editedAppointment.PetId;
-
-        // Appointment information
-        public string ServiceName
-        {
-            get => _editedAppointment.ServiceName;
-            set
-            {
-                _editedAppointment.ServiceName = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public DateTime AppointmentDate
-        {
-            get => _editedAppointment.AppointmentDate;
-            set
-            {
-                _editedAppointment.AppointmentDate = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string Notes
-        {
-            get => _editedAppointment.Notes;
-            set
-            {
-                _editedAppointment.Notes = value;
-                OnPropertyChanged();
-            }
-        }
-        public string Status
-        {
-            get => _editedAppointment.Status;
-            set
-            {
-                _editedAppointment.Status = value;
-                OnPropertyChanged();
-            }
-        } */
-
-        // Commands
         public RelayCommand SaveCommand { get; }
+        public RelayCommand ConfirmCommand { get; }
         public RelayCommand DeleteCommand { get; }
+        public RelayCommand AddPetCommand { get; }
 
-        private void SaveChanges()
+        public List<PetType> GetPetTypes() => _service.GetPetTypes();
+
+        public void AddPet(Pet pet)
         {
-          /*  try
-            {
-                // Update database using the edited copy
-                _appointmentService.UpdateAppointment(
-                    _editedAppointment);
-
-                // Copy changes to the original object only after saving
-                _originalAppointment.CustomerName =
-                    _editedAppointment.CustomerName;
-
-                _originalAppointment.Phone =
-                    _editedAppointment.Phone;
-
-                _originalAppointment.PetName =
-                    _editedAppointment.PetName;
-
-                _originalAppointment.PetType =
-                    _editedAppointment.PetType;
-
-                _originalAppointment.ServiceName =
-                    _editedAppointment.ServiceName;
-
-                _originalAppointment.AppointmentDate =
-                    _editedAppointment.AppointmentDate;
-
-                _originalAppointment.Notes =
-                    _editedAppointment.Notes;
-
-                _originalAppointment.Status = _editedAppointment.Status;
-
-                MessageBox.Show(
-                    "Appointment updated successfully!",
-                    "Success",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-
-                RequestClose?.Invoke();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    $"Failed to update appointment: {ex.Message}",
-                    "Error",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-            } */
+            pet.CustomerId = CustomerId;
+            _service.AddPet(pet);
+            var saved = _service.GetPets(CustomerId).First(p => p.PetId == pet.PetId);
+            Pets.Add(saved);
+            SelectedPet = saved;
         }
 
-        private void DeleteAppointment()
+        private void Save(string status)
         {
-            var result = MessageBox.Show(
-                "Are you sure you want to delete this appointment?",
-                "Confirm Delete",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Warning);
-
-            if (result != MessageBoxResult.Yes)
+            if (string.IsNullOrWhiteSpace(CustomerName) || string.IsNullOrWhiteSpace(Phone))
+            {
+                MessageBox.Show("Vui lòng nhập tên và số điện thoại.");
                 return;
-
+            }
+            if ((status == "Confirmed" || status == "Completed") && SelectedPet == null)
+            {
+                MessageBox.Show("Hãy chọn thú cưng trước khi xác nhận.");
+                return;
+            }
             try
             {
-                _appointmentService.DeleteAppointment(
-                    _originalAppointment);
-
-                MessageBox.Show(
-                    "Appointment deleted successfully!",
-                    "Success",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-
+                _service.UpdateAppointment(new Appointment
+                {
+                    AppointmentId = AppointmentId,
+                    CustomerName = CustomerName.Trim(),
+                    Phone = Phone.Trim(),
+                    Email = Email?.Trim(),
+                    AppointmentDate = AppointmentDate,
+                    Status = status,
+                    Notes = Notes,
+                    PetId = SelectedPet?.PetId
+                });
+                MessageBox.Show("Đã lưu lịch hẹn.");
                 RequestClose?.Invoke();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    $"Failed to delete appointment: {ex.Message}",
-                    "Error",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                MessageBox.Show($"Lưu thất bại: {ex.Message}");
             }
         }
 
-        protected void OnPropertyChanged(
-            [CallerMemberName] string? propertyName = null)
+        private void Delete()
         {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propertyName));
+            if (MessageBox.Show("Xóa lịch hẹn này?", "Xác nhận", MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                return;
+            try
+            {
+                _service.DeleteAppointment(_original);
+                RequestClose?.Invoke();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Xóa thất bại: {ex.Message}");
+            }
         }
     }
 }

@@ -9,6 +9,15 @@ namespace QuanLy.Data
         public static async Task SeedEmployeeAsync(
             AppDbContext context)
         {
+            if (!await context.PetTypes.AnyAsync())
+            {
+                context.PetTypes.AddRange(
+                    new PetType { TypeName = "Dog" },
+                    new PetType { TypeName = "Cat" },
+                    new PetType { TypeName = "Other" });
+                await context.SaveChangesAsync();
+            }
+
             const string username = "clerk01";
 
             // Kiểm tra tài khoản đã tồn tại chưa

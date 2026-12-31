@@ -13,18 +13,15 @@ using System.Windows.Shapes;
 
 namespace QuanLy.Views
 {
-    /// <summary>
-    /// Interaction logic for AppopintmentDetailWindow.xaml
-    /// </summary>
     public partial class AppopintmentDetailWindow : Window
     {
-        public AppopintmentDetailWindow(
-         AppointmentDetailViewModel vm)
+        public AppopintmentDetailWindow(AppointmentDetailViewModel vm)
         {
             InitializeComponent();
-
             DataContext = vm;
-            vm.RequestClose += () => Close();
+            vm.RequestClose += Close;
+            vm.AddPetRequested += () =>
+                new AddPetWindow(vm) { Owner = this }.ShowDialog();
         }
     }
 }

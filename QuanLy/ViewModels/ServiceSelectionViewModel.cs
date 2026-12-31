@@ -90,6 +90,7 @@ namespace QuanLy.ViewModels
                 OnPropertyChanged(nameof(TotalDuration));
                 OnPropertyChanged(nameof(SelectedServices));
                 OnPropertyChanged(nameof(SelectedServiceIds));
+                OnPropertyChanged(nameof(HasSelectedServices));
             }
         }
 

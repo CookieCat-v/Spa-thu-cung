@@ -92,45 +92,20 @@
                           SelectionUnit="FullRow"
                           HeadersVisibility="Column"
                           GridLinesVisibility="Horizontal"
-                          SelectionChanged="AppointmentGrid_SelectionChanged"
+                          MouseDoubleClick="AppointmentGrid_MouseDoubleClick"
                           RowHeight="55"
                           Background="White"
                           >
 
                     <DataGrid.Columns>
-
-                        <DataGridTextColumn Header="ID"
-                            Binding="{Binding Id}"
-                            Width="65"/>
-
-                        <DataGridTextColumn Header="Customer"
-                            Binding="{Binding CustomerName}"
-                            Width="*"/>
-
-                        <DataGridTextColumn Header="Phone"
-                            Binding="{Binding Phone}"
-                            Width="*"/>
-
-                        <DataGridTextColumn Header="Pet"
-                            Binding="{Binding PetName}"
-                            Width="*"/>
-
-                        <DataGridTextColumn Header="Pet Type"
-                            Binding="{Binding PetType}"
-                            Width="*"/>
-
-                        <DataGridTextColumn Header="Service"
-                            Binding="{Binding ServiceName}"
-                            Width="1.4*"/>
-
-                        <DataGridTextColumn Header="Date"
-                            Binding="{Binding AppointmentDate, StringFormat={}{0:dd/MM/yyyy}}"
-                            Width="*"/>
-
-                        <DataGridTextColumn Header="Status"
-                            Binding="{Binding Status}"
-                            Width="*"/>
-
+                        <DataGridTextColumn Header="ID" Binding="{Binding AppointmentId}" Width="65"/>
+                        <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="*"/>
+                        <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="*"/>
+                        <DataGridTextColumn Header="Pet" Binding="{Binding Pet.PetName}" Width="*"/>
+                        <DataGridTextColumn Header="Pet Type" Binding="{Binding Pet.PetType.TypeName}" Width="*"/>
+                        <DataGridTextColumn Header="Service" Binding="{Binding ServiceNames, Mode=OneWay}" Width="1.4*"/>
+                        <DataGridTextColumn Header="Date" Binding="{Binding AppointmentDate, StringFormat={}{0:dd/MM/yyyy}}" Width="*"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
                     </DataGrid.Columns>
 
                 </DataGrid>

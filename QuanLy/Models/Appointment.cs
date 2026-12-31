@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-
+using System.ComponentModel.DataAnnotations.Schema;
 namespace QuanLy.Models
 {
     public class Appointment
@@ -32,7 +32,12 @@ namespace QuanLy.Models
         // Navigation Properties
         public Customer Customer { get; set; } = null!;
 
-        public Pet Pet { get; set; } = null!;
+        public Pet? Pet { get; set; }
+        public string? RequestedPetName { get; set; }
+
+        [NotMapped]
+        public string ServiceNames =>
+            string.Join(", ", Details.Select(d => d.Service?.ServiceName));
 
         public ICollection<AppointmentDetail> Details { get; set; }
             = new List<AppointmentDetail>();

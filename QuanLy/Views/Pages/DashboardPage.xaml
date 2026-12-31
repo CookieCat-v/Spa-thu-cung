@@ -112,6 +112,7 @@
                     </Grid>
 
                     <DataGrid x:Name="RecentAppointmentsGrid"
+                              MouseDoubleClick="RecentAppointmentsGrid_MouseDoubleClick"    
                               AutoGenerateColumns="False"
                               IsReadOnly="True"
                               CanUserAddRows="False"
@@ -126,11 +127,11 @@
                                 Width="*"/>
 
                             <DataGridTextColumn Header="Pet"
-                                Binding="{Binding PetName}"
+                                Binding="{Binding Pet.PetName}"
                                 Width="*"/>
 
                             <DataGridTextColumn Header="Service"
-                                Binding="{Binding ServiceName}"
+                                Binding="{Binding ServiceNames, Mode=OneWay}"
                                 Width="1.5*"/>
 
                             <DataGridTextColumn Header="Date"

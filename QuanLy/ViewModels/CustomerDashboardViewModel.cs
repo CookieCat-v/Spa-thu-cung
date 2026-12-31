@@ -100,6 +100,7 @@ namespace QuanLy.ViewModels
                 CustomerName = _selectedBooking.CustomerName,
                 Phone = _selectedBooking.Phone,
                 Email = _selectedBooking.Email,
+                PetName = _selectedBooking.PetName,
 
                 AppointmentDate = _selectedBooking.AppointmentDate,
                 Notes = _selectedBooking.Notes,
