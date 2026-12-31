@@ -32,7 +32,9 @@ namespace QuanLy.ViewModels
             _selectedPet = Pets.FirstOrDefault(p => p.PetId == _original.PetId);
 
             SaveCommand = new RelayCommand(_ => Save(Status));
-            ConfirmCommand = new RelayCommand(_ => Save("Confirmed"));
+            ConfirmCommand = new RelayCommand(_ => ChangeStatus("Confirmed"));
+            CompleteCommand = new RelayCommand(_ => ChangeStatus("Completed"));
+            CancelCommand = new RelayCommand(_ => ChangeStatus("Cancelled"));
             DeleteCommand = new RelayCommand(_ => Delete());
             AddPetCommand = new RelayCommand(_ => AddPetRequested?.Invoke());
         }
@@ -65,6 +67,26 @@ namespace QuanLy.ViewModels
 
         public RelayCommand SaveCommand { get; }
         public RelayCommand ConfirmCommand { get; }
+        public RelayCommand CompleteCommand { get; }
+        public RelayCommand CancelCommand { get; }
+
+        private static Visibility Show(bool visible) =>
+            visible ? Visibility.Visible : Visibility.Collapsed;
+
+        public Visibility ConfirmVisibility => Show(Status == "Pending");
+        public Visibility CompleteVisibility => Show(Status == "Confirmed");
+        public Visibility CancelVisibility => Show(Status == "Pending" || Status == "Confirmed");
+        public string CancelText => Status == "Pending" ? "Từ chối lịch" : "Hủy hẹn";
+
+        private void ChangeStatus(string newStatus)
+        {
+            if (newStatus == "Cancelled" &&
+                MessageBox.Show($"{CancelText}?", "Xác nhận",
+                    MessageBoxButton.YesNo) != MessageBoxResult.Yes)
+                return;
+
+            Save(newStatus);
+        }
         public RelayCommand DeleteCommand { get; }
         public RelayCommand AddPetCommand { get; }
 
