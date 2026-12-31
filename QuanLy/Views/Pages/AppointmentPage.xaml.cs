@@ -59,36 +59,25 @@ namespace QuanLy.Views.Pages
             window.ShowDialog();
 
             LoadAppointments();
+            ApplyFilter();
         }
 
         private void ApplyFilter()
         {
-           /* string keyword = SearchTextBox.Text.Trim().ToLower();
+            if (_appointmentView == null) return;
 
-            string status =
-                (StatusFilter.SelectedItem as ComboBoxItem)
+            string keyword = SearchTextBox.Text.Trim();
+            string status = (StatusFilter.SelectedItem as ComboBoxItem)
                 ?.Content?.ToString() ?? "All Status";
 
+            bool Has(string? text) =>
+                text?.Contains(keyword, StringComparison.OrdinalIgnoreCase) == true;
+
             _appointmentView.Filter = obj =>
-            {
-                if (obj is not Appointment appointment)
-                    return false;
-
-                bool matchesSearch =
-                    string.IsNullOrWhiteSpace(keyword) ||
-                    appointment.CustomerName.ToLower().Contains(keyword) ||
-                    appointment.PetName.ToLower().Contains(keyword) ||
-                    appointment.Phone.Contains(keyword) ||
-                    appointment.PetType.ToLower().Contains(keyword);
-
-                bool matchesStatus =
-                    status == "All Status" ||
-                    appointment.Status == status;
-
-                return matchesSearch && matchesStatus;
-            };
-
-            _appointmentView.Refresh();*/
+                obj is Appointment a
+                && (keyword == "" || Has(a.CustomerName) || Has(a.Phone)
+                    || Has(a.Pet?.PetName) || Has(a.RequestedPetName))
+                && (status == "All Status" || a.Status == status);
         }
 
         private void SearchTextBox_TextChanged(
@@ -110,8 +99,8 @@ namespace QuanLy.Views.Pages
             SearchTextBox.Clear();
             StatusFilter.SelectedIndex = 0;
 
-            ApplyFilter();
-         
+            LoadAppointments();
+
         }
 
         private void AppointmentGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)

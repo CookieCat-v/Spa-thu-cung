@@ -28,6 +28,7 @@
                         <TextBlock Text="Total Appointments"
                                    Foreground="#888888"/>
                         <TextBlock Text="0"
+                                   x:Name="TotalText"
                                    FontSize="30"
                                    FontWeight="Bold"
                                    Foreground="#8064A2"
@@ -46,6 +47,7 @@
                         <TextBlock Text="Pending"
                                    Foreground="#888888"/>
                         <TextBlock Text="0"
+                                   x:Name="PendingText"
                                    FontSize="30"
                                    FontWeight="Bold"
                                    Foreground="#E6A23C"
@@ -64,6 +66,7 @@
                         <TextBlock Text="Completed"
                                    Foreground="#888888"/>
                         <TextBlock Text="0"
+                                   x:Name="CompletedText"
                                    FontSize="30"
                                    FontWeight="Bold"
                                    Foreground="#46A77B"
@@ -83,6 +86,7 @@
                                    Foreground="#888888"/>
                         
                         <TextBlock Text="0"
+                                   x:Name="TodayText"
                                    FontSize="30"
                                    FontWeight="Bold"
                                    Foreground="#5B91C9"

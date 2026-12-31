@@ -44,12 +44,7 @@
                 <TextBlock Text="Ngày hẹn"/>
                 <DatePicker SelectedDate="{Binding AppointmentDate}" Margin="0,0,0,8"/>
                 <TextBlock Text="Trạng thái"/>
-                <ComboBox SelectedValue="{Binding Status}" SelectedValuePath="Content" Margin="0,0,0,8">
-                    <ComboBoxItem Content="Pending"/>
-                    <ComboBoxItem Content="Confirmed"/>
-                    <ComboBoxItem Content="Completed"/>
-                    <ComboBoxItem Content="Cancelled"/>
-                </ComboBox>
+                <TextBlock Text="{Binding Status}" FontWeight="Bold" Margin="0,0,0,8"/>
                 <TextBlock Text="Ghi chú"/>
                 <TextBox Text="{Binding Notes}" AcceptsReturn="True" MinHeight="60" TextWrapping="Wrap" Margin="0,0,0,12"/>
 

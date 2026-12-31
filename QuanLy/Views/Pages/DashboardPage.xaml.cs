@@ -47,11 +47,14 @@ namespace QuanLy.Views.Pages
 
         private void LoadRecentAppointments()
         {
-            var appointments = new ObservableCollection<Appointment>(_appointmentService.GetAppointment());
-           
+            var all = _appointmentService.GetAppointment();
 
-            RecentAppointmentsGrid.ItemsSource =
-                appointments.Take(5);
+            TotalText.Text = all.Count.ToString();
+            PendingText.Text = all.Count(a => a.Status == "Pending").ToString();
+            CompletedText.Text = all.Count(a => a.Status == "Completed").ToString();
+            TodayText.Text = all.Count(a => a.AppointmentDate.Date == DateTime.Today).ToString();
+
+            RecentAppointmentsGrid.ItemsSource = all.Take(5).ToList();
         }
     }
 }
