@@ -63,7 +63,7 @@ namespace QuanLy.Views.Pages
 
         private void ApplyFilter()
         {
-            string keyword = SearchTextBox.Text.Trim().ToLower();
+           /* string keyword = SearchTextBox.Text.Trim().ToLower();
 
             string status =
                 (StatusFilter.SelectedItem as ComboBoxItem)
@@ -88,7 +88,7 @@ namespace QuanLy.Views.Pages
                 return matchesSearch && matchesStatus;
             };
 
-            _appointmentView.Refresh();
+            _appointmentView.Refresh();*/
         }
 
         private void SearchTextBox_TextChanged(

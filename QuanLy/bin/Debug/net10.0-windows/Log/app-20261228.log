@@ -1,0 +1,2169 @@
+2026-12-28 17:06:33.083 [INF] QuanLy.App: Application started.
+2026-12-28 17:06:33.303 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:07:16.074 [INF] QuanLy.App: Application started.
+2026-12-28 17:07:16.217 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:07:30.247 [INF] QuanLy.App: Application started.
+2026-12-28 17:07:30.363 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:07:53.207 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microsoft.EntityFrameworkCore.Sqlite:10.0.15' with options: None
+2026-12-28 17:07:53.267 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Include(u => u.Customer)
+    .FirstOrDefault(u => u.Username == @username)'
+2026-12-28 17:07:53.326 [DBG] Microsoft.EntityFrameworkCore.Query: Including navigation: 'User.Customer'.
+2026-12-28 17:07:53.531 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<User>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<User>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            User entity;
+            Customer entity;
+            entity = 
+            {
+                MaterializationContext materializationContext1;
+                IEntityType entityType1;
+                User instance1;
+                InternalEntityEntry entry1;
+                bool hasNullKey1;
+                materializationContext1 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance1 = default(User);
+                entry1 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: User.UserId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindPrimaryKey()], 
+                    keyValues: new object[]{ (object)dataReader.GetInt32(0) }, 
+                    throwOnNullKey: True, 
+                    hasNullKey: hasNullKey1);
+                !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                {
+                    entityType1 = entry1.EntityType;
+                    return instance1 = (User)entry1.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot1;
+                    shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType1 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("QuanLy.Models.User")];
+                    instance1 = switch (entityType1)
+                    {
+                        case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]: 
+                            {
+                                return 
+                                {
+                                    User instance;
+                                    instance = new User();
+                                    instance.<UserId>k__BackingField = dataReader.GetInt32(0);
+                                    instance.<IsActive>k__BackingField = dataReader.GetBoolean(1);
+                                    instance.<PasswordHash>k__BackingField = dataReader.GetString(2);
+                                    instance.<Role>k__BackingField = Invoke(((EnumToNumberConverter<UserRole, int>)((IReadOnlyProperty)[LIFTABLE Constant: Property: User.Role (UserRole) Required | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindProperty("Role")]).GetTypeMapping().Converter).ConvertFromProviderTyped, dataReader.GetInt32(3));
+                                    instance.<Username>k__BackingField = dataReader.GetString(4);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext1.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(User)
+                    }
+                    ;
+                    entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType1, 
+                        entity: instance1, 
+                        snapshot: shadowSnapshot1);
+                    return instance1;
+                } : default(void);
+                return instance1;
+            };
+            entity = 
+            {
+                MaterializationContext materializationContext2;
+                IEntityType entityType2;
+                Customer instance2;
+                InternalEntityEntry entry2;
+                bool hasNullKey2;
+                materializationContext2 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance2 = default(Customer);
+                entry2 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: Customer.CustomerId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindPrimaryKey()], 
+                    keyValues: new object[]{ dataReader.IsDBNull(5) ? default(object) : (object)dataReader.GetInt32(5) }, 
+                    throwOnNullKey: False, 
+                    hasNullKey: hasNullKey2);
+                !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                {
+                    entityType2 = entry2.EntityType;
+                    return instance2 = (Customer)entry2.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot2;
+                    shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType2 = [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")];
+                    instance2 = switch (entityType2)
+                    {
+                        case [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]: 
+                            {
+                                return 
+                                {
+                                    Customer instance;
+                                    instance = new Customer();
+                                    instance.<CustomerId>k__BackingField = dataReader.IsDBNull(5) ? default(int) : dataReader.GetInt32(5);
+                                    instance.<Address>k__BackingField = dataReader.IsDBNull(6) ? default(string) : dataReader.GetString(6);
+                                    instance.<CreatedAt>k__BackingField = dataReader.IsDBNull(7) ? default(DateTime) : dataReader.GetDateTime(7);
+                                    instance.<Email>k__BackingField = dataReader.IsDBNull(8) ? default(string) : dataReader.GetString(8);
+                                    instance.<FullName>k__BackingField = dataReader.IsDBNull(9) ? default(string) : dataReader.GetString(9);
+                                    instance.<Phone>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                    instance.<UserId>k__BackingField = dataReader.IsDBNull(11) ? default(int?) : (int?)dataReader.GetInt32(11);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext2.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(Customer)
+                    }
+                    ;
+                    entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType2, 
+                        entity: instance2, 
+                        snapshot: shadowSnapshot2);
+                    return instance2;
+                } : default(void);
+                return instance2;
+            };
+            ShaperProcessingExpressionVisitor.IncludeReference<User, User, Customer>(
+                queryContext: queryContext, 
+                entity: entity, 
+                relatedEntity: entity, 
+                navigation: [LIFTABLE Constant: Navigation: User.Customer (Customer) Optional ToDependent Customer Inverse: User | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindNavigation("Customer")], 
+                inverseNavigation: [LIFTABLE Constant: Navigation: Customer.User (User) Optional ToPrincipal User Inverse: Customer | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindNavigation("User")], 
+                fixup: (namelessParameter{9}, namelessParameter{10}) => 
+                {
+                    namelessParameter{9}.<Customer>k__BackingField = namelessParameter{10};
+                    return namelessParameter{10}.<User>k__BackingField = namelessParameter{9};
+                }, 
+                trackingQuery: True);
+            return entity;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:07:53.559 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Creating DbConnection.
+2026-12-28 17:07:53.571 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Created DbConnection. (10ms).
+2026-12-28 17:07:53.574 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'PetSpa.db'.
+2026-12-28 17:07:53.585 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'D:\study\IT008\Spa thu cung\QuanLy\bin\Debug\net10.0-windows\PetSpa.db'.
+2026-12-28 17:07:53.587 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:07:53.592 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (2ms).
+2026-12-28 17:07:53.595 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (7ms).
+2026-12-28 17:07:53.601 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 3)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:07:53.616 [ERR] Microsoft.EntityFrameworkCore.Database.Command: Failed executing DbCommand (15ms) [Parameters=[@username='?' (Size = 3)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:07:53.619 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'D:\study\IT008\Spa thu cung\QuanLy\bin\Debug\net10.0-windows\PetSpa.db'.
+2026-12-28 17:07:53.624 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'PetSpa.db' (2ms).
+2026-12-28 17:07:53.639 [ERR] Microsoft.EntityFrameworkCore.Query: An exception occurred while iterating over the results of a query for context type 'QuanLy.Data.AppDbContext'.
+Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 1: 'no such table: Users'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 1: 'no such table: Users'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 17:07:57.197 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: 'AppDbContext' disposed.
+2026-12-28 17:07:57.200 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposing connection to database 'main' on server 'PetSpa.db'.
+2026-12-28 17:07:57.201 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposed connection to database 'main' on server 'PetSpa.db' (0ms).
+2026-12-28 17:08:57.963 [INF] QuanLy.App: Application started.
+2026-12-28 17:08:58.087 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:09:05.462 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microsoft.EntityFrameworkCore.Sqlite:10.0.15' with options: None
+2026-12-28 17:09:05.517 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Include(u => u.Customer)
+    .FirstOrDefault(u => u.Username == @username)'
+2026-12-28 17:09:05.574 [DBG] Microsoft.EntityFrameworkCore.Query: Including navigation: 'User.Customer'.
+2026-12-28 17:09:05.765 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<User>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<User>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            User entity;
+            Customer entity;
+            entity = 
+            {
+                MaterializationContext materializationContext1;
+                IEntityType entityType1;
+                User instance1;
+                InternalEntityEntry entry1;
+                bool hasNullKey1;
+                materializationContext1 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance1 = default(User);
+                entry1 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: User.UserId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindPrimaryKey()], 
+                    keyValues: new object[]{ (object)dataReader.GetInt32(0) }, 
+                    throwOnNullKey: True, 
+                    hasNullKey: hasNullKey1);
+                !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                {
+                    entityType1 = entry1.EntityType;
+                    return instance1 = (User)entry1.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot1;
+                    shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType1 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("QuanLy.Models.User")];
+                    instance1 = switch (entityType1)
+                    {
+                        case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]: 
+                            {
+                                return 
+                                {
+                                    User instance;
+                                    instance = new User();
+                                    instance.<UserId>k__BackingField = dataReader.GetInt32(0);
+                                    instance.<IsActive>k__BackingField = dataReader.GetBoolean(1);
+                                    instance.<PasswordHash>k__BackingField = dataReader.GetString(2);
+                                    instance.<Role>k__BackingField = Invoke(((EnumToNumberConverter<UserRole, int>)((IReadOnlyProperty)[LIFTABLE Constant: Property: User.Role (UserRole) Required | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindProperty("Role")]).GetTypeMapping().Converter).ConvertFromProviderTyped, dataReader.GetInt32(3));
+                                    instance.<Username>k__BackingField = dataReader.GetString(4);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext1.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(User)
+                    }
+                    ;
+                    entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType1, 
+                        entity: instance1, 
+                        snapshot: shadowSnapshot1);
+                    return instance1;
+                } : default(void);
+                return instance1;
+            };
+            entity = 
+            {
+                MaterializationContext materializationContext2;
+                IEntityType entityType2;
+                Customer instance2;
+                InternalEntityEntry entry2;
+                bool hasNullKey2;
+                materializationContext2 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance2 = default(Customer);
+                entry2 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: Customer.CustomerId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindPrimaryKey()], 
+                    keyValues: new object[]{ dataReader.IsDBNull(5) ? default(object) : (object)dataReader.GetInt32(5) }, 
+                    throwOnNullKey: False, 
+                    hasNullKey: hasNullKey2);
+                !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                {
+                    entityType2 = entry2.EntityType;
+                    return instance2 = (Customer)entry2.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot2;
+                    shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType2 = [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")];
+                    instance2 = switch (entityType2)
+                    {
+                        case [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]: 
+                            {
+                                return 
+                                {
+                                    Customer instance;
+                                    instance = new Customer();
+                                    instance.<CustomerId>k__BackingField = dataReader.IsDBNull(5) ? default(int) : dataReader.GetInt32(5);
+                                    instance.<Address>k__BackingField = dataReader.IsDBNull(6) ? default(string) : dataReader.GetString(6);
+                                    instance.<CreatedAt>k__BackingField = dataReader.IsDBNull(7) ? default(DateTime) : dataReader.GetDateTime(7);
+                                    instance.<Email>k__BackingField = dataReader.IsDBNull(8) ? default(string) : dataReader.GetString(8);
+                                    instance.<FullName>k__BackingField = dataReader.IsDBNull(9) ? default(string) : dataReader.GetString(9);
+                                    instance.<Phone>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                    instance.<UserId>k__BackingField = dataReader.IsDBNull(11) ? default(int?) : (int?)dataReader.GetInt32(11);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext2.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(Customer)
+                    }
+                    ;
+                    entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType2, 
+                        entity: instance2, 
+                        snapshot: shadowSnapshot2);
+                    return instance2;
+                } : default(void);
+                return instance2;
+            };
+            ShaperProcessingExpressionVisitor.IncludeReference<User, User, Customer>(
+                queryContext: queryContext, 
+                entity: entity, 
+                relatedEntity: entity, 
+                navigation: [LIFTABLE Constant: Navigation: User.Customer (Customer) Optional ToDependent Customer Inverse: User | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindNavigation("Customer")], 
+                inverseNavigation: [LIFTABLE Constant: Navigation: Customer.User (User) Optional ToPrincipal User Inverse: Customer | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindNavigation("User")], 
+                fixup: (namelessParameter{9}, namelessParameter{10}) => 
+                {
+                    namelessParameter{9}.<Customer>k__BackingField = namelessParameter{10};
+                    return namelessParameter{10}.<User>k__BackingField = namelessParameter{9};
+                }, 
+                trackingQuery: True);
+            return entity;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:09:05.794 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Creating DbConnection.
+2026-12-28 17:09:05.805 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Created DbConnection. (9ms).
+2026-12-28 17:09:05.808 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'PetSpa.db'.
+2026-12-28 17:09:05.819 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'D:\study\IT008\Spa thu cung\QuanLy\bin\Debug\net10.0-windows\PetSpa.db'.
+2026-12-28 17:09:05.822 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:09:05.826 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (2ms).
+2026-12-28 17:09:05.829 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (7ms).
+2026-12-28 17:09:05.834 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 3)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:09:05.851 [ERR] Microsoft.EntityFrameworkCore.Database.Command: Failed executing DbCommand (18ms) [Parameters=[@username='?' (Size = 3)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:09:05.854 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'D:\study\IT008\Spa thu cung\QuanLy\bin\Debug\net10.0-windows\PetSpa.db'.
+2026-12-28 17:09:05.859 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'PetSpa.db' (2ms).
+2026-12-28 17:09:05.873 [ERR] Microsoft.EntityFrameworkCore.Query: An exception occurred while iterating over the results of a query for context type 'QuanLy.Data.AppDbContext'.
+Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 1: 'no such table: Users'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 1: 'no such table: Users'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 17:09:48.135 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Any(u => u.Username == @username)'
+2026-12-28 17:09:48.141 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE u.Username == @username)) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE u.Username == @username), 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            bool? value1;
+            value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+            return (bool)value1;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:09:48.145 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'PetSpa.db'.
+2026-12-28 17:09:48.145 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'D:\study\IT008\Spa thu cung\QuanLy\bin\Debug\net10.0-windows\PetSpa.db'.
+2026-12-28 17:09:48.146 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:09:48.146 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+2026-12-28 17:09:48.146 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+2026-12-28 17:09:48.146 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS "u"
+    WHERE "u"."Username" = @username)
+2026-12-28 17:09:48.146 [ERR] Microsoft.EntityFrameworkCore.Database.Command: Failed executing DbCommand (1ms) [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS "u"
+    WHERE "u"."Username" = @username)
+2026-12-28 17:09:48.146 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'D:\study\IT008\Spa thu cung\QuanLy\bin\Debug\net10.0-windows\PetSpa.db'.
+2026-12-28 17:09:48.146 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'PetSpa.db' (0ms).
+2026-12-28 17:09:48.147 [ERR] Microsoft.EntityFrameworkCore.Query: An exception occurred while iterating over the results of a query for context type 'QuanLy.Data.AppDbContext'.
+Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 1: 'no such table: Users'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 1: 'no such table: Users'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 17:09:50.237 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: 'AppDbContext' disposed.
+2026-12-28 17:09:50.239 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposing connection to database 'main' on server 'PetSpa.db'.
+2026-12-28 17:09:50.240 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposed connection to database 'main' on server 'PetSpa.db' (0ms).
+2026-12-28 17:11:45.888 [INF] QuanLy.App: Application started.
+2026-12-28 17:11:46.037 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:11:51.700 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microsoft.EntityFrameworkCore.Sqlite:10.0.15' with options: None
+2026-12-28 17:11:51.749 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Include(u => u.Customer)
+    .FirstOrDefault(u => u.Username == @username)'
+2026-12-28 17:11:51.805 [DBG] Microsoft.EntityFrameworkCore.Query: Including navigation: 'User.Customer'.
+2026-12-28 17:11:51.983 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<User>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<User>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            User entity;
+            Customer entity;
+            entity = 
+            {
+                MaterializationContext materializationContext1;
+                IEntityType entityType1;
+                User instance1;
+                InternalEntityEntry entry1;
+                bool hasNullKey1;
+                materializationContext1 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance1 = default(User);
+                entry1 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: User.UserId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindPrimaryKey()], 
+                    keyValues: new object[]{ (object)dataReader.GetInt32(0) }, 
+                    throwOnNullKey: True, 
+                    hasNullKey: hasNullKey1);
+                !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                {
+                    entityType1 = entry1.EntityType;
+                    return instance1 = (User)entry1.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot1;
+                    shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType1 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("QuanLy.Models.User")];
+                    instance1 = switch (entityType1)
+                    {
+                        case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]: 
+                            {
+                                return 
+                                {
+                                    User instance;
+                                    instance = new User();
+                                    instance.<UserId>k__BackingField = dataReader.GetInt32(0);
+                                    instance.<IsActive>k__BackingField = dataReader.GetBoolean(1);
+                                    instance.<PasswordHash>k__BackingField = dataReader.GetString(2);
+                                    instance.<Role>k__BackingField = Invoke(((EnumToNumberConverter<UserRole, int>)((IReadOnlyProperty)[LIFTABLE Constant: Property: User.Role (UserRole) Required | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindProperty("Role")]).GetTypeMapping().Converter).ConvertFromProviderTyped, dataReader.GetInt32(3));
+                                    instance.<Username>k__BackingField = dataReader.GetString(4);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext1.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(User)
+                    }
+                    ;
+                    entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType1, 
+                        entity: instance1, 
+                        snapshot: shadowSnapshot1);
+                    return instance1;
+                } : default(void);
+                return instance1;
+            };
+            entity = 
+            {
+                MaterializationContext materializationContext2;
+                IEntityType entityType2;
+                Customer instance2;
+                InternalEntityEntry entry2;
+                bool hasNullKey2;
+                materializationContext2 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance2 = default(Customer);
+                entry2 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: Customer.CustomerId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindPrimaryKey()], 
+                    keyValues: new object[]{ dataReader.IsDBNull(5) ? default(object) : (object)dataReader.GetInt32(5) }, 
+                    throwOnNullKey: False, 
+                    hasNullKey: hasNullKey2);
+                !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                {
+                    entityType2 = entry2.EntityType;
+                    return instance2 = (Customer)entry2.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot2;
+                    shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType2 = [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")];
+                    instance2 = switch (entityType2)
+                    {
+                        case [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]: 
+                            {
+                                return 
+                                {
+                                    Customer instance;
+                                    instance = new Customer();
+                                    instance.<CustomerId>k__BackingField = dataReader.IsDBNull(5) ? default(int) : dataReader.GetInt32(5);
+                                    instance.<Address>k__BackingField = dataReader.IsDBNull(6) ? default(string) : dataReader.GetString(6);
+                                    instance.<CreatedAt>k__BackingField = dataReader.IsDBNull(7) ? default(DateTime) : dataReader.GetDateTime(7);
+                                    instance.<Email>k__BackingField = dataReader.IsDBNull(8) ? default(string) : dataReader.GetString(8);
+                                    instance.<FullName>k__BackingField = dataReader.IsDBNull(9) ? default(string) : dataReader.GetString(9);
+                                    instance.<Phone>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                    instance.<UserId>k__BackingField = dataReader.IsDBNull(11) ? default(int?) : (int?)dataReader.GetInt32(11);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext2.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(Customer)
+                    }
+                    ;
+                    entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType2, 
+                        entity: instance2, 
+                        snapshot: shadowSnapshot2);
+                    return instance2;
+                } : default(void);
+                return instance2;
+            };
+            ShaperProcessingExpressionVisitor.IncludeReference<User, User, Customer>(
+                queryContext: queryContext, 
+                entity: entity, 
+                relatedEntity: entity, 
+                navigation: [LIFTABLE Constant: Navigation: User.Customer (Customer) Optional ToDependent Customer Inverse: User | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindNavigation("Customer")], 
+                inverseNavigation: [LIFTABLE Constant: Navigation: Customer.User (User) Optional ToPrincipal User Inverse: Customer | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindNavigation("User")], 
+                fixup: (namelessParameter{9}, namelessParameter{10}) => 
+                {
+                    namelessParameter{9}.<Customer>k__BackingField = namelessParameter{10};
+                    return namelessParameter{10}.<User>k__BackingField = namelessParameter{9};
+                }, 
+                trackingQuery: True);
+            return entity;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:11:52.010 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Creating DbConnection.
+2026-12-28 17:11:52.020 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Created DbConnection. (8ms).
+2026-12-28 17:11:52.023 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'PetSpa.db'.
+2026-12-28 17:11:52.033 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'D:\study\IT008\Spa thu cung\QuanLy\bin\Debug\net10.0-windows\PetSpa.db'.
+2026-12-28 17:11:52.036 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:11:52.041 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (2ms).
+2026-12-28 17:11:52.044 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (8ms).
+2026-12-28 17:11:52.050 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 1)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:11:52.064 [ERR] Microsoft.EntityFrameworkCore.Database.Command: Failed executing DbCommand (15ms) [Parameters=[@username='?' (Size = 1)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:11:52.066 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'D:\study\IT008\Spa thu cung\QuanLy\bin\Debug\net10.0-windows\PetSpa.db'.
+2026-12-28 17:11:52.071 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'PetSpa.db' (2ms).
+2026-12-28 17:11:52.086 [ERR] Microsoft.EntityFrameworkCore.Query: An exception occurred while iterating over the results of a query for context type 'QuanLy.Data.AppDbContext'.
+Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 1: 'no such table: Users'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 1: 'no such table: Users'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 17:11:57.831 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: 'AppDbContext' disposed.
+2026-12-28 17:11:57.833 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposing connection to database 'main' on server 'PetSpa.db'.
+2026-12-28 17:11:57.834 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposed connection to database 'main' on server 'PetSpa.db' (0ms).
+2026-12-28 17:17:08.766 [INF] QuanLy.App: Application started.
+2026-12-28 17:17:08.905 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:17:14.101 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microsoft.EntityFrameworkCore.Sqlite:10.0.15' with options: None
+2026-12-28 17:17:14.151 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Include(u => u.Customer)
+    .FirstOrDefault(u => u.Username == @username)'
+2026-12-28 17:17:14.203 [DBG] Microsoft.EntityFrameworkCore.Query: Including navigation: 'User.Customer'.
+2026-12-28 17:17:14.379 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<User>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<User>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            User entity;
+            Customer entity;
+            entity = 
+            {
+                MaterializationContext materializationContext1;
+                IEntityType entityType1;
+                User instance1;
+                InternalEntityEntry entry1;
+                bool hasNullKey1;
+                materializationContext1 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance1 = default(User);
+                entry1 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: User.UserId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindPrimaryKey()], 
+                    keyValues: new object[]{ (object)dataReader.GetInt32(0) }, 
+                    throwOnNullKey: True, 
+                    hasNullKey: hasNullKey1);
+                !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                {
+                    entityType1 = entry1.EntityType;
+                    return instance1 = (User)entry1.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot1;
+                    shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType1 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("QuanLy.Models.User")];
+                    instance1 = switch (entityType1)
+                    {
+                        case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]: 
+                            {
+                                return 
+                                {
+                                    User instance;
+                                    instance = new User();
+                                    instance.<UserId>k__BackingField = dataReader.GetInt32(0);
+                                    instance.<IsActive>k__BackingField = dataReader.GetBoolean(1);
+                                    instance.<PasswordHash>k__BackingField = dataReader.GetString(2);
+                                    instance.<Role>k__BackingField = Invoke(((EnumToNumberConverter<UserRole, int>)((IReadOnlyProperty)[LIFTABLE Constant: Property: User.Role (UserRole) Required | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindProperty("Role")]).GetTypeMapping().Converter).ConvertFromProviderTyped, dataReader.GetInt32(3));
+                                    instance.<Username>k__BackingField = dataReader.GetString(4);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext1.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(User)
+                    }
+                    ;
+                    entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType1, 
+                        entity: instance1, 
+                        snapshot: shadowSnapshot1);
+                    return instance1;
+                } : default(void);
+                return instance1;
+            };
+            entity = 
+            {
+                MaterializationContext materializationContext2;
+                IEntityType entityType2;
+                Customer instance2;
+                InternalEntityEntry entry2;
+                bool hasNullKey2;
+                materializationContext2 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance2 = default(Customer);
+                entry2 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: Customer.CustomerId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindPrimaryKey()], 
+                    keyValues: new object[]{ dataReader.IsDBNull(5) ? default(object) : (object)dataReader.GetInt32(5) }, 
+                    throwOnNullKey: False, 
+                    hasNullKey: hasNullKey2);
+                !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                {
+                    entityType2 = entry2.EntityType;
+                    return instance2 = (Customer)entry2.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot2;
+                    shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType2 = [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")];
+                    instance2 = switch (entityType2)
+                    {
+                        case [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]: 
+                            {
+                                return 
+                                {
+                                    Customer instance;
+                                    instance = new Customer();
+                                    instance.<CustomerId>k__BackingField = dataReader.IsDBNull(5) ? default(int) : dataReader.GetInt32(5);
+                                    instance.<Address>k__BackingField = dataReader.IsDBNull(6) ? default(string) : dataReader.GetString(6);
+                                    instance.<CreatedAt>k__BackingField = dataReader.IsDBNull(7) ? default(DateTime) : dataReader.GetDateTime(7);
+                                    instance.<Email>k__BackingField = dataReader.IsDBNull(8) ? default(string) : dataReader.GetString(8);
+                                    instance.<FullName>k__BackingField = dataReader.IsDBNull(9) ? default(string) : dataReader.GetString(9);
+                                    instance.<Phone>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                    instance.<UserId>k__BackingField = dataReader.IsDBNull(11) ? default(int?) : (int?)dataReader.GetInt32(11);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext2.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(Customer)
+                    }
+                    ;
+                    entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType2, 
+                        entity: instance2, 
+                        snapshot: shadowSnapshot2);
+                    return instance2;
+                } : default(void);
+                return instance2;
+            };
+            ShaperProcessingExpressionVisitor.IncludeReference<User, User, Customer>(
+                queryContext: queryContext, 
+                entity: entity, 
+                relatedEntity: entity, 
+                navigation: [LIFTABLE Constant: Navigation: User.Customer (Customer) Optional ToDependent Customer Inverse: User | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindNavigation("Customer")], 
+                inverseNavigation: [LIFTABLE Constant: Navigation: Customer.User (User) Optional ToPrincipal User Inverse: Customer | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindNavigation("User")], 
+                fixup: (namelessParameter{9}, namelessParameter{10}) => 
+                {
+                    namelessParameter{9}.<Customer>k__BackingField = namelessParameter{10};
+                    return namelessParameter{10}.<User>k__BackingField = namelessParameter{9};
+                }, 
+                trackingQuery: True);
+            return entity;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:17:14.405 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Creating DbConnection.
+2026-12-28 17:17:14.415 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Created DbConnection. (8ms).
+2026-12-28 17:17:14.418 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\PetSpa.db'.
+2026-12-28 17:17:14.428 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\PetSpa.db'.
+2026-12-28 17:17:14.430 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:17:14.435 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (2ms).
+2026-12-28 17:17:14.438 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (6ms).
+2026-12-28 17:17:14.444 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 3)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:17:14.457 [ERR] Microsoft.EntityFrameworkCore.Database.Command: Failed executing DbCommand (14ms) [Parameters=[@username='?' (Size = 3)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:17:14.460 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\PetSpa.db'.
+2026-12-28 17:17:14.466 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\PetSpa.db' (3ms).
+2026-12-28 17:17:14.479 [ERR] Microsoft.EntityFrameworkCore.Query: An exception occurred while iterating over the results of a query for context type 'QuanLy.Data.AppDbContext'.
+Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 1: 'no such table: Users'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 1: 'no such table: Users'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 17:17:25.480 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: 'AppDbContext' disposed.
+2026-12-28 17:17:25.482 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\PetSpa.db'.
+2026-12-28 17:17:25.482 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\PetSpa.db' (0ms).
+2026-12-28 17:22:38.870 [INF] QuanLy.App: Application started.
+2026-12-28 17:22:38.986 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:22:43.415 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microsoft.EntityFrameworkCore.Sqlite:10.0.15' with options: None
+2026-12-28 17:22:43.464 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Include(u => u.Customer)
+    .FirstOrDefault(u => u.Username == @username)'
+2026-12-28 17:22:43.521 [DBG] Microsoft.EntityFrameworkCore.Query: Including navigation: 'User.Customer'.
+2026-12-28 17:22:43.706 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<User>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<User>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            User entity;
+            Customer entity;
+            entity = 
+            {
+                MaterializationContext materializationContext1;
+                IEntityType entityType1;
+                User instance1;
+                InternalEntityEntry entry1;
+                bool hasNullKey1;
+                materializationContext1 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance1 = default(User);
+                entry1 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: User.UserId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindPrimaryKey()], 
+                    keyValues: new object[]{ (object)dataReader.GetInt32(0) }, 
+                    throwOnNullKey: True, 
+                    hasNullKey: hasNullKey1);
+                !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                {
+                    entityType1 = entry1.EntityType;
+                    return instance1 = (User)entry1.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot1;
+                    shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType1 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("QuanLy.Models.User")];
+                    instance1 = switch (entityType1)
+                    {
+                        case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]: 
+                            {
+                                return 
+                                {
+                                    User instance;
+                                    instance = new User();
+                                    instance.<UserId>k__BackingField = dataReader.GetInt32(0);
+                                    instance.<IsActive>k__BackingField = dataReader.GetBoolean(1);
+                                    instance.<PasswordHash>k__BackingField = dataReader.GetString(2);
+                                    instance.<Role>k__BackingField = Invoke(((EnumToNumberConverter<UserRole, int>)((IReadOnlyProperty)[LIFTABLE Constant: Property: User.Role (UserRole) Required | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindProperty("Role")]).GetTypeMapping().Converter).ConvertFromProviderTyped, dataReader.GetInt32(3));
+                                    instance.<Username>k__BackingField = dataReader.GetString(4);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext1.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(User)
+                    }
+                    ;
+                    entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType1, 
+                        entity: instance1, 
+                        snapshot: shadowSnapshot1);
+                    return instance1;
+                } : default(void);
+                return instance1;
+            };
+            entity = 
+            {
+                MaterializationContext materializationContext2;
+                IEntityType entityType2;
+                Customer instance2;
+                InternalEntityEntry entry2;
+                bool hasNullKey2;
+                materializationContext2 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance2 = default(Customer);
+                entry2 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: Customer.CustomerId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindPrimaryKey()], 
+                    keyValues: new object[]{ dataReader.IsDBNull(5) ? default(object) : (object)dataReader.GetInt32(5) }, 
+                    throwOnNullKey: False, 
+                    hasNullKey: hasNullKey2);
+                !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                {
+                    entityType2 = entry2.EntityType;
+                    return instance2 = (Customer)entry2.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot2;
+                    shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType2 = [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")];
+                    instance2 = switch (entityType2)
+                    {
+                        case [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]: 
+                            {
+                                return 
+                                {
+                                    Customer instance;
+                                    instance = new Customer();
+                                    instance.<CustomerId>k__BackingField = dataReader.IsDBNull(5) ? default(int) : dataReader.GetInt32(5);
+                                    instance.<Address>k__BackingField = dataReader.IsDBNull(6) ? default(string) : dataReader.GetString(6);
+                                    instance.<CreatedAt>k__BackingField = dataReader.IsDBNull(7) ? default(DateTime) : dataReader.GetDateTime(7);
+                                    instance.<Email>k__BackingField = dataReader.IsDBNull(8) ? default(string) : dataReader.GetString(8);
+                                    instance.<FullName>k__BackingField = dataReader.IsDBNull(9) ? default(string) : dataReader.GetString(9);
+                                    instance.<Phone>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                    instance.<UserId>k__BackingField = dataReader.IsDBNull(11) ? default(int?) : (int?)dataReader.GetInt32(11);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext2.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(Customer)
+                    }
+                    ;
+                    entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType2, 
+                        entity: instance2, 
+                        snapshot: shadowSnapshot2);
+                    return instance2;
+                } : default(void);
+                return instance2;
+            };
+            ShaperProcessingExpressionVisitor.IncludeReference<User, User, Customer>(
+                queryContext: queryContext, 
+                entity: entity, 
+                relatedEntity: entity, 
+                navigation: [LIFTABLE Constant: Navigation: User.Customer (Customer) Optional ToDependent Customer Inverse: User | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindNavigation("Customer")], 
+                inverseNavigation: [LIFTABLE Constant: Navigation: Customer.User (User) Optional ToPrincipal User Inverse: Customer | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindNavigation("User")], 
+                fixup: (namelessParameter{9}, namelessParameter{10}) => 
+                {
+                    namelessParameter{9}.<Customer>k__BackingField = namelessParameter{10};
+                    return namelessParameter{10}.<User>k__BackingField = namelessParameter{9};
+                }, 
+                trackingQuery: True);
+            return entity;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:22:43.733 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Creating DbConnection.
+2026-12-28 17:22:43.743 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Created DbConnection. (8ms).
+2026-12-28 17:22:43.746 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:22:43.757 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:22:43.760 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:22:43.765 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (2ms).
+2026-12-28 17:22:43.767 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (7ms).
+2026-12-28 17:22:43.774 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 3)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:22:43.788 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (16ms) [Parameters=[@username='?' (Size = 3)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:22:43.793 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:22:43.798 [DBG] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' is being disposed after spending 5ms reading results.
+2026-12-28 17:22:43.800 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:22:43.803 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (2ms).
+2026-12-28 17:22:48.674 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: 'AppDbContext' disposed.
+2026-12-28 17:22:48.676 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:22:48.677 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (0ms).
+2026-12-28 17:23:22.434 [INF] QuanLy.App: Application started.
+2026-12-28 17:23:22.588 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:23:58.462 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microsoft.EntityFrameworkCore.Sqlite:10.0.15' with options: None
+2026-12-28 17:23:58.490 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Any(u => u.Username == @username)'
+2026-12-28 17:23:58.663 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE u.Username == @username)) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Users AS u
+                WHERE u.Username == @username), 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            bool? value1;
+            value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+            return (bool)value1;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:23:58.689 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Creating DbConnection.
+2026-12-28 17:23:58.699 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Created DbConnection. (8ms).
+2026-12-28 17:23:58.702 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.713 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.721 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:23:58.726 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (4ms).
+2026-12-28 17:23:58.728 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (9ms).
+2026-12-28 17:23:58.734 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS "u"
+    WHERE "u"."Username" = @username)
+2026-12-28 17:23:58.747 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (15ms) [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS "u"
+    WHERE "u"."Username" = @username)
+2026-12-28 17:23:58.753 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.757 [DBG] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' is being disposed after spending 6ms reading results.
+2026-12-28 17:23:58.759 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.761 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (1ms).
+2026-12-28 17:23:58.762 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<Customer>()
+    .Any(c => c.Phone == @phone)'
+2026-12-28 17:23:58.765 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Customers AS c
+                WHERE c.Phone == @phone)) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT EXISTS (
+                SELECT 1
+                FROM Customers AS c
+                WHERE c.Phone == @phone), 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            bool? value1;
+            value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+            return (bool)value1;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:23:58.765 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.765 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.765 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:23:58.765 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+2026-12-28 17:23:58.765 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+2026-12-28 17:23:58.765 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@phone='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Customers" AS "c"
+    WHERE "c"."Phone" = @phone)
+2026-12-28 17:23:58.766 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[@phone='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Customers" AS "c"
+    WHERE "c"."Phone" = @phone)
+2026-12-28 17:23:58.766 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.766 [DBG] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' is being disposed after spending 0ms reading results.
+2026-12-28 17:23:58.766 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.766 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (0ms).
+2026-12-28 17:23:58.772 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.773 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.774 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Beginning transaction with isolation level 'Unspecified'.
+2026-12-28 17:23:58.777 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Began transaction with isolation level 'Serializable'.
+2026-12-28 17:23:58.820 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: 'AppDbContext' generated a temporary value for the property 'User.UserId'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:23:58.863 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: Context 'AppDbContext' started tracking 'User' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:23:58.865 [DBG] Microsoft.EntityFrameworkCore.Update: SaveChanges starting for 'AppDbContext'.
+2026-12-28 17:23:58.867 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: DetectChanges starting for 'AppDbContext'.
+2026-12-28 17:23:58.877 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: DetectChanges completed for 'AppDbContext'.
+2026-12-28 17:23:58.921 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Creating transaction savepoint.
+2026-12-28 17:23:58.923 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Created transaction savepoint.
+2026-12-28 17:23:58.924 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:23:58.924 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+2026-12-28 17:23:58.926 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (1ms).
+2026-12-28 17:23:58.926 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?' (DbType = Boolean), @p1='?' (Size = 69), @p2='?' (DbType = Int32), @p3='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("IsActive", "PasswordHash", "Role", "Username")
+VALUES (@p0, @p1, @p2, @p3)
+RETURNING "UserId";
+2026-12-28 17:23:58.927 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Boolean), @p1='?' (Size = 69), @p2='?' (DbType = Int32), @p3='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("IsActive", "PasswordHash", "Role", "Username")
+VALUES (@p0, @p1, @p2, @p3)
+RETURNING "UserId";
+2026-12-28 17:23:58.935 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: The foreign key property 'User.UserId' was detected as changed. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-28 17:23:58.938 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.938 [DBG] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' is being disposed after spending 10ms reading results.
+2026-12-28 17:23:58.939 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Releasing transaction savepoint.
+2026-12-28 17:23:58.940 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Released transaction savepoint.
+2026-12-28 17:23:58.948 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: An entity of type 'User' tracked by 'AppDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:23:58.948 [DBG] Microsoft.EntityFrameworkCore.Update: SaveChanges completed for 'AppDbContext' with 1 entities written to the database.
+2026-12-28 17:23:58.951 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: 'AppDbContext' generated a temporary value for the property 'Customer.CustomerId'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:23:58.967 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: The navigation 'Customer.User' was detected as changed. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:23:58.970 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: The navigation 'User.Customer' was detected as changed. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:23:58.973 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: Context 'AppDbContext' started tracking 'Customer' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:23:58.973 [DBG] Microsoft.EntityFrameworkCore.Update: SaveChanges starting for 'AppDbContext'.
+2026-12-28 17:23:58.973 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: DetectChanges starting for 'AppDbContext'.
+2026-12-28 17:23:58.979 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: DetectChanges completed for 'AppDbContext'.
+2026-12-28 17:23:58.981 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Creating transaction savepoint.
+2026-12-28 17:23:58.981 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Created transaction savepoint.
+2026-12-28 17:23:58.981 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:23:58.981 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+2026-12-28 17:23:58.981 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+2026-12-28 17:23:58.981 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?' (Size = 14), @p3='?' (Size = 13), @p4='?' (Size = 10), @p5='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Customers" ("Address", "CreatedAt", "Email", "FullName", "Phone", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5)
+RETURNING "CustomerId";
+2026-12-28 17:23:58.982 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (1ms) [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?' (Size = 14), @p3='?' (Size = 13), @p4='?' (Size = 10), @p5='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Customers" ("Address", "CreatedAt", "Email", "FullName", "Phone", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5)
+RETURNING "CustomerId";
+2026-12-28 17:23:58.982 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: The foreign key property 'Customer.CustomerId' was detected as changed. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+2026-12-28 17:23:58.983 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.983 [DBG] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' is being disposed after spending 1ms reading results.
+2026-12-28 17:23:58.983 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Releasing transaction savepoint.
+2026-12-28 17:23:58.983 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Released transaction savepoint.
+2026-12-28 17:23:58.984 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: An entity of type 'Customer' tracked by 'AppDbContext' changed state from '"Added"' to '"Unchanged"'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:23:58.984 [DBG] Microsoft.EntityFrameworkCore.Update: SaveChanges completed for 'AppDbContext' with 1 entities written to the database.
+2026-12-28 17:23:58.985 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Committing transaction.
+2026-12-28 17:23:58.988 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Committed transaction.
+2026-12-28 17:23:58.989 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:23:58.989 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (0ms).
+2026-12-28 17:23:58.991 [DBG] Microsoft.EntityFrameworkCore.Database.Transaction: Disposing transaction.
+2026-12-28 17:24:07.153 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Include(u => u.Customer)
+    .FirstOrDefault(u => u.Username == @username)'
+2026-12-28 17:24:07.164 [DBG] Microsoft.EntityFrameworkCore.Query: Including navigation: 'User.Customer'.
+2026-12-28 17:24:07.223 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<User>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<User>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            User entity;
+            Customer entity;
+            entity = 
+            {
+                MaterializationContext materializationContext1;
+                IEntityType entityType1;
+                User instance1;
+                InternalEntityEntry entry1;
+                bool hasNullKey1;
+                materializationContext1 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance1 = default(User);
+                entry1 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: User.UserId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindPrimaryKey()], 
+                    keyValues: new object[]{ (object)dataReader.GetInt32(0) }, 
+                    throwOnNullKey: True, 
+                    hasNullKey: hasNullKey1);
+                !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                {
+                    entityType1 = entry1.EntityType;
+                    return instance1 = (User)entry1.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot1;
+                    shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType1 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("QuanLy.Models.User")];
+                    instance1 = switch (entityType1)
+                    {
+                        case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]: 
+                            {
+                                return 
+                                {
+                                    User instance;
+                                    instance = new User();
+                                    instance.<UserId>k__BackingField = dataReader.GetInt32(0);
+                                    instance.<IsActive>k__BackingField = dataReader.GetBoolean(1);
+                                    instance.<PasswordHash>k__BackingField = dataReader.GetString(2);
+                                    instance.<Role>k__BackingField = Invoke(((EnumToNumberConverter<UserRole, int>)((IReadOnlyProperty)[LIFTABLE Constant: Property: User.Role (UserRole) Required | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindProperty("Role")]).GetTypeMapping().Converter).ConvertFromProviderTyped, dataReader.GetInt32(3));
+                                    instance.<Username>k__BackingField = dataReader.GetString(4);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext1.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(User)
+                    }
+                    ;
+                    entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType1, 
+                        entity: instance1, 
+                        snapshot: shadowSnapshot1);
+                    return instance1;
+                } : default(void);
+                return instance1;
+            };
+            entity = 
+            {
+                MaterializationContext materializationContext2;
+                IEntityType entityType2;
+                Customer instance2;
+                InternalEntityEntry entry2;
+                bool hasNullKey2;
+                materializationContext2 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance2 = default(Customer);
+                entry2 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: Customer.CustomerId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindPrimaryKey()], 
+                    keyValues: new object[]{ dataReader.IsDBNull(5) ? default(object) : (object)dataReader.GetInt32(5) }, 
+                    throwOnNullKey: False, 
+                    hasNullKey: hasNullKey2);
+                !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                {
+                    entityType2 = entry2.EntityType;
+                    return instance2 = (Customer)entry2.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot2;
+                    shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType2 = [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")];
+                    instance2 = switch (entityType2)
+                    {
+                        case [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]: 
+                            {
+                                return 
+                                {
+                                    Customer instance;
+                                    instance = new Customer();
+                                    instance.<CustomerId>k__BackingField = dataReader.IsDBNull(5) ? default(int) : dataReader.GetInt32(5);
+                                    instance.<Address>k__BackingField = dataReader.IsDBNull(6) ? default(string) : dataReader.GetString(6);
+                                    instance.<CreatedAt>k__BackingField = dataReader.IsDBNull(7) ? default(DateTime) : dataReader.GetDateTime(7);
+                                    instance.<Email>k__BackingField = dataReader.IsDBNull(8) ? default(string) : dataReader.GetString(8);
+                                    instance.<FullName>k__BackingField = dataReader.IsDBNull(9) ? default(string) : dataReader.GetString(9);
+                                    instance.<Phone>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                    instance.<UserId>k__BackingField = dataReader.IsDBNull(11) ? default(int?) : (int?)dataReader.GetInt32(11);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext2.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(Customer)
+                    }
+                    ;
+                    entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType2, 
+                        entity: instance2, 
+                        snapshot: shadowSnapshot2);
+                    return instance2;
+                } : default(void);
+                return instance2;
+            };
+            ShaperProcessingExpressionVisitor.IncludeReference<User, User, Customer>(
+                queryContext: queryContext, 
+                entity: entity, 
+                relatedEntity: entity, 
+                navigation: [LIFTABLE Constant: Navigation: User.Customer (Customer) Optional ToDependent Customer Inverse: User | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindNavigation("Customer")], 
+                inverseNavigation: [LIFTABLE Constant: Navigation: Customer.User (User) Optional ToPrincipal User Inverse: Customer | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindNavigation("User")], 
+                fixup: (namelessParameter{9}, namelessParameter{10}) => 
+                {
+                    namelessParameter{9}.<Customer>k__BackingField = namelessParameter{10};
+                    return namelessParameter{10}.<User>k__BackingField = namelessParameter{9};
+                }, 
+                trackingQuery: True);
+            return entity;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:24:07.229 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:24:07.229 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:24:07.229 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:24:07.229 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (0ms).
+2026-12-28 17:24:07.229 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (0ms).
+2026-12-28 17:24:07.229 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:24:07.229 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (0ms) [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:24:07.231 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:24:07.231 [DBG] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' is being disposed after spending 1ms reading results.
+2026-12-28 17:24:07.231 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:24:07.231 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (0ms).
+2026-12-28 17:24:26.218 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: 'AppDbContext' disposed.
+2026-12-28 17:24:26.219 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:24:26.220 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (0ms).
+2026-12-28 17:26:49.015 [INF] QuanLy.App: Application started.
+2026-12-28 17:26:49.392 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:26:58.637 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microsoft.EntityFrameworkCore.Sqlite:10.0.15' with options: None
+2026-12-28 17:26:58.685 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Include(u => u.Customer)
+    .FirstOrDefault(u => u.Username == @username)'
+2026-12-28 17:26:58.740 [DBG] Microsoft.EntityFrameworkCore.Query: Including navigation: 'User.Customer'.
+2026-12-28 17:26:58.927 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<User>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<User>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            User entity;
+            Customer entity;
+            entity = 
+            {
+                MaterializationContext materializationContext1;
+                IEntityType entityType1;
+                User instance1;
+                InternalEntityEntry entry1;
+                bool hasNullKey1;
+                materializationContext1 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance1 = default(User);
+                entry1 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: User.UserId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindPrimaryKey()], 
+                    keyValues: new object[]{ (object)dataReader.GetInt32(0) }, 
+                    throwOnNullKey: True, 
+                    hasNullKey: hasNullKey1);
+                !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                {
+                    entityType1 = entry1.EntityType;
+                    return instance1 = (User)entry1.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot1;
+                    shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType1 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("QuanLy.Models.User")];
+                    instance1 = switch (entityType1)
+                    {
+                        case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]: 
+                            {
+                                return 
+                                {
+                                    User instance;
+                                    instance = new User();
+                                    instance.<UserId>k__BackingField = dataReader.GetInt32(0);
+                                    instance.<IsActive>k__BackingField = dataReader.GetBoolean(1);
+                                    instance.<PasswordHash>k__BackingField = dataReader.GetString(2);
+                                    instance.<Role>k__BackingField = Invoke(((EnumToNumberConverter<UserRole, int>)((IReadOnlyProperty)[LIFTABLE Constant: Property: User.Role (UserRole) Required | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindProperty("Role")]).GetTypeMapping().Converter).ConvertFromProviderTyped, dataReader.GetInt32(3));
+                                    instance.<Username>k__BackingField = dataReader.GetString(4);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext1.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(User)
+                    }
+                    ;
+                    entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType1, 
+                        entity: instance1, 
+                        snapshot: shadowSnapshot1);
+                    return instance1;
+                } : default(void);
+                return instance1;
+            };
+            entity = 
+            {
+                MaterializationContext materializationContext2;
+                IEntityType entityType2;
+                Customer instance2;
+                InternalEntityEntry entry2;
+                bool hasNullKey2;
+                materializationContext2 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance2 = default(Customer);
+                entry2 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: Customer.CustomerId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindPrimaryKey()], 
+                    keyValues: new object[]{ dataReader.IsDBNull(5) ? default(object) : (object)dataReader.GetInt32(5) }, 
+                    throwOnNullKey: False, 
+                    hasNullKey: hasNullKey2);
+                !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                {
+                    entityType2 = entry2.EntityType;
+                    return instance2 = (Customer)entry2.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot2;
+                    shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType2 = [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")];
+                    instance2 = switch (entityType2)
+                    {
+                        case [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]: 
+                            {
+                                return 
+                                {
+                                    Customer instance;
+                                    instance = new Customer();
+                                    instance.<CustomerId>k__BackingField = dataReader.IsDBNull(5) ? default(int) : dataReader.GetInt32(5);
+                                    instance.<Address>k__BackingField = dataReader.IsDBNull(6) ? default(string) : dataReader.GetString(6);
+                                    instance.<CreatedAt>k__BackingField = dataReader.IsDBNull(7) ? default(DateTime) : dataReader.GetDateTime(7);
+                                    instance.<Email>k__BackingField = dataReader.IsDBNull(8) ? default(string) : dataReader.GetString(8);
+                                    instance.<FullName>k__BackingField = dataReader.IsDBNull(9) ? default(string) : dataReader.GetString(9);
+                                    instance.<Phone>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                    instance.<UserId>k__BackingField = dataReader.IsDBNull(11) ? default(int?) : (int?)dataReader.GetInt32(11);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext2.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(Customer)
+                    }
+                    ;
+                    entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType2, 
+                        entity: instance2, 
+                        snapshot: shadowSnapshot2);
+                    return instance2;
+                } : default(void);
+                return instance2;
+            };
+            ShaperProcessingExpressionVisitor.IncludeReference<User, User, Customer>(
+                queryContext: queryContext, 
+                entity: entity, 
+                relatedEntity: entity, 
+                navigation: [LIFTABLE Constant: Navigation: User.Customer (Customer) Optional ToDependent Customer Inverse: User | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindNavigation("Customer")], 
+                inverseNavigation: [LIFTABLE Constant: Navigation: Customer.User (User) Optional ToPrincipal User Inverse: Customer | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindNavigation("User")], 
+                fixup: (namelessParameter{9}, namelessParameter{10}) => 
+                {
+                    namelessParameter{9}.<Customer>k__BackingField = namelessParameter{10};
+                    return namelessParameter{10}.<User>k__BackingField = namelessParameter{9};
+                }, 
+                trackingQuery: True);
+            return entity;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:26:58.955 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Creating DbConnection.
+2026-12-28 17:26:58.965 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Created DbConnection. (8ms).
+2026-12-28 17:26:58.968 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:26:58.978 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:26:58.982 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:26:58.987 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (2ms).
+2026-12-28 17:26:58.989 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (7ms).
+2026-12-28 17:26:58.995 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:26:59.009 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (15ms) [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:26:59.037 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: Context 'AppDbContext' started tracking 'User' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:26:59.082 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: The navigation 'User.Customer' was detected as changed. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:26:59.083 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: Context 'AppDbContext' started tracking 'Customer' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:26:59.093 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:26:59.098 [DBG] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' is being disposed after spending 84ms reading results.
+2026-12-28 17:26:59.100 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:26:59.102 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (1ms).
+2026-12-28 17:27:05.797 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: 'AppDbContext' disposed.
+2026-12-28 17:27:05.799 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:27:05.800 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (0ms).
+2026-12-28 17:27:23.057 [INF] QuanLy.App: Application started.
+2026-12-28 17:27:23.195 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:27:30.748 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microsoft.EntityFrameworkCore.Sqlite:10.0.15' with options: None
+2026-12-28 17:27:30.801 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Include(u => u.Customer)
+    .FirstOrDefault(u => u.Username == @username)'
+2026-12-28 17:27:30.862 [DBG] Microsoft.EntityFrameworkCore.Query: Including navigation: 'User.Customer'.
+2026-12-28 17:27:31.062 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<User>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<User>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            User entity;
+            Customer entity;
+            entity = 
+            {
+                MaterializationContext materializationContext1;
+                IEntityType entityType1;
+                User instance1;
+                InternalEntityEntry entry1;
+                bool hasNullKey1;
+                materializationContext1 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance1 = default(User);
+                entry1 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: User.UserId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindPrimaryKey()], 
+                    keyValues: new object[]{ (object)dataReader.GetInt32(0) }, 
+                    throwOnNullKey: True, 
+                    hasNullKey: hasNullKey1);
+                !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                {
+                    entityType1 = entry1.EntityType;
+                    return instance1 = (User)entry1.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot1;
+                    shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType1 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("QuanLy.Models.User")];
+                    instance1 = switch (entityType1)
+                    {
+                        case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]: 
+                            {
+                                return 
+                                {
+                                    User instance;
+                                    instance = new User();
+                                    instance.<UserId>k__BackingField = dataReader.GetInt32(0);
+                                    instance.<IsActive>k__BackingField = dataReader.GetBoolean(1);
+                                    instance.<PasswordHash>k__BackingField = dataReader.GetString(2);
+                                    instance.<Role>k__BackingField = Invoke(((EnumToNumberConverter<UserRole, int>)((IReadOnlyProperty)[LIFTABLE Constant: Property: User.Role (UserRole) Required | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindProperty("Role")]).GetTypeMapping().Converter).ConvertFromProviderTyped, dataReader.GetInt32(3));
+                                    instance.<Username>k__BackingField = dataReader.GetString(4);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext1.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(User)
+                    }
+                    ;
+                    entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType1, 
+                        entity: instance1, 
+                        snapshot: shadowSnapshot1);
+                    return instance1;
+                } : default(void);
+                return instance1;
+            };
+            entity = 
+            {
+                MaterializationContext materializationContext2;
+                IEntityType entityType2;
+                Customer instance2;
+                InternalEntityEntry entry2;
+                bool hasNullKey2;
+                materializationContext2 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance2 = default(Customer);
+                entry2 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: Customer.CustomerId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindPrimaryKey()], 
+                    keyValues: new object[]{ dataReader.IsDBNull(5) ? default(object) : (object)dataReader.GetInt32(5) }, 
+                    throwOnNullKey: False, 
+                    hasNullKey: hasNullKey2);
+                !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                {
+                    entityType2 = entry2.EntityType;
+                    return instance2 = (Customer)entry2.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot2;
+                    shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType2 = [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")];
+                    instance2 = switch (entityType2)
+                    {
+                        case [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]: 
+                            {
+                                return 
+                                {
+                                    Customer instance;
+                                    instance = new Customer();
+                                    instance.<CustomerId>k__BackingField = dataReader.IsDBNull(5) ? default(int) : dataReader.GetInt32(5);
+                                    instance.<Address>k__BackingField = dataReader.IsDBNull(6) ? default(string) : dataReader.GetString(6);
+                                    instance.<CreatedAt>k__BackingField = dataReader.IsDBNull(7) ? default(DateTime) : dataReader.GetDateTime(7);
+                                    instance.<Email>k__BackingField = dataReader.IsDBNull(8) ? default(string) : dataReader.GetString(8);
+                                    instance.<FullName>k__BackingField = dataReader.IsDBNull(9) ? default(string) : dataReader.GetString(9);
+                                    instance.<Phone>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                    instance.<UserId>k__BackingField = dataReader.IsDBNull(11) ? default(int?) : (int?)dataReader.GetInt32(11);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext2.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(Customer)
+                    }
+                    ;
+                    entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType2, 
+                        entity: instance2, 
+                        snapshot: shadowSnapshot2);
+                    return instance2;
+                } : default(void);
+                return instance2;
+            };
+            ShaperProcessingExpressionVisitor.IncludeReference<User, User, Customer>(
+                queryContext: queryContext, 
+                entity: entity, 
+                relatedEntity: entity, 
+                navigation: [LIFTABLE Constant: Navigation: User.Customer (Customer) Optional ToDependent Customer Inverse: User | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindNavigation("Customer")], 
+                inverseNavigation: [LIFTABLE Constant: Navigation: Customer.User (User) Optional ToPrincipal User Inverse: Customer | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindNavigation("User")], 
+                fixup: (namelessParameter{9}, namelessParameter{10}) => 
+                {
+                    namelessParameter{9}.<Customer>k__BackingField = namelessParameter{10};
+                    return namelessParameter{10}.<User>k__BackingField = namelessParameter{9};
+                }, 
+                trackingQuery: True);
+            return entity;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:27:31.097 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Creating DbConnection.
+2026-12-28 17:27:31.108 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Created DbConnection. (13ms).
+2026-12-28 17:27:31.111 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:27:31.124 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:27:31.128 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:27:31.133 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (3ms).
+2026-12-28 17:27:31.136 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (8ms).
+2026-12-28 17:27:31.142 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:27:31.157 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (16ms) [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:27:31.191 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: Context 'AppDbContext' started tracking 'User' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:27:31.239 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: The navigation 'User.Customer' was detected as changed. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:27:31.241 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: Context 'AppDbContext' started tracking 'Customer' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:27:31.251 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:27:31.256 [DBG] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' is being disposed after spending 94ms reading results.
+2026-12-28 17:27:31.259 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:27:31.261 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (2ms).
+2026-12-28 17:28:32.041 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: 'AppDbContext' disposed.
+2026-12-28 17:28:32.044 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:28:32.046 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (1ms).
+2026-12-28 17:30:35.149 [INF] QuanLy.App: Application started.
+2026-12-28 17:30:35.268 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-28 17:30:43.491 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: Entity Framework Core 10.0.15 initialized 'AppDbContext' using provider 'Microsoft.EntityFrameworkCore.Sqlite:10.0.15' with options: None
+2026-12-28 17:30:43.543 [DBG] Microsoft.EntityFrameworkCore.Query: Compiling query expression: 
+'DbSet<User>()
+    .Include(u => u.Customer)
+    .FirstOrDefault(u => u.Username == @username)'
+2026-12-28 17:30:43.603 [DBG] Microsoft.EntityFrameworkCore.Query: Including navigation: 'User.Customer'.
+2026-12-28 17:30:43.791 [DBG] Microsoft.EntityFrameworkCore.Query: Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<User>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<User>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Client Projections:
+                0 -> Dictionary<IPropertyBase, int> { [Property: User.UserId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: User.IsActive (bool) Required, 1], [Property: User.PasswordHash (string) Required, 2], [Property: User.Role (UserRole) Required, 3], [Property: User.Username (string) Required Index MaxLength(50), 4] }
+                1 -> Dictionary<IPropertyBase, int> { [Property: Customer.CustomerId (int) Required PK AfterSave:Throw ValueGenerated.OnAdd, 5], [Property: Customer.Address (string), 6], [Property: Customer.CreatedAt (DateTime) Required, 7], [Property: Customer.Email (string), 8], [Property: Customer.FullName (string) Required MaxLength(100), 9], [Property: Customer.Phone (string) Required MaxLength(15), 10], [Property: Customer.UserId (int?) FK Index, 11] }
+            SELECT TOP(1) u.UserId, u.IsActive, u.PasswordHash, u.Role, u.Username, c.CustomerId, c.Address, c.CreatedAt, c.Email, c.FullName, c.Phone, c.UserId
+            FROM Users AS u
+            LEFT JOIN Customers AS c ON u.UserId == c.UserId
+            WHERE u.Username == @username, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            User entity;
+            Customer entity;
+            entity = 
+            {
+                MaterializationContext materializationContext1;
+                IEntityType entityType1;
+                User instance1;
+                InternalEntityEntry entry1;
+                bool hasNullKey1;
+                materializationContext1 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance1 = default(User);
+                entry1 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: User.UserId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindPrimaryKey()], 
+                    keyValues: new object[]{ (object)dataReader.GetInt32(0) }, 
+                    throwOnNullKey: True, 
+                    hasNullKey: hasNullKey1);
+                !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                {
+                    entityType1 = entry1.EntityType;
+                    return instance1 = (User)entry1.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot1;
+                    shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType1 = [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{0} => namelessParameter{0}.Dependencies.Model.FindEntityType("QuanLy.Models.User")];
+                    instance1 = switch (entityType1)
+                    {
+                        case [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]: 
+                            {
+                                return 
+                                {
+                                    User instance;
+                                    instance = new User();
+                                    instance.<UserId>k__BackingField = dataReader.GetInt32(0);
+                                    instance.<IsActive>k__BackingField = dataReader.GetBoolean(1);
+                                    instance.<PasswordHash>k__BackingField = dataReader.GetString(2);
+                                    instance.<Role>k__BackingField = Invoke(((EnumToNumberConverter<UserRole, int>)((IReadOnlyProperty)[LIFTABLE Constant: Property: User.Role (UserRole) Required | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindProperty("Role")]).GetTypeMapping().Converter).ConvertFromProviderTyped, dataReader.GetInt32(3));
+                                    instance.<Username>k__BackingField = dataReader.GetString(4);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext1.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: User | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("QuanLy.Models.User")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(User)
+                    }
+                    ;
+                    entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType1, 
+                        entity: instance1, 
+                        snapshot: shadowSnapshot1);
+                    return instance1;
+                } : default(void);
+                return instance1;
+            };
+            entity = 
+            {
+                MaterializationContext materializationContext2;
+                IEntityType entityType2;
+                Customer instance2;
+                InternalEntityEntry entry2;
+                bool hasNullKey2;
+                materializationContext2 = new MaterializationContext(
+                    [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                    queryContext.Context
+                );
+                instance2 = default(Customer);
+                entry2 = queryContext.TryGetEntry(
+                    key: [LIFTABLE Constant: Key: Customer.CustomerId PK | Resolver: c => c.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindPrimaryKey()], 
+                    keyValues: new object[]{ dataReader.IsDBNull(5) ? default(object) : (object)dataReader.GetInt32(5) }, 
+                    throwOnNullKey: False, 
+                    hasNullKey: hasNullKey2);
+                !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                {
+                    entityType2 = entry2.EntityType;
+                    return instance2 = (Customer)entry2.Entity;
+                } : 
+                {
+                    ISnapshot shadowSnapshot2;
+                    shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                    entityType2 = [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")];
+                    instance2 = switch (entityType2)
+                    {
+                        case [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]: 
+                            {
+                                return 
+                                {
+                                    Customer instance;
+                                    instance = new Customer();
+                                    instance.<CustomerId>k__BackingField = dataReader.IsDBNull(5) ? default(int) : dataReader.GetInt32(5);
+                                    instance.<Address>k__BackingField = dataReader.IsDBNull(6) ? default(string) : dataReader.GetString(6);
+                                    instance.<CreatedAt>k__BackingField = dataReader.IsDBNull(7) ? default(DateTime) : dataReader.GetDateTime(7);
+                                    instance.<Email>k__BackingField = dataReader.IsDBNull(8) ? default(string) : dataReader.GetString(8);
+                                    instance.<FullName>k__BackingField = dataReader.IsDBNull(9) ? default(string) : dataReader.GetString(9);
+                                    instance.<Phone>k__BackingField = dataReader.IsDBNull(10) ? default(string) : dataReader.GetString(10);
+                                    instance.<UserId>k__BackingField = dataReader.IsDBNull(11) ? default(int?) : (int?)dataReader.GetInt32(11);
+                                    (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                        context: materializationContext2.Context, 
+                                        entity: instance, 
+                                        queryTrackingBehavior: TrackAll, 
+                                        structuralType: [LIFTABLE Constant: EntityType: Customer | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer")]) : default(void);
+                                    return instance;
+                                }}
+                        default: 
+                            default(Customer)
+                    }
+                    ;
+                    entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                        entityType: entityType2, 
+                        entity: instance2, 
+                        snapshot: shadowSnapshot2);
+                    return instance2;
+                } : default(void);
+                return instance2;
+            };
+            ShaperProcessingExpressionVisitor.IncludeReference<User, User, Customer>(
+                queryContext: queryContext, 
+                entity: entity, 
+                relatedEntity: entity, 
+                navigation: [LIFTABLE Constant: Navigation: User.Customer (Customer) Optional ToDependent Customer Inverse: User | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("QuanLy.Models.User").FindNavigation("Customer")], 
+                inverseNavigation: [LIFTABLE Constant: Navigation: Customer.User (User) Optional ToPrincipal User Inverse: Customer | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("QuanLy.Models.Customer").FindNavigation("User")], 
+                fixup: (namelessParameter{9}, namelessParameter{10}) => 
+                {
+                    namelessParameter{9}.<Customer>k__BackingField = namelessParameter{10};
+                    return namelessParameter{10}.<User>k__BackingField = namelessParameter{9};
+                }, 
+                trackingQuery: True);
+            return entity;
+        }, 
+        contextType: QuanLy.Data.AppDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-28 17:30:43.821 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Creating DbConnection.
+2026-12-28 17:30:43.832 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Created DbConnection. (12ms).
+2026-12-28 17:30:43.835 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opening connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:30:43.845 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Opened connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:30:43.848 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Creating DbCommand for 'ExecuteReader'.
+2026-12-28 17:30:43.853 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Created DbCommand for 'ExecuteReader' (2ms).
+2026-12-28 17:30:43.856 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Initialized DbCommand for 'ExecuteReader' (8ms).
+2026-12-28 17:30:43.861 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Executing DbCommand [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:30:43.876 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (16ms) [Parameters=[@username='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."UserId", "u"."IsActive", "u"."PasswordHash", "u"."Role", "u"."Username", "c"."CustomerId", "c"."Address", "c"."CreatedAt", "c"."Email", "c"."FullName", "c"."Phone", "c"."UserId"
+FROM "Users" AS "u"
+LEFT JOIN "Customers" AS "c" ON "u"."UserId" = "c"."UserId"
+WHERE "u"."Username" = @username
+LIMIT 1
+2026-12-28 17:30:43.905 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: Context 'AppDbContext' started tracking 'User' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:30:43.949 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: The navigation 'User.Customer' was detected as changed. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:30:43.951 [DBG] Microsoft.EntityFrameworkCore.ChangeTracking: Context 'AppDbContext' started tracking 'Customer' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+2026-12-28 17:30:43.960 [DBG] Microsoft.EntityFrameworkCore.Database.Command: Closing data reader to 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:30:43.965 [DBG] Microsoft.EntityFrameworkCore.Database.Command: A data reader for 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' is being disposed after spending 84ms reading results.
+2026-12-28 17:30:43.967 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:30:43.969 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Closed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (2ms).
+2026-12-28 17:31:06.512 [DBG] Microsoft.EntityFrameworkCore.Infrastructure: 'AppDbContext' disposed.
+2026-12-28 17:31:06.514 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposing connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db'.
+2026-12-28 17:31:06.515 [DBG] Microsoft.EntityFrameworkCore.Database.Connection: Disposed connection to database 'main' on server 'C:\Users\TUF\AppData\Local\QuanLy\petspa.db' (0ms).

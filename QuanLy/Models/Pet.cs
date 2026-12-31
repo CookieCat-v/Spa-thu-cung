@@ -1,25 +1,40 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace QuanLy.Models
 {
     public class Pet
     {
-        private string _petName = "";
-        private string _ownerName = "";
         [Key]
-        private string _petId = "";
-        private string _petNote = "";
-        private string _phone = "";
+        public int PetId { get; set; }
 
-        public string PetName { get => _petName; set => _petName = value; }
-        public string OwnerName { get => _ownerName; set => _ownerName = value; }
-  
-        public string PetId { get => _petId; set => _petId = value; }
-        public string PetNote { get => _petNote; set => _petNote = value; }
-        public string Phone { get => _phone; set => _phone = value; }
+        [Required]
+        public int CustomerId { get; set; }
+
+        [Required]
+        public int PetTypeId { get; set; }
+
+        [Required]
+        [MaxLength(100)]
+        public string PetName { get; set; } = string.Empty;
+
+        public string? Breed { get; set; }
+
+        public string? Gender { get; set; }
+
+        public DateTime? DateOfBirth { get; set; }
+
+        public double? Weight { get; set; }
+
+        public string? Notes { get; set; }
+
+        public string? ImagePath { get; set; }
+
+        // Navigation Properties
+        public Customer Customer { get; set; } = null!;
+
+        public PetType PetType { get; set; } = null!;
+
+        public ICollection<Appointment> Appointments { get; set; }
+            = new List<Appointment>();
     }
 }

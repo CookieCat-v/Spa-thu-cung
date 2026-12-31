@@ -1,0 +1,189 @@
+﻿<UserControl x:Class="QuanLy.Views.Controls.ServiceSelectionView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+
+        <Style x:Key="ServiceCardStyle"
+               TargetType="ToggleButton">
+
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0DCE8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Card"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card"
+                                        Property="BorderBrush"
+                                        Value="#9575CD"/>
+                                <Setter TargetName="Card"
+                                        Property="Background"
+                                        Value="#F8F5FF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card"
+                                        Property="Background"
+                                        Value="#EDE7F6"/>
+                                <Setter TargetName="Card"
+                                        Property="BorderBrush"
+                                        Value="#673AB7"/>
+                                <Setter TargetName="Card"
+                                        Property="BorderThickness"
+                                        Value="2"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="5,0,5,15">
+
+            <TextBlock Text="Choose Services"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       Foreground="#4527A0"/>
+
+            <TextBlock Text="Select services for your pet"
+                       Foreground="Gray"
+                       Margin="0,5,0,0"/>
+
+        </StackPanel>
+
+        <!-- Service cards -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+
+            <ItemsControl ItemsSource="{Binding Services}">
+
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+
+                        <ToggleButton
+                            Style="{StaticResource ServiceCardStyle}"
+                            IsChecked="{Binding IsSelected, Mode=TwoWay}">
+
+                            <StackPanel>
+
+                                <TextBlock Text="🐾"
+                                           FontSize="30"
+                                           Margin="0,0,0,10"/>
+
+                                <TextBlock
+                                    Text="{Binding ServiceName}"
+                                    FontSize="17"
+                                    FontWeight="Bold"
+                                    Foreground="#333333"
+                                    TextWrapping="Wrap"/>
+
+                                <TextBlock
+                                    Text="{Binding Description}"
+                                    FontSize="12"
+                                    Foreground="Gray"
+                                    Margin="0,5,0,10"
+                                    TextWrapping="Wrap"/>
+
+                                <TextBlock
+                                    Text="{Binding Price,
+                                    StringFormat={}{0:N0} VND}"
+                                    FontSize="15"
+                                    FontWeight="Bold"
+                                    Foreground="#673AB7"/>
+
+                                <TextBlock
+                                    Text="{Binding Duration,
+                                    StringFormat={}{0} minutes}"
+                                    FontSize="12"
+                                    Foreground="Gray"
+                                    Margin="0,5,0,0"/>
+
+                            </StackPanel>
+
+                        </ToggleButton>
+
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+
+            </ItemsControl>
+
+        </ScrollViewer>
+
+        <!-- Selected services summary -->
+        <Border Grid.Row="2"
+                Background="#F3EFFA"
+                CornerRadius="12"
+                Padding="18"
+                Margin="5,15,5,0">
+
+            <StackPanel>
+
+                <TextBlock Text="Booking Summary"
+                           FontSize="18"
+                           FontWeight="Bold"/>
+
+                <TextBlock
+                    Text="{Binding SelectedServices.Count,
+                    StringFormat=Selected services: {0}}"
+                    Margin="0,10,0,5"/>
+
+                <TextBlock
+                    Text="{Binding TotalDuration,
+                    StringFormat=Estimated duration: {0} minutes}"/>
+
+                <TextBlock
+                    Text="{Binding TotalPrice,
+                    StringFormat=Total: {0:N0} VND}"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="#673AB7"
+                    Margin="0,12,0,0"/>
+
+                <TextBlock
+                    Text="{Binding ErrorMessage}"
+                    Foreground="Red"
+                    Margin="0,8,0,0"
+                    TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

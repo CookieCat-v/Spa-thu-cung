@@ -1,5 +1,7 @@
-﻿using QuanLy.Models;
+﻿using Microsoft.Extensions.DependencyInjection;
+using QuanLy.Models;
 using QuanLy.ViewModels;
+using QuanLy.Views.Controls;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,11 +20,19 @@ namespace QuanLy
     /// </summary>
     public partial class MainWindow : Window
     {
-        
-        public MainWindow(User user, IServiceProvider services,CustomerDashboardViewModel vm)
+        private readonly Customer _customer;
+        private readonly IServiceProvider _services;
+        public MainWindow(Customer customer, IServiceProvider services, ServiceSelectionView serviceView)
         {
             InitializeComponent();
+            _customer = customer;
+            _services = services;
+            var vm = ActivatorUtilities.CreateInstance<CustomerDashboardViewModel>(
+        services,
+        customer.CustomerId
+    );
             DataContext = vm;
+            ServiceSelectionContainer.Content = serviceView;
         }
 
         private void Click_Home(object sender, RoutedEventArgs e)

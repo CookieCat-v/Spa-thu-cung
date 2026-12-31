@@ -1,87 +1,40 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using System.Runtime.CompilerServices;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace QuanLy.Models
 {
-    public class Appointment : INotifyPropertyChanged
+    public class Appointment
     {
-        private string _customerName = "";
-        public string CustomerName
-        {
-            get => _customerName;
-            set
-            {
-                _customerName = value;
-                OnPropertyChanged();
-            }
-        }
+        [Key]
+        public int AppointmentId { get; set; }
 
-        private string _phone = "";
-        public string Phone
-        {
-            get => _phone;
-            set
-            {
-                _phone = value;
-                OnPropertyChanged();
-            }
-        }
-
-        private string _petName = "";
-        public string PetName
-        {
-            get => _petName;
-            set
-            {
-                _petName = value;
-                OnPropertyChanged();
-            }
-        }
-
-        private string _petType = "";
-        public string PetType
-        {
-            get => _petType;
-            set
-            {
-                _petType = value;
-                OnPropertyChanged();
-            }
-        }
-
-        private string _serviceName = "";
-        public string ServiceName
-        {
-            get => _serviceName;
-            set
-            {
-                _serviceName = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public int Id { get; set; }
-
+        [Required]
         public int CustomerId { get; set; }
-        public int PetId { get; set; }
+
+        public int? PetId { get; set; }
+        [Required, MaxLength(100)]
+        public string CustomerName { get; set; } = string.Empty;
+
+        [Required, MaxLength(15)]
+        public string Phone { get; set; } = string.Empty;
+
+        public string? Email { get; set; }
+
+        [Required]
         public DateTime AppointmentDate { get; set; }
 
+        [Required]
         public string Status { get; set; } = "Pending";
 
-        public string Notes { get; set; } = "";
+        public string? Notes { get; set; }
 
-        public event PropertyChangedEventHandler? PropertyChanged;
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
 
-        protected void OnPropertyChanged(
-            [CallerMemberName] string propertyName = "")
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propertyName));
-        }
+        // Navigation Properties
+        public Customer Customer { get; set; } = null!;
+
+        public Pet Pet { get; set; } = null!;
+
+        public ICollection<AppointmentDetail> Details { get; set; }
+            = new List<AppointmentDetail>();
     }
 }

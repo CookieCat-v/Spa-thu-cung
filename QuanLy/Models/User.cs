@@ -1,19 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace QuanLy.Models
 {
     public enum UserRole
     {
-        Clerk,
-        Customer
+        Customer,
+        Employee,
+        Manager
     }
     public class User
     {
-        public string Username { get; set; } = "";
-        public string Password { get; set; } = "";
-        public UserRole Role { get; set; }
+        [Key]
+        public int UserId { get; set; }
 
+        [Required, MaxLength(50)]
+        public string Username { get; set; } = string.Empty;
+
+        [Required]
+        public string PasswordHash { get; set; } = string.Empty;
+
+        public UserRole Role { get; set; } = UserRole.Customer;
+
+        public bool IsActive { get; set; } = true;
+
+        public Customer? Customer { get; set; }
     }
 }
