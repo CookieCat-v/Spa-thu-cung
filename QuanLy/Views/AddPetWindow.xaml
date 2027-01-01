@@ -7,7 +7,12 @@
         <TextBlock Text="Tên"/>
         <TextBox x:Name="NameBox" MaxLength="100" Margin="0,0,0,8"/>
         <TextBlock Text="Loại"/>
-        <ComboBox x:Name="TypeBox" DisplayMemberPath="TypeName" Margin="0,0,0,8"/>
+        <ComboBox x:Name="TypeBox" DisplayMemberPath="TypeName" Margin="0,0,0,8"
+          SelectionChanged="TypeBox_SelectionChanged"/>
+        <StackPanel x:Name="OtherPanel" Visibility="Collapsed">
+            <TextBlock Text="Đó là con gì?"/>
+            <TextBox x:Name="OtherBox" MaxLength="50" Margin="0,0,0,8"/>
+        </StackPanel>
         <TextBlock Text="Giống"/>
         <TextBox x:Name="BreedBox" Margin="0,0,0,8"/>
         <TextBlock Text="Giới tính"/>

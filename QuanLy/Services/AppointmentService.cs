@@ -41,6 +41,20 @@ namespace QuanLy.Services
             _context.SaveChanges();
         }
 
+        public int GetOrAddPetType(string name)
+        {
+            var type = _context.PetTypes.ToList().FirstOrDefault(t =>
+                t.TypeName.Equals(name, StringComparison.OrdinalIgnoreCase));
+
+            if (type == null)
+            {
+                type = new PetType { TypeName = name };
+                _context.PetTypes.Add(type);
+                _context.SaveChanges();
+            }
+            return type.PetTypeId;
+        }
+
         public void UpdateAppointment(Appointment a, int? employeeId = null)
         {
             var current = _context.Appointments.Find(a.AppointmentId)

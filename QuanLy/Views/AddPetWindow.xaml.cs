@@ -1,6 +1,8 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
 using QuanLy.Models;
 using QuanLy.ViewModels;
+using System.Windows.Controls;
 
 namespace QuanLy.Views
 {
@@ -24,6 +26,12 @@ namespace QuanLy.Views
                 return;
             }
 
+            if (type.TypeName == "Other" && string.IsNullOrWhiteSpace(OtherBox.Text))
+            {
+                MessageBox.Show("Vui lòng nhập đó là con gì.");
+                return;
+            }
+
             double? weight = null;
             if (!string.IsNullOrWhiteSpace(WeightBox.Text))
             {
@@ -40,7 +48,9 @@ namespace QuanLy.Views
                 _vm.AddPet(new Pet
                 {
                     PetName = NameBox.Text.Trim(),
-                    PetTypeId = type.PetTypeId,
+                    PetTypeId = type.TypeName == "Other"
+                        ? _vm.GetOrAddPetType(OtherBox.Text.Trim())
+                        : type.PetTypeId,
                     Breed = BreedBox.Text.Trim(),
                     Gender = GenderBox.Text.Trim(),
                     DateOfBirth = BirthBox.SelectedDate,
@@ -53,6 +63,11 @@ namespace QuanLy.Views
             {
                 MessageBox.Show($"Không thêm được pet: {ex.Message}");
             }
+        }
+        private void TypeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            OtherPanel.Visibility = TypeBox.SelectedItem is PetType t && t.TypeName == "Other"
+                ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 }

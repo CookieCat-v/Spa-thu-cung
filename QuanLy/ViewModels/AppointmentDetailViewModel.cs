@@ -99,6 +99,7 @@ namespace QuanLy.ViewModels
 
         public List<PetType> GetPetTypes() => _service.GetPetTypes();
 
+        public int GetOrAddPetType(string name) => _service.GetOrAddPetType(name);
         public void AddPet(Pet pet)
         {
             pet.CustomerId = CustomerId;
