@@ -52,7 +52,9 @@ namespace QuanLy.Views
                     MainFrame.Navigate(_services.GetRequiredService<AppointmentPage>());
                     break;
 
-                
+                case "Customers":
+                    MainFrame.Navigate(_services.GetRequiredService<CustomerPage>());
+                    break;
 
                 case "Pets":
                     MainFrame.Navigate(_services.GetRequiredService<PetPage>());

@@ -95,6 +95,7 @@ namespace QuanLy
             services.AddTransient<LoginWindow>();
             services.AddTransient<MainMenu>();
             services.AddTransient<AppointmentPage>();
+            services.AddTransient<CustomerPage>();
             services.AddTransient<DashboardPage>();
             services.AddTransient<PetPage>();
             services.AddTransient<ServiceCatalogService>();
@@ -118,6 +119,7 @@ namespace QuanLy
 
                 // Áp dụng migration trước khi tạo tài khoản
                 await db.Database.MigrateAsync();
+                await PetTypeSeeder.SeedAsync(db);
                 await ServiceCategorySeeder.SeedAsync(db);
                 await ServiceSeeder.SeedAsync(db);
                 await DataSeeder.SeedEmployeeAsync(db);

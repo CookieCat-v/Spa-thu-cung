@@ -1,26 +1,246 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
+using QuanLy.Data;
+using QuanLy.Models;
+using QuanLy.Views;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace QuanLy.Views.Pages
 {
-    /// <summary>
-    /// Interaction logic for PetPage.xaml
-    /// </summary>
     public partial class PetPage : Page
     {
-        public PetPage()
+        private readonly AppDbContext _context;
+        private List<Pet> _pets = new();
+        private ICollectionView? _petView;
+
+        public PetPage(AppDbContext context)
         {
             InitializeComponent();
+            _context = context;
+            Loaded += PetPage_Loaded;
+        }
+
+        private void PetPage_Loaded(object sender, RoutedEventArgs e)
+        {
+            Loaded -= PetPage_Loaded;
+            LoadPets();
+        }
+
+        private void LoadPets()
+        {
+            try
+            {
+                _pets = _context.Pets
+                    .AsNoTracking()
+                    .Include(pet => pet.Customer)
+                    .Include(pet => pet.PetType)
+                    .OrderBy(pet => pet.PetName)
+                    .ToList();
+
+                _petView = CollectionViewSource.GetDefaultView(_pets);
+                _petView.Filter = PetMatchesFilters;
+                PetsItemsControl.ItemsSource = _petView;
+                TotalPetsText.Text = _pets.Count.ToString();
+                UpdateEmptyMessage();
+            }
+            catch (Exception ex)
+            {
+                EmptyMessage.Text = "Unable to load pets from the database.";
+                EmptyMessage.Visibility = Visibility.Visible;
+                MessageBox.Show(
+                    $"Unable to load pets: {ex.Message}",
+                    "Pet List Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
+        private bool PetMatchesFilters(object item)
+        {
+            if (item is not Pet pet)
+                return false;
+
+            string keyword = SearchTextBox.Text.Trim();
+            bool matchesSearch = string.IsNullOrEmpty(keyword)
+                || pet.PetName.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+                || (pet.Breed?.Contains(keyword, StringComparison.OrdinalIgnoreCase) ?? false)
+                || (pet.Customer?.FullName.Contains(keyword, StringComparison.OrdinalIgnoreCase) ?? false);
+
+            string selectedType = (PetTypeFilter.SelectedItem as ComboBoxItem)
+                ?.Content?.ToString() ?? "All Pets";
+            bool matchesType = selectedType == "All Pets"
+                || string.Equals(pet.PetType?.TypeName, selectedType, StringComparison.OrdinalIgnoreCase);
+
+            return matchesSearch && matchesType;
+        }
+
+        private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            RefreshPetView();
+        }
+
+        private void PetTypeFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            RefreshPetView();
+        }
+
+        private void RefreshPetView()
+        {
+            if (_petView is null)
+                return;
+
+            _petView.Refresh();
+            UpdateEmptyMessage();
+        }
+
+        private void UpdateEmptyMessage()
+        {
+            EmptyMessage.Text = "No pets found.";
+            EmptyMessage.Visibility = _petView?.IsEmpty == true
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+        }
+
+        private void AddPet_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = CreatePetEditor();
+            if (dialog is null || dialog.ShowDialog() != true)
+                return;
+
+            try
+            {
+                _context.Pets.Add(dialog.Pet);
+                _context.SaveChanges();
+                LoadPets();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unable to add pet: {ex.Message}", "Save Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void EditPet_Click(object sender, RoutedEventArgs e)
+        {
+            e.Handled = true;
+            if (GetPet(sender) is not { } pet)
+                return;
+
+            var dialog = CreatePetEditor(pet);
+            if (dialog is null || dialog.ShowDialog() != true)
+                return;
+
+            try
+            {
+                var trackedPet = _context.Pets.Find(pet.PetId)
+                    ?? throw new InvalidOperationException("The pet no longer exists.");
+                CopyPetValues(dialog.Pet, trackedPet);
+                _context.SaveChanges();
+                LoadPets();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unable to update pet: {ex.Message}", "Update Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void DeletePet_Click(object sender, RoutedEventArgs e)
+        {
+            e.Handled = true;
+            if (GetPet(sender) is not { } pet)
+                return;
+            if (MessageBox.Show($"Delete '{pet.PetName}'? This cannot be undone.",
+                    "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                if (_context.Appointments.Any(appointment => appointment.PetId == pet.PetId))
+                {
+                    MessageBox.Show("This pet is linked to appointment history and cannot be deleted.",
+                        "Cannot Delete Pet", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                var trackedPet = _context.Pets.Find(pet.PetId)
+                    ?? throw new InvalidOperationException("The pet no longer exists.");
+                _context.Pets.Remove(trackedPet);
+                _context.SaveChanges();
+                LoadPets();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unable to delete pet: {ex.Message}", "Delete Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private PetEditorWindow? CreatePetEditor(Pet? pet = null)
+        {
+            var customers = _context.Customers.AsNoTracking()
+                .OrderBy(customer => customer.FullName).ToList();
+            if (customers.Count == 0)
+            {
+                MessageBox.Show("Add/register a customer before adding a pet.", "No Customers",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return null;
+            }
+
+            var petTypes = _context.PetTypes.AsNoTracking()
+                .OrderBy(type => type.TypeName).ToList();
+            if (petTypes.Count == 0)
+            {
+                MessageBox.Show("No pet types are available. Restart the application to initialize them.",
+                    "No Pet Types", MessageBoxButton.OK, MessageBoxImage.Error);
+                return null;
+            }
+
+            return new PetEditorWindow(customers, petTypes, pet)
+            {
+                Owner = Window.GetWindow(this)
+            };
+        }
+
+        private static void CopyPetValues(Pet source, Pet destination)
+        {
+            destination.CustomerId = source.CustomerId;
+            destination.PetTypeId = source.PetTypeId;
+            destination.PetName = source.PetName;
+            destination.Breed = source.Breed;
+            destination.Gender = source.Gender;
+            destination.DateOfBirth = source.DateOfBirth;
+            destination.Weight = source.Weight;
+            destination.Notes = source.Notes;
+            destination.ImagePath = source.ImagePath;
+        }
+
+        private static Pet? GetPet(object sender) =>
+            (sender as FrameworkElement)?.DataContext as Pet;
+
+        private void ViewDetails_Click(object sender, RoutedEventArgs e)
+        {
+            e.Handled = true;
+            if (GetPet(sender) is { } pet)
+                OpenPetDetails(pet);
+        }
+
+        private void PetCard_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is FrameworkElement { DataContext: Pet pet })
+                OpenPetDetails(pet);
+        }
+
+        private void OpenPetDetails(Pet pet)
+        {
+            var window = new PetDetailWindow(pet)
+            {
+                Owner = Window.GetWindow(this)
+            };
+            window.ShowDialog();
         }
     }
 }

@@ -122,7 +122,11 @@
                            />
 
                     <!-- CUSTOMERS -->
-                    
+                    <Button Content="Customers"
+                            Tag="Customers"
+                            CommandParameter="Customers"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Command="{Binding NavigationCommand}"/>
 
                     <!-- PETS -->
                     <Button Content="Pets"
