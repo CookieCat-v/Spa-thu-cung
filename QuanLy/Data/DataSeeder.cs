@@ -9,6 +9,13 @@ namespace QuanLy.Data
         public static async Task SeedEmployeeAsync(
             AppDbContext context)
         {
+            if (!await context.Employees.AnyAsync(e => e.Position == "Groomer"))
+            {
+                context.Employees.AddRange(
+                    new Employee { FullName = "Lê Hoàng Nhật Minh", Phone = "0354481184", Position = "Groomer" },
+                    new Employee { FullName = "Vũ Nguyễn Sỹ Tường", Phone = "1234567890", Position = "Groomer" });
+                await context.SaveChangesAsync();
+            }
             if (!await context.PetTypes.AnyAsync())
             {
                 context.PetTypes.AddRange(

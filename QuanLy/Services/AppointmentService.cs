@@ -4,6 +4,10 @@ using QuanLy.Models;
 
 namespace QuanLy.Services
 {
+    public record GroomerOption(int EmployeeId, string FullName, int PetCount)
+    {
+        public string Display => $"{FullName} (đang nhận {PetCount} pet)";
+    }
     public class AppointmentService
     {
         private readonly AppDbContext _context;
@@ -37,7 +41,7 @@ namespace QuanLy.Services
             _context.SaveChanges();
         }
 
-        public void UpdateAppointment(Appointment a)
+        public void UpdateAppointment(Appointment a, int? employeeId = null)
         {
             var current = _context.Appointments.Find(a.AppointmentId)
                 ?? throw new Exception("Lịch hẹn không còn tồn tại.");
@@ -49,6 +53,17 @@ namespace QuanLy.Services
             current.Status = a.Status;
             current.Notes = a.Notes;
             current.PetId = a.PetId;
+
+            if (employeeId != null)
+            {
+                var details = _context.AppointmentDetails
+                    .Where(d => d.AppointmentId == a.AppointmentId)
+                    .ToList();
+
+                foreach (var d in details)
+                    d.EmployeeId = employeeId;
+            }
+
             _context.SaveChanges();
         }
 
@@ -110,6 +125,24 @@ namespace QuanLy.Services
             // Một lần SaveChanges đã là một transaction
             _context.Appointments.Add(appointment);
             await _context.SaveChangesAsync();
+        }
+        public List<GroomerOption> GetGroomers()
+        {
+            var busy = _context.AppointmentDetails.AsNoTracking()
+                .Where(d => d.EmployeeId != null &&
+                    (d.Appointment.Status == "Pending" || d.Appointment.Status == "Confirmed"))
+                .Select(d => new { d.EmployeeId, d.AppointmentId, d.Appointment.PetId })
+                .ToList();
+
+            return _context.Employees.AsNoTracking()
+                .Where(e => e.IsActive && e.Position != null && e.Position.ToLower() == "groomer")
+                .OrderBy(e => e.FullName)
+                .ToList()
+                .Select(e => new GroomerOption(e.EmployeeId, e.FullName,
+                    busy.Where(b => b.EmployeeId == e.EmployeeId)
+                        .Select(b => b.PetId ?? -b.AppointmentId)  
+                        .Distinct().Count()))
+                .ToList();
         }
     }
 }

@@ -31,6 +31,11 @@ namespace QuanLy.ViewModels
             Pets = new ObservableCollection<Pet>(_service.GetPets(_original.CustomerId));
             _selectedPet = Pets.FirstOrDefault(p => p.PetId == _original.PetId);
 
+            Groomers = _service.GetGroomers();
+            var assignedId = _original.Details.FirstOrDefault(d => d.EmployeeId != null)?.EmployeeId;
+            SelectedGroomer = Groomers.FirstOrDefault(g => g.EmployeeId == assignedId);
+
+
             SaveCommand = new RelayCommand(_ => Save(Status));
             ConfirmCommand = new RelayCommand(_ => ChangeStatus("Confirmed"));
             CompleteCommand = new RelayCommand(_ => ChangeStatus("Completed"));
@@ -40,6 +45,8 @@ namespace QuanLy.ViewModels
         }
 
         // Các ô nhập giữ bản nháp, chỉ ghi xuống DB khi bấm Save/Confirm
+        public List<GroomerOption> Groomers { get; }
+        public GroomerOption? SelectedGroomer { get; set; }
         public string CustomerName { get; set; }
         public string Phone { get; set; }
         public string? Email { get; set; }
@@ -125,7 +132,7 @@ namespace QuanLy.ViewModels
                     Status = status,
                     Notes = Notes,
                     PetId = SelectedPet?.PetId
-                });
+                }, SelectedGroomer?.EmployeeId);
                 MessageBox.Show("Đã lưu lịch hẹn.");
                 RequestClose?.Invoke();
             }
