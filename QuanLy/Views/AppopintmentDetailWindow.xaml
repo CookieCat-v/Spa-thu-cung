@@ -56,7 +56,10 @@
                 <TextBox Text="{Binding Notes}" AcceptsReturn="True" MinHeight="60" TextWrapping="Wrap" Margin="0,0,0,12"/>
                 <TextBlock Text="Nhân viên thực hiện"/>
                 <ComboBox ItemsSource="{Binding Groomers}" SelectedItem="{Binding SelectedGroomer}"
-                          DisplayMemberPath="Display" Margin="0,0,0,8"/>
+                          DisplayMemberPath="Display" Margin="0,0,0,4"/>
+                <TextBlock Text="{Binding InactiveAssignedEmployeeWarning}"
+                           Visibility="{Binding InactiveAssignedEmployeeWarningVisibility}"
+                           Foreground="#C62828" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8"/>
                 <DataGrid ItemsSource="{Binding Details, Mode=OneWay}" AutoGenerateColumns="False" IsReadOnly="True">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Dịch vụ" Binding="{Binding Service.ServiceName}" Width="*"/>

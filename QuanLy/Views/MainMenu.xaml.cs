@@ -28,16 +28,18 @@ namespace QuanLy.Views
         private readonly MainMenuViewModel _vm;
         private readonly IWindowService _windowService;
         private readonly IServiceProvider _services;
+        private readonly User _currentUser;
         public MainMenu(User user, IServiceProvider services, MainMenuViewModel vm, IWindowService windowService)
         {
             InitializeComponent();
+            _currentUser = user;
             _vm = vm;
+            _vm.CurrentUser = user;
             _services = services;
             _windowService = windowService;
             DataContext = _vm;
             _vm.NavigationRequested += NavigateToPage;
-             MainFrame.Navigate(services.GetRequiredService<DashboardPage>());
-           // MainFrame.Navigate(new Views.Pages.PetPage());
+            MainFrame.Navigate(services.GetRequiredService<DashboardPage>());
         }
         private void NavigateToPage(string page)
         {
@@ -52,10 +54,18 @@ namespace QuanLy.Views
                     MainFrame.Navigate(_services.GetRequiredService<AppointmentPage>());
                     break;
 
-                
-
                 case "Pets":
                     MainFrame.Navigate(_services.GetRequiredService<PetPage>());
+                    break;
+
+                case "Employees":
+                    if (_vm.IsManager)
+                    {
+                        var employeePage = ActivatorUtilities.CreateInstance<EmployeePage>(
+                            _services,
+                            _currentUser);
+                        MainFrame.Navigate(employeePage);
+                    }
                     break;
 
                 case "Logout":

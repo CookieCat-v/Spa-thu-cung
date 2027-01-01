@@ -32,8 +32,15 @@ namespace QuanLy.ViewModels
             _selectedPet = Pets.FirstOrDefault(p => p.PetId == _original.PetId);
 
             Groomers = _service.GetGroomers();
-            var assignedId = _original.Details.FirstOrDefault(d => d.EmployeeId != null)?.EmployeeId;
+            var assignedDetail = _original.Details.FirstOrDefault(d => d.EmployeeId != null);
+            var assignedId = assignedDetail?.EmployeeId;
             SelectedGroomer = Groomers.FirstOrDefault(g => g.EmployeeId == assignedId);
+            if (assignedDetail?.Employee != null && !assignedDetail.Employee.IsActive
+                && (_original.Status == "Pending" || _original.Status == "Confirmed"))
+            {
+                InactiveAssignedEmployeeWarning =
+                    $"Nhân viên hiện tại \"{assignedDetail.Employee.FullName}\" đã ngừng hoạt động — vui lòng chọn nhân viên khác để phân công lại.";
+            }
 
 
             SaveCommand = new RelayCommand(_ => Save(Status));
@@ -47,6 +54,9 @@ namespace QuanLy.ViewModels
         // Các ô nhập giữ bản nháp, chỉ ghi xuống DB khi bấm Save/Confirm
         public List<GroomerOption> Groomers { get; }
         public GroomerOption? SelectedGroomer { get; set; }
+        public string? InactiveAssignedEmployeeWarning { get; }
+        public Visibility InactiveAssignedEmployeeWarningVisibility =>
+            Show(!string.IsNullOrEmpty(InactiveAssignedEmployeeWarning));
         public string CustomerName { get; set; }
         public string Phone { get; set; }
         public string? Email { get; set; }

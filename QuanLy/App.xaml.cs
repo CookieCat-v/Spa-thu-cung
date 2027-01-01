@@ -97,6 +97,8 @@ namespace QuanLy
             services.AddTransient<AppointmentPage>();
             services.AddTransient<DashboardPage>();
             services.AddTransient<PetPage>();
+            services.AddTransient<EmployeePage>();
+            services.AddTransient<EmployeeService>();
             services.AddTransient<ServiceCatalogService>();
             services.AddTransient<AppointmentService>();
 

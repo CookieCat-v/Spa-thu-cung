@@ -132,6 +132,15 @@
                              Command="{Binding NavigationCommand}"
                             />
 
+                    <!-- EMPLOYEES (MANAGER ONLY) -->
+                    <Button Content="Employees"
+                            Tag="Employees"
+                            CommandParameter="Employees"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Command="{Binding NavigationCommand}"
+                            Visibility="{Binding EmployeesMenuVisibility}"
+                            />
+
                     <!-- SERVICES -->
                   
 
@@ -159,10 +168,10 @@
                         <StackPanel Margin="10,0,0,0"
                                     VerticalAlignment="Center">
 
-                            <TextBlock Text="Employee"
+                            <TextBlock Text="{Binding DisplayName}"
                                        FontWeight="SemiBold"/>
 
-                            <TextBlock Text="Staff Account"
+                            <TextBlock Text="{Binding RoleLabel}"
                                        FontSize="11"
                                        Foreground="#999999"/>
                         </StackPanel>
