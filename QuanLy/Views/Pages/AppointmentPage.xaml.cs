@@ -72,8 +72,110 @@ namespace QuanLy.Views.Pages
         {
         }
 
+        private void CreatePet_Click(object sender, RoutedEventArgs e)
+        {
+            if (GetAppointment(sender) is not { } appointment)
+                return;
+
+            var customers = _context.Customers.AsNoTracking()
+                .OrderBy(customer => customer.FullName).ToList();
+            var petTypes = _context.PetTypes.AsNoTracking()
+                .OrderBy(type => type.TypeName).ToList();
+
+            Pet? initialPet = appointment.PetId.HasValue
+                ? _context.Pets.Include(pet => pet.PetType)
+                    .FirstOrDefault(pet => pet.PetId == appointment.PetId.Value)
+                : null;
+
+            if (initialPet is null)
+            {
+                initialPet = new Pet
+                {
+                    CustomerId = appointment.CustomerId,
+                    PetName = appointment.PetNameSnapshot ?? string.Empty,
+                    Breed = appointment.PetBreedSnapshot,
+                    PetTypeId = petTypes.FirstOrDefault(type =>
+                        type.TypeName == appointment.PetTypeSnapshot)?.PetTypeId ?? 0
+                };
+            }
+
+            var dialog = new PetEditorWindow(customers, petTypes, initialPet)
+            {
+                Owner = Window.GetWindow(this)
+            };
+            if (dialog.ShowDialog() != true)
+                return;
+
+            try
+            {
+                Pet pet;
+                if (appointment.PetId.HasValue)
+                {
+                    pet = _context.Pets.Find(appointment.PetId.Value)
+                        ?? throw new InvalidOperationException("The pet no longer exists.");
+                    pet.CustomerId = dialog.Pet.CustomerId;
+                    pet.PetName = dialog.Pet.PetName;
+                    pet.PetTypeId = dialog.Pet.PetTypeId;
+                    pet.Breed = dialog.Pet.Breed;
+                    pet.Gender = dialog.Pet.Gender;
+                    pet.DateOfBirth = dialog.Pet.DateOfBirth;
+                    pet.Weight = dialog.Pet.Weight;
+                    pet.Notes = dialog.Pet.Notes;
+                }
+                else
+                {
+                    pet = dialog.Pet;
+                    var existingPet = _context.Pets
+                        .FirstOrDefault(candidate =>
+                            candidate.CustomerId == pet.CustomerId &&
+                            candidate.PetName.ToLower() == pet.PetName.ToLower());
+                    if (existingPet is not null)
+                    {
+                        existingPet.PetTypeId = pet.PetTypeId;
+                        existingPet.Breed = pet.Breed;
+                        existingPet.Gender = pet.Gender;
+                        existingPet.DateOfBirth = pet.DateOfBirth;
+                        existingPet.Weight = pet.Weight;
+                        existingPet.Notes = pet.Notes;
+                        pet = existingPet;
+                    }
+                    else
+                    {
+                        pet.PetId = 0;
+                        _context.Pets.Add(pet);
+                    }
+                }
+
+                var tracked = _context.Appointments.Find(appointment.AppointmentId)
+                    ?? throw new InvalidOperationException("The appointment no longer exists.");
+                _context.SaveChanges();
+                tracked.PetId = pet.PetId;
+                tracked.NeedsReview = false;
+                tracked.Status = "Pending";
+                tracked.ClerkMessage = "Pet profile created and linked by clerk.";
+                _context.SaveChanges();
+                LoadAppointments();
+
+                MessageBox.Show("Pet profile was created or linked and the request is ready for approval.",
+                    "Pet Linked", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unable to create/link pet: {ex.Message}", "Pet Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void Approve_Click(object sender, RoutedEventArgs e)
         {
+            if (GetAppointment(sender) is not { } appointment)
+                return;
+            if (appointment.PetId is null || appointment.NeedsReview)
+            {
+                MessageBox.Show("Create or link the pet before approving this request.",
+                    "Pet Required", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
             UpdateStatus(sender, "Confirmed", "Approved by clerk.");
         }
 

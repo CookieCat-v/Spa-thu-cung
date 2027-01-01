@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\pages\\customerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\customerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\pages\\appointmentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\appointmentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\customerdashboard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\customerdashboard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\pages\\appointmentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\appointmentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\pages\\customerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\customerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\customerappointmentswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -301,11 +301,15 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 58,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
             },
             {
               "$type": "Document",
@@ -318,7 +322,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2027-01-01T13:02:45.282Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -331,7 +334,6 @@
               "RelativeToolTip": "Views\\CustomerAppointmentsWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2027-01-01T13:02:39.128Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -370,7 +372,6 @@
               "ViewState": "AgIAAE8AAAAAAAAAAABBwEkAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T08:56:02.146Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -384,7 +385,6 @@
               "ViewState": "AgIAAAwAAAAAAAAAAABYwG4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-28T09:12:51.733Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -411,7 +411,6 @@
               "ViewState": "AgIAAFQAAAAAAAAAAABBwGgAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-12T03:29:08.474Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -425,7 +424,6 @@
               "ViewState": "AgIAADcAAAAAAAAAAIBJwDsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-10T05:26:05.985Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -448,7 +446,7 @@
               "RelativeDocumentMoniker": "Services\\AppointmentService.cs",
               "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Services\\AppointmentService.cs",
               "RelativeToolTip": "Services\\AppointmentService.cs",
-              "ViewState": "AgIAAHUAAAAAAAAAAIBJwCoAAAAqAAAAAAAAAA==",
+              "ViewState": "AgIAAGoAAAAAAAAAAIBJwCoAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T08:05:20.968Z",
               "EditorCaption": "",
@@ -554,7 +552,6 @@
               "ViewState": "AgIAABsAAAAAAAAAAABBwCIAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T04:31:35.533Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -953,7 +950,7 @@
               "RelativeDocumentMoniker": "Views\\Pages\\AppointmentPage.xaml.cs",
               "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\AppointmentPage.xaml.cs",
               "RelativeToolTip": "Views\\Pages\\AppointmentPage.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAIBJwEQAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAKYAAAAAAAAAAIBQwEQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T04:31:22.311Z",
               "EditorCaption": "",
@@ -1021,7 +1018,6 @@
               "RelativeToolTip": "Views\\Pages\\PetPage.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-11-24T08:09:34.802Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -1039,7 +1035,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "AppointmentPage.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\AppointmentPage.xaml",
               "RelativeDocumentMoniker": "Views\\Pages\\AppointmentPage.xaml",
@@ -1180,7 +1176,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "CustomerPage.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\CustomerPage.xaml",
               "RelativeDocumentMoniker": "Views\\Pages\\CustomerPage.xaml",

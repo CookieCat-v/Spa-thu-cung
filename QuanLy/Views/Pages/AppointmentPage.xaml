@@ -133,10 +133,12 @@
                             Binding="{Binding Status}"
                             Width="*"/>
 
-                        <DataGridTemplateColumn Header="Actions" Width="260">
+                        <DataGridTemplateColumn Header="Actions" Width="330">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
+                                        <Button Content="Create Pet" Click="CreatePet_Click" Margin="2" Padding="6,4"
+                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
                                         <Button Content="Approve" Click="Approve_Click" Margin="2" Padding="6,4"
                                                 Style="{StaticResource MaterialDesignOutlinedButton}"/>
                                         <Button Content="Defer" Click="Defer_Click" Margin="2" Padding="6,4"

@@ -105,36 +105,7 @@ namespace QuanLy.Services
 
                     if (pet == null)
                     {
-                        PetType? petType = null;
-                        if (!string.IsNullOrWhiteSpace(request.PetTypeName))
-                        {
-                            petType = await _context.PetTypes
-                                .FirstOrDefaultAsync(t => t.TypeName == request.PetTypeName);
-                        }
-                        if (petType == null && request.PetTypeId > 0)
-                        {
-                            petType = await _context.PetTypes
-                                .FirstOrDefaultAsync(t => t.PetTypeId == request.PetTypeId);
-                        }
-
-                        petType ??= await _context.PetTypes
-                            .FirstOrDefaultAsync(t => t.TypeName == "Other")
-                            ?? await _context.PetTypes.FirstOrDefaultAsync();
-
-                        if (petType == null)
-                            throw new Exception("Chưa có loại thú cưng trong hệ thống.");
-
-                        pet = new Pet
-                        {
-                            CustomerId = customer.CustomerId,
-                            PetTypeId = petType.PetTypeId,
-                            PetName = petName,
-                            Breed = string.IsNullOrWhiteSpace(request.Breed)
-                                ? null
-                                : request.Breed.Trim()
-                        };
-                        _context.Pets.Add(pet);
-                        await _context.SaveChangesAsync();
+                        needsReview = true;
                     }
                     else
                     {
@@ -179,7 +150,11 @@ namespace QuanLy.Services
                         : request.Breed.Trim(),
                     NeedsReview = needsReview,
                     ClerkMessage = needsReview
-                        ? "Pet information needs clerk verification."
+                        ? string.IsNullOrWhiteSpace(request.PetName)
+                            ? "Pet information is missing. Clerk must create a pet profile."
+                            : pet == null
+                                ? "Pet is not registered. Clerk must create this pet before approval."
+                                : "Pet information needs clerk verification."
                         : null,
 
                     // Lưu thông tin Customer tại thời điểm booking
