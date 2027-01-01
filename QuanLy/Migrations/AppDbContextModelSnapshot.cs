@@ -54,6 +54,9 @@ namespace QuanLy.Migrations
                     b.Property<string>("RequestedPetName")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("RequestedPetType")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("TEXT");

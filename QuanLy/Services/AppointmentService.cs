@@ -129,6 +129,8 @@ namespace QuanLy.Services
                 Phone = phone,
                 Email = request.Email?.Trim(),
                 RequestedPetName = request.PetName?.Trim(),
+                RequestedPetType = request.PetType == "Other"
+                     ? request.OtherPetType?.Trim() : request.PetType,
                 AppointmentDate = request.AppointmentDate,
                 Notes = request.Notes
             };

@@ -355,13 +355,30 @@
                                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                                           ToolTip="Select pet type"
                                            SelectedValuePath="Content"
-                                          SelectedIndex="{Binding SelectedBooking.PetTypeId,UpdateSourceTrigger=PropertyChanged}"
+                                          SelectedValue="{Binding SelectedBooking.PetType}"
                                           Margin="0,0,0,15">
                                     <ComboBoxItem Content="Dog"/>
                                     <ComboBoxItem Content="Cat"/>
                                     <ComboBoxItem Content="Other"/>
                                 </ComboBox>
 
+                                <StackPanel>
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedBooking.PetType}" Value="Other">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <TextBlock Text="Đó là con gì?" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                    <TextBox Style="{StaticResource MaterialDesignOutlinedTextBox}" MaxLength="50"
+                                             Text="{Binding SelectedBooking.OtherPetType, UpdateSourceTrigger=PropertyChanged}"
+                                             Margin="0,0,0,15"/>
+                                </StackPanel>
+                                
                                 <TextBlock Text="Email"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,5"/>

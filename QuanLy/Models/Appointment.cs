@@ -39,7 +39,14 @@ namespace QuanLy.Models
         public string ServiceNames =>
             string.Join(", ", Details.Select(d => d.Service?.ServiceName));
 
+        [NotMapped]
+        public string? DisplayPetName =>
+            Pet?.PetName ??
+            (string.IsNullOrWhiteSpace(RequestedPetName)
+                ? null : $"{RequestedPetName}");
+
         public ICollection<AppointmentDetail> Details { get; set; }
             = new List<AppointmentDetail>();
+        public string? RequestedPetType { get; set; }
     }
 }

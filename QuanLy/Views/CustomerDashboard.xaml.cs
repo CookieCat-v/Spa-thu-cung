@@ -25,6 +25,7 @@ namespace QuanLy
         public MainWindow(Customer customer, IServiceProvider services, ServiceSelectionView serviceView)
         {
             InitializeComponent();
+            AppointmentDatePicker.DisplayDateStart = DateTime.Today;
             _customer = customer;
             _services = services;
             var vm = ActivatorUtilities.CreateInstance<CustomerDashboardViewModel>(

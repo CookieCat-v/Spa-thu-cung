@@ -101,7 +101,7 @@
                         <DataGridTextColumn Header="ID" Binding="{Binding AppointmentId}" Width="65"/>
                         <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="*"/>
                         <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="*"/>
-                        <DataGridTextColumn Header="Pet" Binding="{Binding Pet.PetName}" Width="*"/>
+                        <DataGridTextColumn Header="Pet" Binding="{Binding DisplayPetName, Mode=OneWay}" Width="*"/>
                         <DataGridTextColumn Header="Pet Type" Binding="{Binding Pet.PetType.TypeName}" Width="*"/>
                         <DataGridTextColumn Header="Service" Binding="{Binding ServiceNames, Mode=OneWay}" Width="1.4*"/>
                         <DataGridTextColumn Header="Date" Binding="{Binding AppointmentDate, StringFormat={}{0:dd/MM/yyyy}}" Width="*"/>

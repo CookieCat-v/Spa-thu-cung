@@ -90,32 +90,47 @@ namespace QuanLy.ViewModels
         }
         private async Task BookAppointment()
         {
-            if (!_serviceSelectionVM.ValidateSelection())
-                return;
+            if (!_serviceSelectionVM.ValidateSelection()) return;
+            var b = _selectedBooking;
 
-            var request = new BookingRequest
+            string? error =
+                string.IsNullOrWhiteSpace(b.PetName) ? "Vui lòng nhập tên thú cưng."
+                : b.PetType == "Other" && string.IsNullOrWhiteSpace(b.OtherPetType) ? "Vui lòng nhập đó là con gì."
+                : !System.Text.RegularExpressions.Regex.IsMatch(b.Phone.Trim(), @"^[0-9]{9,15}$") ? "Số điện thoại không hợp lệ."
+                : b.AppointmentDate.Date < DateTime.Today ? "Không thể đặt ngày đã qua."
+                : null;
+
+            if (error != null) { MessageBox.Show(error); return; }
+
+            try
             {
-                CustomerId = _customerId,
-
-                CustomerName = _selectedBooking.CustomerName,
-                Phone = _selectedBooking.Phone,
-                Email = _selectedBooking.Email,
-                PetName = _selectedBooking.PetName,
-
-                AppointmentDate = _selectedBooking.AppointmentDate,
-                Notes = _selectedBooking.Notes,
-
-                ServiceIds = _serviceSelectionVM.SelectedServiceIds
-            };
-
-            await _appointmentService.AddAppointmentAsync(request);
-
-            Clear();
+                await _appointmentService.AddAppointmentAsync(new BookingRequest
+                {
+                    CustomerId = _customerId,
+                    CustomerName = b.CustomerName,
+                    Phone = b.Phone,
+                    Email = b.Email,
+                    PetName = b.PetName,
+                    PetType = b.PetType,
+                    OtherPetType = b.OtherPetType,
+                    AppointmentDate = b.AppointmentDate,
+                    Notes = b.Notes,
+                    ServiceIds = _serviceSelectionVM.SelectedServiceIds
+                });
+                MessageBox.Show("Đặt lịch thành công! Nhân viên sẽ gọi để xác nhận.");
+                Clear();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Đặt lịch thất bại: {ex.Message}");
+            }
         }
 
         private void Clear()
         {
             SelectedBooking = new BookingRequest();
+            foreach (var item in _serviceSelectionVM.Services)
+                item.IsSelected = false;
         }
         public event PropertyChangedEventHandler? PropertyChanged;
 

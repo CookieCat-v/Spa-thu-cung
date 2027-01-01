@@ -10,7 +10,8 @@ namespace QuanLy.Models
         private string _phone = "";
         private string? _email;
         private string _petName = "";
-        private int _petTypeId;
+        private string _petType = "Dog";
+        private string? _otherPetType;
         private string? _breed;
         private DateTime _appointmentDate = DateTime.Now.Date;
         private string? _notes;
@@ -45,10 +46,16 @@ namespace QuanLy.Models
             set => SetProperty(ref _petName, value);
         }
 
-        public int PetTypeId
+        public string PetType
         {
-            get => _petTypeId;
-            set => SetProperty(ref _petTypeId, value);
+            get => _petType;
+            set => SetProperty(ref _petType, value);
+        }
+
+        public string? OtherPetType
+        {
+            get => _otherPetType;
+            set => SetProperty(ref _otherPetType, value);
         }
 
         public string? Breed

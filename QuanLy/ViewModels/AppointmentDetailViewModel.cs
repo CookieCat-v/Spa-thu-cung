@@ -99,6 +99,8 @@ namespace QuanLy.ViewModels
 
         public List<PetType> GetPetTypes() => _service.GetPetTypes();
 
+        public string? RequestedPetType => _original.RequestedPetType;
+
         public int GetOrAddPetType(string name) => _service.GetOrAddPetType(name);
         public void AddPet(Pet pet)
         {

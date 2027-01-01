@@ -131,7 +131,7 @@
                                 Width="*"/>
 
                             <DataGridTextColumn Header="Pet"
-                                Binding="{Binding Pet.PetName}"
+                                Binding="{Binding DisplayPetName, Mode=OneWay}"
                                 Width="*"/>
 
                             <DataGridTextColumn Header="Service"

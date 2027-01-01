@@ -14,7 +14,16 @@ namespace QuanLy.Views
         {
             InitializeComponent();
             _vm = vm;
-            TypeBox.ItemsSource = vm.GetPetTypes();
+            var types = vm.GetPetTypes();
+            TypeBox.ItemsSource = types;
+            var wanted = vm.RequestedPetType;
+            if (!string.IsNullOrWhiteSpace(wanted))
+            {
+                var match = types.FirstOrDefault(t =>
+                    t.TypeName.Equals(wanted, StringComparison.OrdinalIgnoreCase));
+                TypeBox.SelectedItem = match ?? types.FirstOrDefault(t => t.TypeName == "Other");
+                if (match == null) OtherBox.Text = wanted;
+            }
             NameBox.Text = vm.RequestedPetName ?? "";
         }
 

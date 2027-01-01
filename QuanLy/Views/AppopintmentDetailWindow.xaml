@@ -29,6 +29,7 @@
                 <TextBox Text="{Binding Email}" Margin="0,0,0,8"/>
 
                 <TextBlock Text="{Binding RequestedPetName, StringFormat=Tên pet khách đã nhập: {0}}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding RequestedPetType, StringFormat=Loại pet khách chọn: {0}}"/>
                 <DockPanel Margin="0,4,0,8">
                     <Button DockPanel.Dock="Right" Content="+ Pet mới" Command="{Binding AddPetCommand}" Margin="8,0,0,0"/>
                     <ComboBox ItemsSource="{Binding Pets}" SelectedItem="{Binding SelectedPet}">
