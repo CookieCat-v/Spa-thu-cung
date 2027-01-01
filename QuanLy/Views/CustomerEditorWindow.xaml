@@ -8,7 +8,8 @@
         MinHeight="420"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
-        Background="#F7F5FA">
+        Background="#F7F5FA"
+        PreviewKeyDown="CustomerEditorWindow_PreviewKeyDown">
     <Grid Margin="25">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -28,12 +29,17 @@
             <TextBlock Text="Email"/>
             <TextBox x:Name="EmailTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,5,0,12"/>
         </StackPanel>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
-            <Button Content="Cancel" Width="100" Height="38" Margin="0,0,10,0"
-                    Style="{StaticResource MaterialDesignOutlinedButton}" IsCancel="True"/>
-            <Button x:Name="SaveButton" Content="Save" Width="100" Height="38"
-                    Style="{StaticResource MaterialDesignRaisedButton}" Background="#8064A2"
-                    Foreground="White" Click="Save_Click" IsDefault="True"/>
-        </StackPanel>
+        <Grid Grid.Row="2" Margin="0,15,0,0">
+            <Button x:Name="DeleteButton" Content="Delete" Width="100" Height="38"
+                    HorizontalAlignment="Left" Background="#B3261E" Foreground="White"
+                    Style="{StaticResource MaterialDesignRaisedButton}" Click="Delete_Click"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" Width="100" Height="38" Margin="0,0,10,0"
+                        Style="{StaticResource MaterialDesignOutlinedButton}" IsCancel="True"/>
+                <Button x:Name="SaveButton" Content="Save" Width="100" Height="38"
+                        Style="{StaticResource MaterialDesignRaisedButton}" Background="#8064A2"
+                        Foreground="White" Click="Save_Click" IsDefault="True"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>

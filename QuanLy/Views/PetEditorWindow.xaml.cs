@@ -12,6 +12,7 @@ namespace QuanLy.Views
         public PetEditorWindow(IEnumerable<Customer> customers, IEnumerable<PetType> petTypes, Pet? pet = null)
         {
             InitializeComponent();
+            PreviewKeyDown += PetEditorWindow_PreviewKeyDown;
             Pet = pet is null
                 ? new Pet()
                 : new Pet
@@ -46,6 +47,17 @@ namespace QuanLy.Views
             DateOfBirthPicker.SelectedDate = Pet.DateOfBirth;
             WeightTextBox.Text = Pet.Weight?.ToString(CultureInfo.CurrentCulture) ?? string.Empty;
             NotesTextBox.Text = Pet.Notes ?? string.Empty;
+        }
+
+        private void PetEditorWindow_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            KeyboardFormBehavior.HandleEnter(e,
+                new Control[]
+                {
+                    PetNameTextBox, CustomerComboBox, PetTypeComboBox, BreedTextBox,
+                    GenderComboBox, DateOfBirthPicker, WeightTextBox, NotesTextBox
+                },
+                () => Save_Click(this, new RoutedEventArgs()));
         }
 
         private void Save_Click(object sender, RoutedEventArgs e)

@@ -34,26 +34,14 @@
                 </StackPanel>
                 <DataGrid x:Name="CustomersGrid" AutoGenerateColumns="False" IsReadOnly="True"
                           CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column"
-                          GridLinesVisibility="Horizontal" RowHeight="48">
+                          GridLinesVisibility="Horizontal" RowHeight="48"
+                          MouseDoubleClick="CustomersGrid_MouseDoubleClick">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Name" Binding="{Binding FullName}" Width="*"/>
                         <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="*"/>
                         <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="1.3*"/>
                         <DataGridTextColumn Header="Registered" Binding="{Binding CreatedAt, StringFormat={}{0:dd/MM/yyyy}}" Width="*"/>
-                        <DataGridTemplateColumn Header="Actions" Width="230">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Button Content="View" Click="ViewCustomer_Click" Margin="2" Padding="8,4"
-                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
-                                        <Button Content="Edit" Click="EditCustomer_Click" Margin="2" Padding="8,4"
-                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
-                                        <Button Content="Delete" Click="DeleteCustomer_Click" Margin="2" Padding="8,4"
-                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>

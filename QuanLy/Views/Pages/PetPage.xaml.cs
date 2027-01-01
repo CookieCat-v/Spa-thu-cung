@@ -104,6 +104,16 @@ namespace QuanLy.Views.Pages
                 : Visibility.Collapsed;
         }
 
+        private void PetPage_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter || Keyboard.Modifiers != ModifierKeys.None
+                || PetTypeFilter.IsKeyboardFocusWithin)
+                return;
+
+            e.Handled = true;
+            AddPet_Click(this, new RoutedEventArgs());
+        }
+
         private void AddPet_Click(object sender, RoutedEventArgs e)
         {
             var dialog = CreatePetEditor();

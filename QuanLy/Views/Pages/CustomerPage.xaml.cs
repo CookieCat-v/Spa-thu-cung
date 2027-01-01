@@ -19,6 +19,7 @@ namespace QuanLy.Views.Pages
         {
             InitializeComponent();
             _context = context;
+            PreviewKeyDown += CustomerPage_PreviewKeyDown;
             Loaded += CustomerPage_Loaded;
         }
 
@@ -61,6 +62,26 @@ namespace QuanLy.Views.Pages
         {
             _customerView?.Refresh();
             UpdateCount();
+        }
+
+        private void CustomerPage_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key != System.Windows.Input.Key.Enter
+                || System.Windows.Input.Keyboard.Modifiers != System.Windows.Input.ModifierKeys.None)
+                return;
+
+            e.Handled = true;
+            Add_Click(this, new RoutedEventArgs());
+        }
+
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new CustomerEditorWindow(context: _context)
+            {
+                Owner = Window.GetWindow(this)
+            };
+            if (dialog.ShowDialog() == true)
+                LoadCustomers();
         }
 
         private void Refresh_Click(object sender, RoutedEventArgs e)
@@ -156,6 +177,19 @@ namespace QuanLy.Views.Pages
             {
                 MessageBox.Show($"Unable to delete customer: {ex.Message}", "Delete Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void CustomersGrid_MouseDoubleClick(object sender, RoutedEventArgs e)
+        {
+            if (CustomersGrid.SelectedItem is Customer customer)
+            {
+                var dialog = new CustomerEditorWindow(customer, context: _context)
+                {
+                    Owner = Window.GetWindow(this)
+                };
+                if (dialog.ShowDialog() == true)
+                    LoadCustomers();
             }
         }
 

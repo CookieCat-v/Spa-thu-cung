@@ -4,7 +4,7 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         Title="Employee"
         Height="760" Width="560" MinHeight="620" WindowStartupLocation="CenterOwner"
-        Background="#F7F5FA">
+        Background="#F7F5FA" PreviewKeyDown="EmployeeEditorWindow_PreviewKeyDown">
     <Grid Margin="25">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -23,14 +23,29 @@
                 <TextBlock Text="Full name"/><TextBox x:Name="FullNameTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,5,0,12"/>
                 <TextBlock Text="Phone"/><TextBox x:Name="PhoneTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,5,0,12"/>
                 <TextBlock Text="Address"/><TextBox x:Name="AddressTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,5,0,12"/>
-                <TextBlock Text="Position"/><TextBox x:Name="PositionTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,5,0,12"/>
+                <TextBlock Text="Position"/>
+                <ComboBox x:Name="PositionComboBox" Style="{StaticResource MaterialDesignOutlinedComboBox}" Margin="0,5,0,12">
+                    <ComboBoxItem Content="Clerk"/>
+                    <ComboBoxItem Content="Grooming"/>
+                    <ComboBoxItem Content="Admin"/>
+                    <ComboBoxItem Content="Manager"/>
+                    <ComboBoxItem Content="Other"/>
+                </ComboBox>
                 <TextBlock Text="Hire date"/><DatePicker x:Name="HireDatePicker" Style="{StaticResource MaterialDesignOutlinedDatePicker}" Margin="0,5,0,12"/>
                 <CheckBox x:Name="IsActiveCheckBox" Content="Account and employee are active" IsChecked="True" Margin="0,5,0,12"/>
             </StackPanel>
         </ScrollViewer>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
-            <Button Content="Cancel" Width="100" Height="38" Margin="0,0,10,0" Style="{StaticResource MaterialDesignOutlinedButton}" IsCancel="True"/>
-            <Button x:Name="SaveButton" Content="Save" Width="100" Height="38" Style="{StaticResource MaterialDesignRaisedButton}" Background="#8064A2" Foreground="White" Click="Save_Click" IsDefault="True"/>
-        </StackPanel>
+        <Grid Grid.Row="2" Margin="0,15,0,0">
+            <Button x:Name="DeleteButton" Content="Delete" Width="100" Height="38"
+                    HorizontalAlignment="Left" Background="#B3261E" Foreground="White"
+                    Style="{StaticResource MaterialDesignRaisedButton}" Click="Delete_Click"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" Width="100" Height="38" Margin="0,0,10,0"
+                        Style="{StaticResource MaterialDesignOutlinedButton}" IsCancel="True"/>
+                <Button x:Name="SaveButton" Content="Save" Width="100" Height="38"
+                        Style="{StaticResource MaterialDesignRaisedButton}" Background="#8064A2"
+                        Foreground="White" Click="Save_Click" IsDefault="True"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>

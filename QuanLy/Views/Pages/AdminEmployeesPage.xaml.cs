@@ -20,6 +20,7 @@ namespace QuanLy.Views.Pages
         {
             InitializeComponent();
             _context = context;
+            PreviewKeyDown += AdminEmployeesPage_PreviewKeyDown;
             LoadEmployees();
         }
 
@@ -65,6 +66,16 @@ namespace QuanLy.Views.Pages
         }
 
         private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e) => _view?.Refresh();
+
+        private void AdminEmployeesPage_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key != System.Windows.Input.Key.Enter
+                || System.Windows.Input.Keyboard.Modifiers != System.Windows.Input.ModifierKeys.None)
+                return;
+
+            e.Handled = true;
+            Add_Click(this, new RoutedEventArgs());
+        }
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
@@ -218,6 +229,19 @@ namespace QuanLy.Views.Pages
             {
                 MessageBox.Show($"Unable to delete employee: {ex.Message}", "Employee Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void EmployeesGrid_MouseDoubleClick(object sender, RoutedEventArgs e)
+        {
+            if (EmployeesGrid.SelectedItem is EmployeeRow row)
+            {
+                var dialog = new EmployeeEditorWindow(row.Employee, row.User, context: _context)
+                {
+                    Owner = Window.GetWindow(this)
+                };
+                if (dialog.ShowDialog() == true)
+                    LoadEmployees();
             }
         }
 

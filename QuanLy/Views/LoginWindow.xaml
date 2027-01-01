@@ -8,7 +8,8 @@
         Title="Pet Spa - Authentication"
         Height="700"
         Width="900"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="LoginWindow_PreviewKeyDown">
 
     <Window.Resources>
         <Style x:Key="InputLabel" TargetType="TextBlock">
@@ -94,7 +95,7 @@
                         CornerRadius="12"
                         Padding="15">
 
-                    <TabControl
+                    <TabControl x:Name="AuthTabs"
                         Background="White"
                         BorderThickness="0"
                         materialDesign:ColorZoneAssist.Mode="Standard">
@@ -135,7 +136,7 @@
                                     <TextBlock Text="Username"
            Style="{StaticResource InputLabel}"/>
 
-                                    <TextBox
+                                    <TextBox x:Name="EmployeeUsernameTextBox"
     Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
     Style="{StaticResource InputTextBox}"
     materialDesign:HintAssist.Hint="Enter username" Height="32"/>
@@ -193,7 +194,7 @@
                                     <TextBlock Text="Username"
            Style="{StaticResource InputLabel}"/>
 
-                                    <TextBox
+                                    <TextBox x:Name="CustomerUsernameTextBox"
     Text="{Binding CustomerUsername, UpdateSourceTrigger=PropertyChanged}"
     Style="{StaticResource InputTextBox}"
     materialDesign:HintAssist.Hint="Enter username" Height="32"/>
@@ -248,7 +249,7 @@
                                         <TextBlock Text="Full Name"
            Style="{StaticResource InputLabel}"/>
 
-                                        <TextBox
+                                        <TextBox x:Name="RegisterFullNameTextBox"
     Text="{Binding RegisterFullName, UpdateSourceTrigger=PropertyChanged}"
     Style="{StaticResource InputTextBox}"
     materialDesign:HintAssist.Hint="Enter your full name"/>
@@ -257,7 +258,7 @@
                                         <TextBlock Text="Phone Number"
            Style="{StaticResource InputLabel}"/>
 
-                                        <TextBox
+                                        <TextBox x:Name="RegisterPhoneTextBox"
     Text="{Binding RegisterPhone, UpdateSourceTrigger=PropertyChanged}"
     Style="{StaticResource InputTextBox}"
     materialDesign:HintAssist.Hint="Enter your phone number"/>
@@ -266,7 +267,7 @@
                                         <TextBlock Text="Email"
            Style="{StaticResource InputLabel}"/>
 
-                                        <TextBox
+                                        <TextBox x:Name="RegisterEmailTextBox"
     Text="{Binding RegisterEmail, UpdateSourceTrigger=PropertyChanged}"
     Style="{StaticResource InputTextBox}"
     materialDesign:HintAssist.Hint="Enter your email"/>
@@ -279,8 +280,8 @@
                                         <TextBlock Text="Username"
        Style="{StaticResource InputLabel}"/>
 
-                                        <TextBox
-Text="{Binding RegisterUsername, UpdateSourceTrigger=PropertyChanged}"
+                                                                                <TextBox x:Name="RegisterUsernameTextBox"
+                                        Text="{Binding RegisterUsername, UpdateSourceTrigger=PropertyChanged}"
 Style="{StaticResource InputTextBox}"
 materialDesign:HintAssist.Hint="Create a username"/>
 

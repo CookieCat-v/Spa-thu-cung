@@ -1,0 +1,34 @@
+﻿using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+
+namespace QuanLy.Views
+{
+    internal static class KeyboardFormBehavior
+    {
+        public static void HandleEnter(KeyEventArgs e, Control[] inputs, Button saveButton)
+        {
+            if (e.Key != Key.Enter || Keyboard.Modifiers != ModifierKeys.None)
+                return;
+
+            int currentIndex = Array.FindIndex(inputs, input => input.IsKeyboardFocusWithin);
+            if (currentIndex < 0)
+                return;
+
+            Control current = inputs[currentIndex];
+            if (current is TextBox { AcceptsReturn: true }
+                || current is ComboBox { IsDropDownOpen: true }
+                || current is DatePicker { IsDropDownOpen: true })
+                return;
+
+            e.Handled = true;
+            if (currentIndex < inputs.Length - 1)
+            {
+                inputs[currentIndex + 1].Focus();
+                return;
+            }
+
+            saveButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        }
+    }
+}
