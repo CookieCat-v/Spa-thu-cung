@@ -88,10 +88,14 @@ namespace QuanLy.ViewModels
             {
                 OnPropertyChanged(nameof(TotalPrice));
                 OnPropertyChanged(nameof(TotalDuration));
+                OnPropertyChanged(nameof(HasSelectedServices));
+                OnPropertyChanged(nameof(SelectedServiceCount));
                 OnPropertyChanged(nameof(SelectedServices));
                 OnPropertyChanged(nameof(SelectedServiceIds));
             }
         }
+
+        public int SelectedServiceCount => SelectedServices.Count();
 
         // Danh sách dịch vụ đã chọn
         public IEnumerable<ServiceItemViewModel> SelectedServices =>

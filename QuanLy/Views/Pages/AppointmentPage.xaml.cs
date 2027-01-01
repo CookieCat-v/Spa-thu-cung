@@ -11,14 +11,25 @@ namespace QuanLy.Views.Pages
     public partial class AppointmentPage : Page
     {
         private readonly AppDbContext _context;
+        private readonly bool _canManageGrooming;
+        private readonly bool _canViewGroomerSchedule;
+        private readonly User _user;
         private List<Appointment> _appointments = new();
         private ICollectionView? _appointmentView;
 
-        public AppointmentPage(AppDbContext context)
+        public AppointmentPage(AppDbContext context, User user)
         {
             InitializeComponent();
             _context = context;
+            _user = user;
+            _canManageGrooming = user.Role.CanManageEmployees();
+            _canViewGroomerSchedule = _canManageGrooming || _context.Employees.Any(employee =>
+                employee.UserId == user.UserId && employee.IsActive
+                && (employee.Position == "Groomer" || employee.Position == "Grooming"));
+            GroomerScheduleTab.Visibility = _canViewGroomerSchedule ? Visibility.Visible : Visibility.Collapsed;
             LoadAppointments();
+            if (_canViewGroomerSchedule)
+                LoadGroomerSchedule();
         }
 
         private void LoadAppointments()
@@ -29,12 +40,78 @@ namespace QuanLy.Views.Pages
                 .Include(appointment => appointment.Customer)
                 .Include(appointment => appointment.Details)
                 .ThenInclude(detail => detail.Service)
+                .Include(appointment => appointment.Details)
+                .ThenInclude(detail => detail.Employee)
                 .OrderByDescending(appointment => appointment.CreatedAt)
                 .ToList();
 
             _appointmentView = CollectionViewSource.GetDefaultView(_appointments);
             _appointmentView.Filter = AppointmentMatchesFilters;
             AppointmentGrid.ItemsSource = _appointmentView;
+        }
+
+        private void LoadGroomerSchedule()
+        {
+            if (!_canViewGroomerSchedule)
+                return;
+
+            var appointments = _context.Appointments.AsNoTracking()
+                .Include(item => item.Pet)
+                .Include(item => item.Details).ThenInclude(detail => detail.Service)
+                .Include(item => item.Details).ThenInclude(detail => detail.Employee)
+                .Where(item => item.Status == "Confirmed"
+                    || item.Status == "Deferred"
+                    || item.Status == "Completed"
+                    || item.Status == "Cancelled");
+
+            if (!_canManageGrooming)
+            {
+                var groomer = _context.Employees.AsNoTracking().FirstOrDefault(employee =>
+                    employee.UserId == _user.UserId && employee.IsActive
+                    && (employee.Position == "Groomer" || employee.Position == "Grooming"));
+                if (groomer is null)
+                {
+                    GroomerScheduleGrid.ItemsSource = Array.Empty<Appointment>();
+                    GroomerScheduleTitle.Text = "Groomer Schedule";
+                    return;
+                }
+                appointments = appointments.Where(item =>
+                    item.Details.Any(detail => detail.EmployeeId == groomer.EmployeeId));
+                GroomerScheduleTitle.Text = $"My Groomer Schedule - {groomer.FullName}";
+            }
+
+            GroomerScheduleGrid.ItemsSource = appointments
+                .OrderBy(item => item.AppointmentDate).ToList();
+        }
+
+        private void AppointmentSectionsTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_canViewGroomerSchedule && ReferenceEquals(e.Source, AppointmentSectionsTabControl))
+                LoadGroomerSchedule();
+        }
+
+        private void GroomerScheduleGrid_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (GroomerScheduleGrid.SelectedItem is not Appointment appointment)
+                return;
+
+            var tracked = _context.Appointments.AsNoTracking()
+                .Include(item => item.Pet)
+                .Include(item => item.Details).ThenInclude(detail => detail.Service)
+                .Include(item => item.Details).ThenInclude(detail => detail.Employee)
+                .FirstOrDefault(item => item.AppointmentId == appointment.AppointmentId);
+            if (tracked is null)
+                return;
+
+            var window = new GroomingScheduleDetailWindow(_context, tracked, _user)
+            {
+                Owner = Window.GetWindow(this)
+            };
+            if (window.ShowDialog() == true)
+            {
+                LoadAppointments();
+                LoadGroomerSchedule();
+            }
         }
 
         private bool AppointmentMatchesFilters(object item)
@@ -66,10 +143,27 @@ namespace QuanLy.Views.Pages
             SearchTextBox.Clear();
             StatusFilter.SelectedIndex = 0;
             LoadAppointments();
+            LoadGroomerSchedule();
         }
 
-        private void AppointmentGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void AddAppointment_Click(object sender, RoutedEventArgs e)
         {
+            var dialog = new AppointmentEditorWindow(_context, canManageGrooming: _canManageGrooming) { Owner = Window.GetWindow(this) };
+            if (dialog.ShowDialog() == true)
+                LoadAppointments();
+        }
+
+        private void AppointmentGrid_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (AppointmentGrid.SelectedItem is not Appointment appointment)
+                return;
+
+            var dialog = new AppointmentEditorWindow(_context, appointment, _canManageGrooming)
+            {
+                Owner = Window.GetWindow(this)
+            };
+            if (dialog.ShowDialog() == true)
+                LoadAppointments();
         }
 
         private void CreatePet_Click(object sender, RoutedEventArgs e)

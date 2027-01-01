@@ -44,7 +44,8 @@
                 <TextBox x:Name="WeightTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,5,0,12"/>
                 <TextBlock Text="Notes"/>
                 <TextBox x:Name="NotesTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                         AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" VerticalContentAlignment="Top" Margin="0,5,0,12"/>
+                          AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" VerticalContentAlignment="Top" Margin="0,5,0,12"/>
+                <CheckBox x:Name="IsInShopCheckBox" Content="Currently at the shop" Margin="0,5,0,12"/>
             </StackPanel>
         </ScrollViewer>
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">

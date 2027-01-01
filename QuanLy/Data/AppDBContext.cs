@@ -13,6 +13,8 @@ namespace QuanLy.Data
         public DbSet<ServiceCategory> ServiceCategories => Set<ServiceCategory>();
         public DbSet<Employee> Employees => Set<Employee>();
         public DbSet<User> Users { get; set; }
+        public DbSet<RevenueReport> RevenueReports => Set<RevenueReport>();
+        public DbSet<RevenueReportItem> RevenueReportItems => Set<RevenueReportItem>();
 
         public AppDbContext(
             DbContextOptions<AppDbContext> options)

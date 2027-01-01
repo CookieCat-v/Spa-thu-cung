@@ -75,11 +75,14 @@ namespace QuanLy.ViewModels
         }
         private bool CanBookAppointment()
         {
-            return !string.IsNullOrWhiteSpace(_selectedBooking.CustomerName)
-                && !string.IsNullOrWhiteSpace(_selectedBooking.Phone)
-                && !string.IsNullOrWhiteSpace(_selectedBooking.PetName)
-                && _selectedBooking.AppointmentDate != default
-                && _serviceSelectionVM.HasSelectedServices;
+            if (string.IsNullOrWhiteSpace(_selectedBooking.PetName)
+                || _selectedBooking.AppointmentDate == default
+                || !_serviceSelectionVM.HasSelectedServices
+                || !TimeSpan.TryParseExact(_selectedBooking.StartTime.Trim(), new[] { @"h\:mm", @"hh\:mm" },
+                    System.Globalization.CultureInfo.InvariantCulture, out var startTime))
+                return false;
+
+            return _selectedBooking.AppointmentDate.Date.Add(startTime) > DateTime.Now;
         }
         public void ShowAppointments(Window owner)
         {
@@ -107,27 +110,42 @@ namespace QuanLy.ViewModels
             if (!_serviceSelectionVM.ValidateSelection())
                 return;
 
+            if (!TimeSpan.TryParseExact(_selectedBooking.StartTime.Trim(), new[] { @"h\:mm", @"hh\:mm" },
+                    System.Globalization.CultureInfo.InvariantCulture, out var startTime)
+                || startTime < TimeSpan.Zero || startTime >= TimeSpan.FromDays(1))
+            {
+                MessageBox.Show("Enter a valid start time in HH:mm format.", "Validation",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             var request = new BookingRequest
             {
                 CustomerId = _customerId,
-
-                CustomerName = _selectedBooking.CustomerName,
-                Phone = _selectedBooking.Phone,
-                Email = _selectedBooking.Email,
                 PetName = _selectedBooking.PetName,
                 PetTypeId = _selectedBooking.PetTypeId,
                 PetTypeName = _selectedBooking.PetTypeName,
                 Breed = _selectedBooking.Breed,
 
-                AppointmentDate = _selectedBooking.AppointmentDate,
+                AppointmentDate = _selectedBooking.AppointmentDate.Date.Add(startTime),
+                StartTime = _selectedBooking.StartTime,
                 Notes = _selectedBooking.Notes,
 
                 ServiceIds = _serviceSelectionVM.SelectedServiceIds
             };
 
-            await _appointmentService.AddAppointmentAsync(request);
-
-            Clear();
+            try
+            {
+                await _appointmentService.AddAppointmentAsync(request);
+                MessageBox.Show("Appointment request submitted. Staff will review it shortly.",
+                    "Request Submitted", MessageBoxButton.OK, MessageBoxImage.Information);
+                Clear();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unable to submit appointment request: {ex.Message}", "Booking Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void Clear()

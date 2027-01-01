@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using QuanLy.Models;
+using QuanLy.Services;
 
 namespace QuanLy.Views
 {
@@ -26,6 +27,9 @@ namespace QuanLy.Views
             PhoneTextBox.IsReadOnly = isReadOnly;
             EmailTextBox.IsReadOnly = isReadOnly;
             SaveButton.Visibility = isReadOnly ? Visibility.Collapsed : Visibility.Visible;
+            PasswordResetPanel.Visibility = isReadOnly || context is null || customer is null || customer.UserId is null
+                ? Visibility.Collapsed
+                : Visibility.Visible;
             DeleteButton.Visibility = isReadOnly || context is null || customer is null || customer.CustomerId <= 0
                 ? Visibility.Collapsed
                 : Visibility.Visible;
@@ -84,6 +88,17 @@ namespace QuanLy.Views
                         tracked.FullName = CustomerName;
                         tracked.Phone = Phone;
                         tracked.Email = Email;
+                    }
+                    if (!string.IsNullOrEmpty(NewPasswordBox.Password)
+                        && _customer?.UserId is int userId)
+                    {
+                        if (NewPasswordBox.Password.Length < 8)
+                            throw new InvalidOperationException("The new password must contain at least 8 characters.");
+                        if (NewPasswordBox.Password != ConfirmPasswordBox.Password)
+                            throw new InvalidOperationException("Password confirmation does not match.");
+                        var customerUser = _context.Users.Find(userId)
+                            ?? throw new InvalidOperationException("The customer login account no longer exists.");
+                        customerUser.PasswordHash = PasswordHasher.HashPassword(NewPasswordBox.Password);
                     }
                     _context.SaveChanges();
                 }

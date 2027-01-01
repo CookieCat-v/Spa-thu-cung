@@ -15,8 +15,12 @@ namespace QuanLy.Views
         public string Password => PasswordBox.Password;
         public string FullName => FullNameTextBox.Text.Trim();
         public string Phone => PhoneTextBox.Text.Trim();
+        public string? Email => string.IsNullOrWhiteSpace(EmailTextBox.Text) ? null : EmailTextBox.Text.Trim();
         public string? Address => string.IsNullOrWhiteSpace(AddressTextBox.Text) ? null : AddressTextBox.Text.Trim();
         public string? Position => (PositionComboBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content?.ToString();
+        public UserRole AccountRole => AccountRoleComboBox.SelectedItem is UserRole role
+            ? role
+            : UserRole.Employee;
         public DateTime? HireDate => HireDatePicker.SelectedDate;
         public bool IsActive => IsActiveCheckBox.IsChecked == true;
 
@@ -34,7 +38,11 @@ namespace QuanLy.Views
             UsernameTextBox.Text = user?.Username ?? string.Empty;
             FullNameTextBox.Text = employee?.FullName ?? string.Empty;
             PhoneTextBox.Text = employee?.Phone ?? string.Empty;
+            EmailTextBox.Text = employee?.Email ?? string.Empty;
             AddressTextBox.Text = employee?.Address ?? string.Empty;
+            AccountRoleComboBox.ItemsSource = Enum.GetValues<UserRole>()
+                .Where(role => role != UserRole.Customer);
+            AccountRoleComboBox.SelectedItem = user?.Role ?? UserRole.Employee;
             PositionComboBox.SelectedItem = employee?.Position is null
                 ? null
                 : PositionComboBox.Items
@@ -61,6 +69,7 @@ namespace QuanLy.Views
                 FullNameTextBox.IsReadOnly = true;
                 PhoneTextBox.IsReadOnly = true;
                 AddressTextBox.IsReadOnly = true;
+                AccountRoleComboBox.IsEnabled = false;
                 PositionComboBox.IsEnabled = false;
                 HireDatePicker.IsEnabled = false;
                 IsActiveCheckBox.IsEnabled = false;
@@ -81,7 +90,7 @@ namespace QuanLy.Views
                 new Control[]
                 {
                     UsernameTextBox, PasswordBox, FullNameTextBox, PhoneTextBox,
-                    AddressTextBox, PositionComboBox, HireDatePicker, IsActiveCheckBox
+                    AddressTextBox, AccountRoleComboBox, PositionComboBox, HireDatePicker, IsActiveCheckBox
                 },
                 () => SaveButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)));
         }
@@ -137,7 +146,7 @@ namespace QuanLy.Views
                             Username = Username,
                             PasswordHash = PasswordHasher.HashPassword(
                                 string.IsNullOrEmpty(Password) ? "12345678" : Password),
-                            Role = UserRole.Employee,
+                            Role = AccountRole,
                             IsActive = IsActive
                         };
                         _context.Users.Add(user);
@@ -147,6 +156,7 @@ namespace QuanLy.Views
                     else
                     {
                         user.Username = Username;
+                        user.Role = AccountRole;
                         user.IsActive = IsActive;
                         if (!string.IsNullOrEmpty(Password))
                             user.PasswordHash = PasswordHasher.HashPassword(Password);
@@ -154,6 +164,7 @@ namespace QuanLy.Views
 
                     employee.FullName = FullName;
                     employee.Phone = Phone;
+                    employee.Email = Email;
                     employee.Address = Address;
                     employee.Position = Position;
                     employee.HireDate = HireDate;

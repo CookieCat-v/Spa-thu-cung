@@ -5,7 +5,7 @@
     <UserControl.Resources>
 
         <Style x:Key="ServiceCardStyle"
-               TargetType="ToggleButton">
+               TargetType="CheckBox">
 
             <Setter Property="Background" Value="White"/>
             <Setter Property="BorderBrush" Value="#E0DCE8"/>
@@ -16,7 +16,7 @@
 
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="ToggleButton">
+                    <ControlTemplate TargetType="CheckBox">
                         <Border x:Name="Card"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
@@ -24,7 +24,17 @@
                                 CornerRadius="14"
                                 Padding="{TemplateBinding Padding}">
 
-                            <ContentPresenter/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="CheckIndicator" Width="22" Height="22" CornerRadius="4"
+                                        BorderThickness="2" BorderBrush="#8064A2" VerticalAlignment="Top" Margin="0,0,12,0">
+                                    <TextBlock Text="✓" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                </Border>
+                                <ContentPresenter Grid.Column="1"/>
+                            </Grid>
                         </Border>
 
                         <ControlTemplate.Triggers>
@@ -42,6 +52,8 @@
                                 <Setter TargetName="Card"
                                         Property="Background"
                                         Value="#EDE7F6"/>
+                                <Setter TargetName="CheckIndicator" Property="Background" Value="#8064A2"/>
+                                <Setter Property="Foreground" Value="#8064A2"/>
                                 <Setter TargetName="Card"
                                         Property="BorderBrush"
                                         Value="#673AB7"/>
@@ -95,7 +107,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
 
-                        <ToggleButton
+                        <CheckBox
                             Style="{StaticResource ServiceCardStyle}"
                             IsChecked="{Binding IsSelected, Mode=TwoWay}">
 
@@ -135,7 +147,7 @@
 
                             </StackPanel>
 
-                        </ToggleButton>
+                        </CheckBox>
 
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
@@ -158,7 +170,7 @@
                            FontWeight="Bold"/>
 
                 <TextBlock
-                    Text="{Binding SelectedServices.Count,
+                    Text="{Binding SelectedServiceCount,
                     StringFormat=Selected services: {0}}"
                     Margin="0,10,0,5"/>
 

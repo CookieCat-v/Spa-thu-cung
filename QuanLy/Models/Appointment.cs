@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QuanLy.Models
 {
@@ -37,10 +38,21 @@ namespace QuanLy.Models
         [Required]
         public DateTime AppointmentDate { get; set; }
 
+        public DateTime? ProposedAppointmentDate { get; set; }
+
         [Required]
         public string Status { get; set; } = "Pending";
 
-        public string? Notes { get; set; }
+        [NotMapped]
+        public bool CanBeCancelled => Status is not "Cancelled" and not "Completed";
+
+        [NotMapped]
+        public bool CanConfirmReschedule => Status == "Reschedule Pending" && ProposedAppointmentDate.HasValue;
+
+        [NotMapped]
+        public DateTime DisplaySchedule => ProposedAppointmentDate ?? AppointmentDate;
+
+        public string? Notes { get; set;}
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
@@ -48,6 +60,16 @@ namespace QuanLy.Models
         public Customer Customer { get; set; } = null!;
 
         public Pet Pet { get; set; } = null!;
+
+        [NotMapped]
+        public string ServiceSummary => string.Join(", ",
+            Details.Select(detail => detail.Service?.ServiceName).Where(name => !string.IsNullOrWhiteSpace(name)));
+
+        [NotMapped]
+        public string AssignedGroomers => string.Join(", ", Details
+            .Select(detail => detail.Employee?.FullName)
+            .Where(name => !string.IsNullOrWhiteSpace(name))
+            .Distinct());
 
         public ICollection<AppointmentDetail> Details { get; set; }
             = new List<AppointmentDetail>();

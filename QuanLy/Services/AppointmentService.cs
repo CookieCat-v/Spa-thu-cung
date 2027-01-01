@@ -10,15 +10,23 @@ namespace QuanLy.Services
 {
     public class AppointmentService
     {
-        private AppDbContext _context;
+        private readonly AppDbContext _context;
         public AppointmentService(AppDbContext context)
         {
             _context = context;
         }
         public List<Appointment> GetAppointment()
         {
-           
-            return _context.Appointments.ToList();
+            return _context.Appointments
+                .AsNoTracking()
+                .Include(appointment => appointment.Pet)
+                .Include(appointment => appointment.Customer)
+                .Include(appointment => appointment.Details)
+                    .ThenInclude(detail => detail.Service)
+                .Include(appointment => appointment.Details)
+                    .ThenInclude(detail => detail.Employee)
+                .OrderBy(appointment => appointment.AppointmentDate)
+                .ToList();
         }
 
 
@@ -29,49 +37,20 @@ namespace QuanLy.Services
 
             try
             {
-                // 1. Kiểm tra thông tin booking
-                if (string.IsNullOrWhiteSpace(request.CustomerName))
-                    throw new Exception("Vui lòng nhập tên khách hàng.");
-
-                if (string.IsNullOrWhiteSpace(request.Phone))
-                    throw new Exception("Vui lòng nhập số điện thoại.");
-
                 if (request.AppointmentDate == default)
-                    throw new Exception("Ngày đặt lịch không hợp lệ.");
+                    throw new InvalidOperationException("The appointment date and start time are required.");
+                if (request.AppointmentDate <= DateTime.Now)
+                    throw new InvalidOperationException("The appointment start time must be later than the current time.");
 
-                // 2. Tìm Customer theo CustomerId hiện tại
+                if (request.CustomerId is null)
+                    throw new InvalidOperationException("A signed-in customer is required to submit a request.");
+
+                // Resolve the customer from the signed-in account; profile data is never re-entered here.
                 Customer? customer = null;
 
-                if (request.CustomerId.HasValue)
-                {
-                    customer = await _context.Customers
-                        .FirstOrDefaultAsync(c =>
-                            c.CustomerId == request.CustomerId.Value);
-                }
-
-                // Nếu chưa có CustomerId hoặc ID không tồn tại,
-                // thử tìm theo số điện thoại
-                if (customer == null)
-                {
-                    customer = await _context.Customers
-                        .FirstOrDefaultAsync(c =>
-                            c.Phone == request.Phone.Trim());
-                }
-
-                // 3. Nếu Customer chưa tồn tại thì tạo mới
-                if (customer == null)
-                {
-                    customer = new Customer
-                    {
-                        FullName = request.CustomerName.Trim(),
-                        Phone = request.Phone.Trim(),
-                        Email = request.Email?.Trim()
-                    };
-
-                    _context.Customers.Add(customer);
-
-                    await _context.SaveChangesAsync();
-                }
+                customer = await _context.Customers
+                    .FirstOrDefaultAsync(c => c.CustomerId == request.CustomerId.Value)
+                    ?? throw new InvalidOperationException("The signed-in customer profile no longer exists.");
 
                 // 4. Kiểm tra danh sách dịch vụ
                 var serviceIds = request.ServiceIds
@@ -157,10 +136,9 @@ namespace QuanLy.Services
                                 : "Pet information needs clerk verification."
                         : null,
 
-                    // Lưu thông tin Customer tại thời điểm booking
-                    CustomerName = request.CustomerName.Trim(),
-                    Phone = request.Phone.Trim(),
-                    Email = request.Email?.Trim(),
+                    CustomerName = customer.FullName,
+                    Phone = customer.Phone,
+                    Email = customer.Email,
 
                     AppointmentDate = request.AppointmentDate,
                     Status = needsReview ? "Needs Review" : "Pending",
@@ -195,20 +173,15 @@ namespace QuanLy.Services
         }
         public void DeleteAppointment(Appointment appointment)
         {
-           /* using var context = new AppDbContext();
-            if (appointment != null)
-            {
-                context.Appointments.Remove(appointment);
-                try
-                {
-                    context.SaveChanges();
-                }
-                catch
-                {
-                    MessageBox.Show("Error deleting appointment");
-                    return;
-                }
-            }*/
+            ArgumentNullException.ThrowIfNull(appointment);
+            var tracked = _context.Appointments.Include(item => item.Details)
+                .FirstOrDefault(item => item.AppointmentId == appointment.AppointmentId)
+                ?? throw new InvalidOperationException("The appointment no longer exists.");
+            if (tracked.Status is not ("Completed" or "Cancelled"))
+                throw new InvalidOperationException("Only completed or rejected appointments can be deleted.");
+
+            _context.Appointments.Remove(tracked);
+            _context.SaveChanges();
         }
         public void UpdateAppointment(Appointment appointment)
         {

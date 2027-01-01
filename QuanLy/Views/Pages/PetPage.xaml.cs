@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using QuanLy.Data;
 using QuanLy.Models;
+using QuanLy.Services;
 using QuanLy.Views;
 using System.ComponentModel;
 using System.Windows;
@@ -13,32 +14,67 @@ namespace QuanLy.Views.Pages
     public partial class PetPage : Page
     {
         private readonly AppDbContext _context;
+        private readonly User _user;
         private List<Pet> _pets = new();
         private ICollectionView? _petView;
 
-        public PetPage(AppDbContext context)
+        public PetPage(AppDbContext context, User user)
         {
             InitializeComponent();
             _context = context;
+            _user = user;
             Loaded += PetPage_Loaded;
+            Unloaded += PetPage_Unloaded;
         }
 
         private void PetPage_Loaded(object sender, RoutedEventArgs e)
         {
-            Loaded -= PetPage_Loaded;
+            PetShopStatusNotifier.StatusChanged -= PetShopStatusChanged;
+            PetShopStatusNotifier.StatusChanged += PetShopStatusChanged;
             LoadPets();
         }
+
+        private void PetPage_Unloaded(object sender, RoutedEventArgs e) =>
+            PetShopStatusNotifier.StatusChanged -= PetShopStatusChanged;
+
+        private void PetShopStatusChanged(int petId) => LoadPets();
 
         private void LoadPets()
         {
             try
             {
+                var now = DateTime.Now;
+                var latestAtShopAppointments = _context.Appointments.AsNoTracking()
+                    .Where(appointment => appointment.Status == "Confirmed"
+                        && appointment.PetId.HasValue
+                        && appointment.AppointmentDate <= now)
+                    .GroupBy(appointment => appointment.PetId!.Value)
+                    .Select(group => new
+                    {
+                        PetId = group.Key,
+                        LatestAppointmentDate = group.Max(appointment => appointment.AppointmentDate)
+                    })
+                    .ToDictionary(item => item.PetId, item => item.LatestAppointmentDate);
+
                 _pets = _context.Pets
                     .AsNoTracking()
                     .Include(pet => pet.Customer)
                     .Include(pet => pet.PetType)
                     .OrderBy(pet => pet.PetName)
                     .ToList();
+
+                foreach (var pet in _pets)
+                {
+                    if (latestAtShopAppointments.TryGetValue(pet.PetId, out var appointmentDate)
+                        && (pet.ShopStatusOverrideAt is null || appointmentDate > pet.ShopStatusOverrideAt))
+                    {
+                        pet.IsInShop = true;
+                    }
+                    else if (pet.ShopStatusOverrideAt is null)
+                    {
+                        pet.IsInShop = false;
+                    }
+                }
 
                 _petView = CollectionViewSource.GetDefaultView(_pets);
                 _petView.Filter = PetMatchesFilters;
@@ -61,6 +97,10 @@ namespace QuanLy.Views.Pages
         private bool PetMatchesFilters(object item)
         {
             if (item is not Pet pet)
+                return false;
+
+            bool isInShopSection = PetSectionsTabControl.SelectedIndex == 0;
+            if (isInShopSection && !pet.IsInShop)
                 return false;
 
             string keyword = SearchTextBox.Text.Trim();
@@ -87,6 +127,12 @@ namespace QuanLy.Views.Pages
             RefreshPetView();
         }
 
+        private void PetSectionsTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ReferenceEquals(e.Source, PetSectionsTabControl))
+                RefreshPetView();
+        }
+
         private void RefreshPetView()
         {
             if (_petView is null)
@@ -107,7 +153,7 @@ namespace QuanLy.Views.Pages
         private void PetPage_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key != Key.Enter || Keyboard.Modifiers != ModifierKeys.None
-                || PetTypeFilter.IsKeyboardFocusWithin)
+                || PetTypeFilter.IsKeyboardFocusWithin || PetSectionsTabControl.IsKeyboardFocusWithin)
                 return;
 
             e.Handled = true;
@@ -226,6 +272,7 @@ namespace QuanLy.Views.Pages
             destination.Weight = source.Weight;
             destination.Notes = source.Notes;
             destination.ImagePath = source.ImagePath;
+            destination.IsInShop = source.IsInShop;
         }
 
         private static Pet? GetPet(object sender) =>
@@ -246,11 +293,15 @@ namespace QuanLy.Views.Pages
 
         private void OpenPetDetails(Pet pet)
         {
-            var window = new PetDetailWindow(pet)
+            bool canChangeStatus = _user.Role.CanManageEmployees()
+                || (_context.Employees.Any(employee => employee.UserId == _user.UserId
+                    && (employee.Position == "Groomer" || employee.Position == "Grooming")));
+            var window = new PetDetailWindow(pet, _context, canChangeStatus)
             {
                 Owner = Window.GetWindow(this)
             };
             window.ShowDialog();
+            LoadPets();
         }
     }
 }

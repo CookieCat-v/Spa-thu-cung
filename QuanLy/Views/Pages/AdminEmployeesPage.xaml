@@ -42,6 +42,7 @@
                       MouseDoubleClick="EmployeesGrid_MouseDoubleClick">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="*"/>
+                    <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="*"/>
                     <DataGridTextColumn Header="Full Name" Binding="{Binding FullName}" Width="1.4*"/>
                     <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="*"/>
                     <DataGridTextColumn Header="Position" Binding="{Binding Position}" Width="*"/>

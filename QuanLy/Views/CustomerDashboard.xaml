@@ -370,43 +370,11 @@
                                          ToolTip="Enter the pet breed"
                                          Margin="0,0,0,15"/>
 
-                                <TextBlock Text="Email"
-                                           FontWeight="SemiBold"
-                                           Margin="0,0,0,5"/>
-
-                                <TextBox x:Name="EmailTextBox"
-                                           Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                                           ToolTip="Enter your pet's name"
-                                           Text="{Binding SelectedBooking.Email,UpdateSourceTrigger=PropertyChanged}"
-  Margin="0,0,0,15">
-                                </TextBox>
-
                             </StackPanel>
 
                             <!-- RIGHT COLUMN -->
                             <StackPanel Grid.Column="1"
                                         Margin="15,0,0,0">
-
-                                <TextBlock Text="Customer Name"
-                                           FontWeight="SemiBold"
-                                           Margin="0,0,0,5"/>
-
-                                <TextBox x:Name="CustomerNameTextBox"
-                                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                                         ToolTip="Enter your name"
-                                         Text="{Binding SelectedBooking.CustomerName,UpdateSourceTrigger=PropertyChanged}"
-                                         Margin="0,0,0,15"/>
-
-                                <TextBlock Text="Phone Number"
-                                           FontWeight="SemiBold"
-                                          
-                                           Margin="0,0,0,5"/>
-
-                                <TextBox x:Name="PhoneTextBox"
-                                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                                         ToolTip="Enter your phone number"
-                                          Text="{Binding SelectedBooking.Phone,UpdateSourceTrigger=PropertyChanged}"
-                                         Margin="0,0,0,15"/>
 
                                 <TextBlock Text="Appointment Date"
                                            FontWeight="SemiBold"
@@ -421,6 +389,18 @@
     SelectedDateFormat="Long"
     Margin="0,0,0,15"/>
 
+                                <TextBlock Text="Start Time (24-hour)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                    <TextBox x:Name="StartHourTextBox" Width="70" MaxLength="2" Text="09"
+                                             PreviewTextInput="TimeDigit_PreviewTextInput" TextChanged="StartHourTextBox_TextChanged"
+                                             GotKeyboardFocus="TimeField_GotKeyboardFocus"
+                                             Style="{StaticResource MaterialDesignOutlinedTextBox}" ToolTip="Hour (00-23)"/>
+                                    <TextBlock Text=":" FontSize="20" VerticalAlignment="Center" Margin="8,0"/>
+                                    <TextBox x:Name="StartMinuteTextBox" Width="70" MaxLength="2" Text="00"
+                                             PreviewTextInput="TimeDigit_PreviewTextInput" TextChanged="StartMinuteTextBox_TextChanged"
+                                             GotKeyboardFocus="TimeField_GotKeyboardFocus"
+                                             Style="{StaticResource MaterialDesignOutlinedTextBox}" ToolTip="Minute (00-59)"/>
+                                </StackPanel>
                             </StackPanel>
                         </Grid>
                         <ContentControl
@@ -439,7 +419,7 @@
                                  Margin="0,0,0,20"/>
 
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Content="My Appointments"
+                            <Button Content="My Requests &amp; History"
                                     x:Name="MyAppointmentsButton"
                                     Style="{StaticResource MaterialDesignOutlinedButton}"
                                     Margin="0,0,10,0"

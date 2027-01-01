@@ -95,10 +95,10 @@ namespace QuanLy
             services.AddTransient<MainWindow>();
             services.AddTransient<LoginWindow>();
             services.AddTransient<MainMenu>();
-            services.AddTransient<AppointmentPage>();
+            services.AddTransient<AppointmentEditorWindow>();
+            services.AddTransient<CustomerAppointmentDetailWindow>();
             services.AddTransient<CustomerPage>();
             services.AddTransient<AdminEmployeesPage>();
-            services.AddTransient<DashboardPage>();
             services.AddTransient<PetPage>();
             services.AddTransient<ServiceCatalogService>();
             services.AddTransient<AppointmentService>();

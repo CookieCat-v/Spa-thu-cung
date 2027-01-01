@@ -26,7 +26,8 @@ namespace QuanLy.Views
                     DateOfBirth = pet.DateOfBirth,
                     Weight = pet.Weight,
                     Notes = pet.Notes,
-                    ImagePath = pet.ImagePath
+                    ImagePath = pet.ImagePath,
+                    IsInShop = pet.IsInShop
                 };
 
             TitleText.Text = pet is null ? "Add Pet" : "Edit Pet";
@@ -47,6 +48,7 @@ namespace QuanLy.Views
             DateOfBirthPicker.SelectedDate = Pet.DateOfBirth;
             WeightTextBox.Text = Pet.Weight?.ToString(CultureInfo.CurrentCulture) ?? string.Empty;
             NotesTextBox.Text = Pet.Notes ?? string.Empty;
+            IsInShopCheckBox.IsChecked = Pet.IsInShop;
         }
 
         private void PetEditorWindow_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
@@ -55,7 +57,7 @@ namespace QuanLy.Views
                 new Control[]
                 {
                     PetNameTextBox, CustomerComboBox, PetTypeComboBox, BreedTextBox,
-                    GenderComboBox, DateOfBirthPicker, WeightTextBox, NotesTextBox
+                    GenderComboBox, DateOfBirthPicker, WeightTextBox, NotesTextBox, IsInShopCheckBox
                 },
                 () => Save_Click(this, new RoutedEventArgs()));
         }
@@ -106,6 +108,7 @@ namespace QuanLy.Views
             Pet.DateOfBirth = DateOfBirthPicker.SelectedDate;
             Pet.Weight = weight;
             Pet.Notes = OptionalText(NotesTextBox.Text);
+            Pet.IsInShop = IsInShopCheckBox.IsChecked == true;
             DialogResult = true;
         }
 

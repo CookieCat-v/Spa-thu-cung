@@ -28,7 +28,7 @@ namespace QuanLy.Views
             var employees = _context.Employees.AsNoTracking()
                 .OrderBy(employee => employee.FullName).ToList();
             var users = _context.Users.AsNoTracking()
-                .Where(user => user.Role == UserRole.Employee)
+                .Where(user => user.Role != UserRole.Customer)
                 .ToDictionary(user => user.UserId);
 
             foreach (var employee in employees)
@@ -39,6 +39,7 @@ namespace QuanLy.Views
                     Employee = employee,
                     User = user,
                     Username = user?.Username ?? string.Empty,
+                    Role = user?.Role.ToString() ?? UserRole.Employee.ToString(),
                     FullName = employee.FullName,
                     Phone = employee.Phone,
                     Position = employee.Position,
@@ -82,7 +83,7 @@ namespace QuanLy.Views
                 {
                     Username = dialog.Username,
                     PasswordHash = PasswordHasher.HashPassword(dialog.Password),
-                    Role = UserRole.Employee,
+                    Role = dialog.AccountRole,
                     IsActive = dialog.IsActive
                 };
                 _context.Users.Add(user);
@@ -146,7 +147,7 @@ namespace QuanLy.Views
                     {
                         Username = dialog.Username,
                         PasswordHash = PasswordHasher.HashPassword(string.IsNullOrEmpty(dialog.Password) ? "12345678" : dialog.Password),
-                        Role = UserRole.Employee,
+                        Role = dialog.AccountRole,
                         IsActive = dialog.IsActive
                     };
                     _context.Users.Add(user);
@@ -156,6 +157,7 @@ namespace QuanLy.Views
                 else
                 {
                     user.Username = dialog.Username;
+                    user.Role = dialog.AccountRole;
                     user.IsActive = dialog.IsActive;
                     if (!string.IsNullOrEmpty(dialog.Password))
                         user.PasswordHash = PasswordHasher.HashPassword(dialog.Password);
@@ -221,6 +223,7 @@ namespace QuanLy.Views
             public Employee Employee { get; init; } = null!;
             public User? User { get; init; }
             public string Username { get; init; } = string.Empty;
+            public string Role { get; init; } = string.Empty;
             public string FullName { get; init; } = string.Empty;
             public string Phone { get; init; } = string.Empty;
             public string? Position { get; init; }

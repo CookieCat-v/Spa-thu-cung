@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using QuanLy.Data;
 using QuanLy.Models;
 using QuanLy.Services;
 using QuanLy.ViewModels;
@@ -36,15 +37,12 @@ namespace QuanLy.Views
             _services = services;
             _windowService = windowService;
             _user = user;
-            AccountRoleText.Text = user.Role == UserRole.Manager
-                ? "Administrator"
-                : "Employee";
-            AdminMenuButton.Visibility = user.Role == UserRole.Manager
-                ? Visibility.Visible
-                : Visibility.Collapsed;
+            AccountRoleText.Text = user.Role.ToString();
+            bool canManage = user.Role.CanManageEmployees();
+            AdminMenuButton.Visibility = canManage ? Visibility.Visible : Visibility.Collapsed;
             DataContext = _vm;
             _vm.NavigationRequested += NavigateToPage;
-             MainFrame.Navigate(services.GetRequiredService<DashboardPage>());
+            MainFrame.Navigate(CreateDashboardPage());
            // MainFrame.Navigate(new Views.Pages.PetPage());
         }
         private void NavigateToPage(string page)
@@ -53,11 +51,11 @@ namespace QuanLy.Views
             switch (page)
             {
                 case "Dashboard":
-                    MainFrame.Navigate(_services.GetRequiredService<DashboardPage>());
+                    MainFrame.Navigate(CreateDashboardPage());
                     break;
 
                 case "Appointments":
-                    MainFrame.Navigate(_services.GetRequiredService<AppointmentPage>());
+                    MainFrame.Navigate(new AppointmentPage(_services.GetRequiredService<AppDbContext>(), _user));
                     break;
 
                 case "Customers":
@@ -65,11 +63,11 @@ namespace QuanLy.Views
                     break;
 
                 case "Pets":
-                    MainFrame.Navigate(_services.GetRequiredService<PetPage>());
+                    MainFrame.Navigate(new PetPage(_services.GetRequiredService<AppDbContext>(), _user));
                     break;
 
                 case "Employees":
-                    if (_user.Role == UserRole.Manager)
+                    if (_user.Role.CanManageEmployees())
                         MainFrame.Navigate(_services.GetRequiredService<AdminEmployeesPage>());
                     break;
 
@@ -81,6 +79,17 @@ namespace QuanLy.Views
             }
         }
        
+        private void AccountProfileArea_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            var context = _services.GetRequiredService<AppDbContext>();
+            new AccountProfileWindow(context, _user) { Owner = this }.ShowDialog();
+        }
+
+        private DashboardPage CreateDashboardPage() => new(
+            _services.GetRequiredService<AppointmentService>(),
+            _services.GetRequiredService<AppDbContext>(),
+            _user);
+
         private void Logout()
         {
             _windowService.ShowLoginWindow();

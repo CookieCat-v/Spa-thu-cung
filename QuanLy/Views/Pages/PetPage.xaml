@@ -92,11 +92,13 @@
                 </Grid>
             </Border>
 
-            <!-- PET LIST HEADER -->
-            <TextBlock Text="Registered Pets"
-                       FontSize="20"
-                       FontWeight="Bold"
-                       Margin="0,0,0,15"/>
+            <TabControl x:Name="PetSectionsTabControl"
+                        SelectedIndex="1"
+                        SelectionChanged="PetSectionsTabControl_SelectionChanged"
+                        Margin="0,0,0,15">
+                <TabItem Header="Currently at Shop"/>
+                <TabItem Header="All Registered Pets"/>
+            </TabControl>
 
             <!-- PET CARDS -->
             <ItemsControl x:Name="PetsItemsControl">
@@ -138,10 +140,24 @@
                                            FontWeight="Bold"
                                            Foreground="#302B3D"/>
 
-                                <TextBlock Text="{Binding PetType.TypeName}"
-                                           Foreground="#8064A2"
-                                           FontWeight="SemiBold"
-                                           Margin="0,4,0,12"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,12">
+                                    <TextBlock Text="{Binding PetType.TypeName}"
+                                               Foreground="#8064A2" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <Border x:Name="InShopTag" Background="#46A77B" CornerRadius="8" Padding="7,3"
+                                            Margin="8,0,0,0">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsInShop}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="IN SHOP" Foreground="White" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                </StackPanel>
 
                                 <Separator/>
 

@@ -12,18 +12,15 @@
         </Grid.RowDefinitions>
 
         <!-- HEADER -->
-        <StackPanel Grid.Row="0"
-                    Margin="0,0,0,25">
-
-            <TextBlock Text="Appointments"
-                       FontSize="28"
-                       FontWeight="Bold"
-                       Foreground="#302B3D"/>
-
-            <TextBlock Text="Manage customer bookings and appointment schedules."
-                       Foreground="#888888"
-                       Margin="0,5,0,0"/>
-        </StackPanel>
+        <Grid Grid.Row="0" Margin="0,0,0,25">
+            <StackPanel>
+                <TextBlock Text="Appointments" FontSize="28" FontWeight="Bold" Foreground="#302B3D"/>
+                <TextBlock Text="Manage customer bookings and appointment schedules." Foreground="#888888" Margin="0,5,0,0"/>
+            </StackPanel>
+            <Button Content="+ Add Appointment" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Click="AddAppointment_Click" Style="{StaticResource MaterialDesignRaisedButton}"
+                    Background="#8064A2" Foreground="White" Padding="12,8"/>
+        </Grid>
 
         <!-- SEARCH AND FILTER -->
         <Border Grid.Row="1"
@@ -58,6 +55,7 @@
                     <ComboBoxItem Content="Needs Review"/>
                     <ComboBoxItem Content="Confirmed"/>
                     <ComboBoxItem Content="Deferred"/>
+                    <ComboBoxItem Content="Reschedule Pending"/>
                     <ComboBoxItem Content="Completed"/>
                     <ComboBoxItem Content="Cancelled"/>
 
@@ -72,19 +70,15 @@
             </Grid>
         </Border>
 
-        <!-- APPOINTMENT TABLE -->
-        <Border Grid.Row="2"
-                Background="White"
-                CornerRadius="12"
-                Padding="20">
+        <!-- APPOINTMENT / GROOMER SCHEDULE TABS -->
+        <TabControl x:Name="AppointmentSectionsTabControl" Grid.Row="2"
+                    SelectionChanged="AppointmentSectionsTabControl_SelectionChanged">
+            <TabItem Header="Appointments">
+                <Border Background="White" CornerRadius="12" Padding="20" Margin="0,10,0,0">
+                    <DockPanel>
 
-            <DockPanel>
-
-                <TextBlock DockPanel.Dock="Top"
-                           Text="Booking List"
-                           FontSize="19"
-                           FontWeight="Bold"
-                           Margin="0,0,0,20"/>
+                        <TextBlock DockPanel.Dock="Top" Text="Booking List"
+                                   FontSize="19" FontWeight="Bold" Margin="0,0,0,20"/>
 
                 <DataGrid x:Name="AppointmentGrid"
                           AutoGenerateColumns="False"
@@ -94,7 +88,7 @@
                           SelectionUnit="FullRow"
                           HeadersVisibility="Column"
                           GridLinesVisibility="Horizontal"
-                          SelectionChanged="AppointmentGrid_SelectionChanged"
+                          MouseDoubleClick="AppointmentGrid_MouseDoubleClick"
                           RowHeight="55"
                           Background="White"
                           >
@@ -125,36 +119,51 @@
                             Binding="{Binding NeedsReview}"
                             Width="*"/>
 
-                        <DataGridTextColumn Header="Date"
-                            Binding="{Binding AppointmentDate, StringFormat={}{0:dd/MM/yyyy}}"
-                            Width="*"/>
+                        <DataGridTextColumn Header="Date and Start Time"
+                            Binding="{Binding AppointmentDate, StringFormat={}{0:dd/MM/yyyy HH:mm}}"
+                            Width="1.4*"/>
+
+                        <DataGridTextColumn Header="Proposed New Time"
+                            Binding="{Binding ProposedAppointmentDate, StringFormat={}{0:dd/MM/yyyy HH:mm}}"
+                            Width="1.4*"/>
+
+                        <DataGridTextColumn Header="Assigned Groomer(s)"
+                            Binding="{Binding AssignedGroomers}"
+                            Width="1.3*"/>
 
                         <DataGridTextColumn Header="Status"
                             Binding="{Binding Status}"
                             Width="*"/>
 
-                        <DataGridTemplateColumn Header="Actions" Width="330">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Button Content="Create Pet" Click="CreatePet_Click" Margin="2" Padding="6,4"
-                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
-                                        <Button Content="Approve" Click="Approve_Click" Margin="2" Padding="6,4"
-                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
-                                        <Button Content="Defer" Click="Defer_Click" Margin="2" Padding="6,4"
-                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
-                                        <Button Content="Reject" Click="Reject_Click" Margin="2" Padding="6,4"
-                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+
 
                     </DataGrid.Columns>
 
                 </DataGrid>
 
-            </DockPanel>
-        </Border>
-    </Grid>
-</Page>
+                                </DockPanel>
+                            </Border>
+                        </TabItem>
+                        <TabItem x:Name="GroomerScheduleTab" Header="Groomer Schedule">
+                            <Border Background="White" CornerRadius="12" Padding="20" Margin="0,10,0,0">
+                                <DockPanel>
+                                    <TextBlock x:Name="GroomerScheduleTitle" DockPanel.Dock="Top" Text="Groomer Schedule"
+                                               FontSize="19" FontWeight="Bold" Margin="0,0,0,20"/>
+                                    <DataGrid x:Name="GroomerScheduleGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                              CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                              RowHeight="55" MouseDoubleClick="GroomerScheduleGrid_MouseDoubleClick">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Date and Start Time" Binding="{Binding AppointmentDate, StringFormat={}{0:dd/MM/yyyy HH:mm}}" Width="1.4*"/>
+                                            <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="*"/>
+                                            <DataGridTextColumn Header="Pet" Binding="{Binding PetNameSnapshot}" Width="*"/>
+                                            <DataGridTextColumn Header="Services" Binding="{Binding ServiceSummary}" Width="1.5*"/>
+                                            <DataGridTextColumn Header="Groomer(s)" Binding="{Binding AssignedGroomers}" Width="1.5*"/>
+                                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </DockPanel>
+                            </Border>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </Page>

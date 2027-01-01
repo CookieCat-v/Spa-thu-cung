@@ -22,11 +22,14 @@
                 <TextBlock x:Name="PasswordHint" Text="Leave blank to keep the current password." Foreground="Gray" FontSize="12" Margin="0,-8,0,10"/>
                 <TextBlock Text="Full name"/><TextBox x:Name="FullNameTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,5,0,12"/>
                 <TextBlock Text="Phone"/><TextBox x:Name="PhoneTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,5,0,12"/>
+                <TextBlock Text="Email"/><TextBox x:Name="EmailTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,5,0,12"/>
                 <TextBlock Text="Address"/><TextBox x:Name="AddressTextBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,5,0,12"/>
+                <TextBlock Text="Account role"/>
+                <ComboBox x:Name="AccountRoleComboBox" Style="{StaticResource MaterialDesignOutlinedComboBox}" Margin="0,5,0,12"/>
                 <TextBlock Text="Position"/>
                 <ComboBox x:Name="PositionComboBox" Style="{StaticResource MaterialDesignOutlinedComboBox}" Margin="0,5,0,12">
                     <ComboBoxItem Content="Clerk"/>
-                    <ComboBoxItem Content="Grooming"/>
+                    <ComboBoxItem Content="Groomer"/>
                     <ComboBoxItem Content="Admin"/>
                     <ComboBoxItem Content="Manager"/>
                     <ComboBoxItem Content="Other"/>

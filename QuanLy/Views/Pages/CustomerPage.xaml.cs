@@ -107,7 +107,7 @@ namespace QuanLy.Views.Pages
         {
             if (GetCustomer(sender) is not { } customer)
                 return;
-            var dialog = new CustomerEditorWindow(customer)
+            var dialog = new CustomerEditorWindow(customer, context: _context)
             {
                 Owner = Window.GetWindow(this)
             };
