@@ -49,6 +49,12 @@ namespace QuanLy
         {
             main_scroll.ScrollToBottom();
         }
+
+        private void MyAppointments_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is CustomerDashboardViewModel vm)
+                vm.ShowAppointments(this);
+        }
     }
     
 }

@@ -82,10 +82,11 @@ namespace QuanLy
                 var windowService = provider.GetRequiredService<IWindowService>();
 
                 var vm = provider.GetRequiredService<ServiceSelectionViewModel>();
+                var context = provider.GetRequiredService<AppDbContext>();
                 var customerId =
        provider.GetRequiredService<CurrentCustomer>().CustomerId;
                 return new CustomerDashboardViewModel(customerId,
-                    appointmentService,windowService, vm);
+                    appointmentService, windowService, vm, context);
             });
             services.AddTransient<AppointmentDetailViewModel>();
             services.AddTransient<AppopintmentDetailWindow>();

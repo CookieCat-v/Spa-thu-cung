@@ -1,127 +1,117 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.EntityFrameworkCore;
+using QuanLy.Data;
 using QuanLy.Models;
-using QuanLy.Services;
-using QuanLy.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace QuanLy.Views.Pages
 {
-    /// <summary>
-    /// Interaction logic for AppointmentPage.xaml
-    /// </summary>
     public partial class AppointmentPage : Page
     {
-        private ObservableCollection<Appointment> _appointments;
-        private ICollectionView _appointmentView;
-        private readonly IServiceProvider _services;
-        private readonly AppointmentService _appointmentService;
+        private readonly AppDbContext _context;
+        private List<Appointment> _appointments = new();
+        private ICollectionView? _appointmentView;
 
-        public AppointmentPage( AppointmentService appointmentService , IServiceProvider services)
+        public AppointmentPage(AppDbContext context)
         {
             InitializeComponent();
-            _services = services;
-            _appointmentService = appointmentService;
+            _context = context;
             LoadAppointments();
         }
 
         private void LoadAppointments()
         {
-            _appointments = new ObservableCollection<Appointment>(_appointmentService.GetAppointment()); 
+            _appointments = _context.Appointments
+                .AsNoTracking()
+                .Include(appointment => appointment.Pet)
+                .Include(appointment => appointment.Customer)
+                .Include(appointment => appointment.Details)
+                .ThenInclude(detail => detail.Service)
+                .OrderByDescending(appointment => appointment.CreatedAt)
+                .ToList();
 
-            _appointmentView =
-                CollectionViewSource.GetDefaultView(_appointments);
-
+            _appointmentView = CollectionViewSource.GetDefaultView(_appointments);
+            _appointmentView.Filter = AppointmentMatchesFilters;
             AppointmentGrid.ItemsSource = _appointmentView;
         }
-        private void OpenAppointmentDetail(Appointment appointment)
+
+        private bool AppointmentMatchesFilters(object item)
         {
-            var vm = ActivatorUtilities.CreateInstance<
-                   AppointmentDetailViewModel>(
-                       _services,
-                       appointment);
+            if (item is not Appointment appointment)
+                return false;
 
-            var window = new AppopintmentDetailWindow(vm);
+            string keyword = SearchTextBox.Text.Trim();
+            bool matchesSearch = string.IsNullOrEmpty(keyword)
+                || appointment.CustomerName.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+                || appointment.Phone.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+                || (appointment.PetNameSnapshot?.Contains(keyword, StringComparison.OrdinalIgnoreCase) ?? false);
 
-            window.Owner = Application.Current.MainWindow;
-            window.ShowDialog();
-
-            LoadAppointments();
-        }
-
-        private void ApplyFilter()
-        {
-           /* string keyword = SearchTextBox.Text.Trim().ToLower();
-
-            string status =
-                (StatusFilter.SelectedItem as ComboBoxItem)
+            string status = (StatusFilter.SelectedItem as ComboBoxItem)
                 ?.Content?.ToString() ?? "All Status";
+            bool matchesStatus = status == "All Status" || appointment.Status == status;
 
-            _appointmentView.Filter = obj =>
-            {
-                if (obj is not Appointment appointment)
-                    return false;
-
-                bool matchesSearch =
-                    string.IsNullOrWhiteSpace(keyword) ||
-                    appointment.CustomerName.ToLower().Contains(keyword) ||
-                    appointment.PetName.ToLower().Contains(keyword) ||
-                    appointment.Phone.Contains(keyword) ||
-                    appointment.PetType.ToLower().Contains(keyword);
-
-                bool matchesStatus =
-                    status == "All Status" ||
-                    appointment.Status == status;
-
-                return matchesSearch && matchesStatus;
-            };
-
-            _appointmentView.Refresh();*/
+            return matchesSearch && matchesStatus;
         }
 
-        private void SearchTextBox_TextChanged(
-            object sender, TextChangedEventArgs e)
-        {
-            ApplyFilter();
-        }
+        private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e) =>
+            _appointmentView?.Refresh();
 
-        private void StatusFilter_SelectionChanged(
-            object sender, SelectionChangedEventArgs e)
-        {
-            if (_appointmentView != null)
-                ApplyFilter();
-        }
+        private void StatusFilter_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
+            _appointmentView?.Refresh();
 
-        private void Refresh_Click(
-            object sender, RoutedEventArgs e)
+        private void Refresh_Click(object sender, RoutedEventArgs e)
         {
             SearchTextBox.Clear();
             StatusFilter.SelectedIndex = 0;
-
-            ApplyFilter();
-         
+            LoadAppointments();
         }
 
-        private void AppointmentGrid_SelectionChanged(
-            object sender, SelectionChangedEventArgs e)
+        private void AppointmentGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (AppointmentGrid.SelectedItem is Appointment appointment)
+        }
+
+        private void Approve_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateStatus(sender, "Confirmed", "Approved by clerk.");
+        }
+
+        private void Defer_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateStatus(sender, "Deferred", "Deferred by clerk. Please contact the customer for a new time.");
+        }
+
+        private void Reject_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateStatus(sender, "Cancelled", "Rejected by clerk.");
+        }
+
+        private void UpdateStatus(object sender, string status, string message)
+        {
+            if (GetAppointment(sender) is not { } appointment)
+                return;
+
+            try
             {
-                
-                OpenAppointmentDetail(appointment);
+                var tracked = _context.Appointments.Find(appointment.AppointmentId);
+                if (tracked is null)
+                    return;
+
+                tracked.Status = status;
+                tracked.NeedsReview = false;
+                tracked.ClerkMessage = message;
+                _context.SaveChanges();
+                LoadAppointments();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unable to update request: {ex.Message}", "Request Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private static Appointment? GetAppointment(object sender) =>
+            (sender as FrameworkElement)?.DataContext as Appointment;
     }
 }

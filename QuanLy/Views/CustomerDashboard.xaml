@@ -354,13 +354,21 @@
                                 <ComboBox x:Name="PetTypeComboBox"
                                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                                           ToolTip="Select pet type"
-                                           SelectedValuePath="Content"
-                                          SelectedIndex="{Binding SelectedBooking.PetTypeId,UpdateSourceTrigger=PropertyChanged}"
+                                          SelectedValuePath="Content"
+                                          SelectedValue="{Binding SelectedBooking.PetTypeName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                           Margin="0,0,0,15">
                                     <ComboBoxItem Content="Dog"/>
                                     <ComboBoxItem Content="Cat"/>
                                     <ComboBoxItem Content="Other"/>
                                 </ComboBox>
+
+                                <TextBlock Text="Breed"
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,5"/>
+                                <TextBox Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                         Text="{Binding SelectedBooking.Breed, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="Enter the pet breed"
+                                         Margin="0,0,0,15"/>
 
                                 <TextBlock Text="Email"
                                            FontWeight="SemiBold"
@@ -430,14 +438,19 @@
                                  MinHeight="80"
                                  Margin="0,0,0,20"/>
 
-                        <Button Content="Register Appointment"
-                                Style="{StaticResource MaterialDesignRaisedButton}"
-                                Background="LightSeaGreen"
-                                Foreground="White"
-                                Padding="20,0"
-                                HorizontalAlignment="Right"
-                                Command="{Binding BookAppointmentCommand}"
-                                />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="My Appointments"
+                                    x:Name="MyAppointmentsButton"
+                                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                                    Margin="0,0,10,0"
+                                    Click="MyAppointments_Click"/>
+                            <Button Content="Register Appointment"
+                                    Style="{StaticResource MaterialDesignRaisedButton}"
+                                    Background="LightSeaGreen"
+                                    Foreground="White"
+                                    Padding="20,0"
+                                    Command="{Binding BookAppointmentCommand}"/>
+                        </StackPanel>
 
                     </StackPanel>
                 </Border>

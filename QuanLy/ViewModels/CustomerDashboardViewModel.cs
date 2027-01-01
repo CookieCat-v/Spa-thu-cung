@@ -11,6 +11,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows;
 using System.Windows.Input;
+using QuanLy.Data;
 
 namespace QuanLy.ViewModels
 {
@@ -20,8 +21,9 @@ namespace QuanLy.ViewModels
         private BookingRequest _selectedBooking = new BookingRequest();
         private readonly ServiceSelectionViewModel _serviceSelectionVM;
         private readonly IWindowService _windowService;
+        private readonly AppDbContext _context;
 
-        
+
         public AsyncRelayCommand BookAppointmentCommand { get; set; }
         public RelayCommand LogOutCommand { get; set; }
        
@@ -45,13 +47,15 @@ namespace QuanLy.ViewModels
     int customerId,
     AppointmentService appointmentService,
     IWindowService windowService,
-    ServiceSelectionViewModel serviceSelectionVM)
+    ServiceSelectionViewModel serviceSelectionVM,
+    AppDbContext context)
         {
             _customerId = customerId;
 
             _appointmentService = appointmentService;
             _serviceSelectionVM = serviceSelectionVM;
             _windowService = windowService;
+            _context = context;
 
             BookAppointmentCommand = new AsyncRelayCommand(
                 async () => await BookAppointment(),
@@ -73,9 +77,19 @@ namespace QuanLy.ViewModels
         {
             return !string.IsNullOrWhiteSpace(_selectedBooking.CustomerName)
                 && !string.IsNullOrWhiteSpace(_selectedBooking.Phone)
+                && !string.IsNullOrWhiteSpace(_selectedBooking.PetName)
                 && _selectedBooking.AppointmentDate != default
                 && _serviceSelectionVM.HasSelectedServices;
         }
+        public void ShowAppointments(Window owner)
+        {
+            var window = new CustomerAppointmentsWindow(_context, _customerId)
+            {
+                Owner = owner
+            };
+            window.ShowDialog();
+        }
+
         private void LogOut()
         {
 
@@ -100,6 +114,10 @@ namespace QuanLy.ViewModels
                 CustomerName = _selectedBooking.CustomerName,
                 Phone = _selectedBooking.Phone,
                 Email = _selectedBooking.Email,
+                PetName = _selectedBooking.PetName,
+                PetTypeId = _selectedBooking.PetTypeId,
+                PetTypeName = _selectedBooking.PetTypeName,
+                Breed = _selectedBooking.Breed,
 
                 AppointmentDate = _selectedBooking.AppointmentDate,
                 Notes = _selectedBooking.Notes,

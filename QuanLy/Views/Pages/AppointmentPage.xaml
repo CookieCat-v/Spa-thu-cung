@@ -55,7 +55,9 @@
 
                     <ComboBoxItem Content="All Status"/>
                     <ComboBoxItem Content="Pending"/>
+                    <ComboBoxItem Content="Needs Review"/>
                     <ComboBoxItem Content="Confirmed"/>
+                    <ComboBoxItem Content="Deferred"/>
                     <ComboBoxItem Content="Completed"/>
                     <ComboBoxItem Content="Cancelled"/>
 
@@ -100,7 +102,7 @@
                     <DataGrid.Columns>
 
                         <DataGridTextColumn Header="ID"
-                            Binding="{Binding Id}"
+                            Binding="{Binding AppointmentId}"
                             Width="65"/>
 
                         <DataGridTextColumn Header="Customer"
@@ -112,16 +114,16 @@
                             Width="*"/>
 
                         <DataGridTextColumn Header="Pet"
-                            Binding="{Binding PetName}"
+                            Binding="{Binding PetNameSnapshot}"
                             Width="*"/>
 
                         <DataGridTextColumn Header="Pet Type"
-                            Binding="{Binding PetType}"
+                            Binding="{Binding PetTypeSnapshot}"
                             Width="*"/>
 
-                        <DataGridTextColumn Header="Service"
-                            Binding="{Binding ServiceName}"
-                            Width="1.4*"/>
+                        <DataGridTextColumn Header="Review"
+                            Binding="{Binding NeedsReview}"
+                            Width="*"/>
 
                         <DataGridTextColumn Header="Date"
                             Binding="{Binding AppointmentDate, StringFormat={}{0:dd/MM/yyyy}}"
@@ -130,6 +132,21 @@
                         <DataGridTextColumn Header="Status"
                             Binding="{Binding Status}"
                             Width="*"/>
+
+                        <DataGridTemplateColumn Header="Actions" Width="260">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Approve" Click="Approve_Click" Margin="2" Padding="6,4"
+                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                                        <Button Content="Defer" Click="Defer_Click" Margin="2" Padding="6,4"
+                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                                        <Button Content="Reject" Click="Reject_Click" Margin="2" Padding="6,4"
+                                                Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
 
                     </DataGrid.Columns>
 

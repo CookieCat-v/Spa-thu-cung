@@ -2,8 +2,10 @@
   "ExpandedNodes": [
     "",
     "\\QuanLy",
-    "\\QuanLy\\ViewModels"
+    "\\QuanLy\\ViewModels",
+    "\\QuanLy\\Views",
+    "\\QuanLy\\Views\\Pages"
   ],
-  "SelectedNode": "\\QuanLy\\ViewModels\\CustomerDashboardViewModel.cs",
+  "SelectedNode": "\\QuanLy\\Views\\Pages\\PetPage.xaml",
   "PreviewInSolutionExplorer": false
 }

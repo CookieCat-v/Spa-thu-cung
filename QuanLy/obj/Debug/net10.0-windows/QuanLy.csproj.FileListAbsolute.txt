@@ -441,3 +441,5 @@ C:\Users\TUONG\Documents\GitHub\Spa-thu-cung\QuanLy\obj\Debug\net10.0-windows\Vi
 C:\Users\TUONG\Documents\GitHub\Spa-thu-cung\QuanLy\obj\Debug\net10.0-windows\Views\CustomerEditorWindow.g.cs
 C:\Users\TUONG\Documents\GitHub\Spa-thu-cung\QuanLy\obj\Debug\net10.0-windows\Views\Pages\CustomerPage.g.cs
 C:\Users\TUONG\Documents\GitHub\Spa-thu-cung\QuanLy\obj\Debug\net10.0-windows\Views\PetEditorWindow.g.cs
+C:\Users\TUONG\Documents\GitHub\Spa-thu-cung\QuanLy\obj\Debug\net10.0-windows\Views\CustomerAppointmentsWindow.baml
+C:\Users\TUONG\Documents\GitHub\Spa-thu-cung\QuanLy\obj\Debug\net10.0-windows\Views\CustomerAppointmentsWindow.g.cs

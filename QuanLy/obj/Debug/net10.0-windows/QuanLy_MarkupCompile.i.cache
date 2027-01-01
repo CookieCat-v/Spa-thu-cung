@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 C:\Users\TUONG\Documents\GitHub\Spa-thu-cung\QuanLy\App.xaml
-12-993768025
+131303263637
 22407174424
-65-971581403
+68460703893
 2501085301768
-Views\AppopintmentDetailWindow.xaml;Views\Controls\ServiceSelectionView.xaml;Views\CustomerDashboard.xaml;Views\CustomerEditorWindow.xaml;Views\LoginWindow.xaml;Views\MainMenu.xaml;Views\Pages\AppointmentPage.xaml;Views\Pages\CustomerPage.xaml;Views\Pages\DashboardPage.xaml;Views\Pages\PetPage.xaml;Views\PetDetailWindow.xaml;Views\PetEditorWindow.xaml;
+Views\AppopintmentDetailWindow.xaml;Views\Controls\ServiceSelectionView.xaml;Views\CustomerAppointmentsWindow.xaml;Views\CustomerDashboard.xaml;Views\CustomerEditorWindow.xaml;Views\LoginWindow.xaml;Views\MainMenu.xaml;Views\Pages\AppointmentPage.xaml;Views\Pages\CustomerPage.xaml;Views\Pages\DashboardPage.xaml;Views\Pages\PetPage.xaml;Views\PetDetailWindow.xaml;Views\PetEditorWindow.xaml;
 
-True
+False
 

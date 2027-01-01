@@ -11,6 +11,21 @@ namespace QuanLy.Models
         public int CustomerId { get; set; }
 
         public int? PetId { get; set; }
+
+        [MaxLength(100)]
+        public string? PetNameSnapshot { get; set; }
+
+        [MaxLength(50)]
+        public string? PetTypeSnapshot { get; set; }
+
+        [MaxLength(100)]
+        public string? PetBreedSnapshot { get; set; }
+
+        public bool NeedsReview { get; set; }
+
+        [MaxLength(500)]
+        public string? ClerkMessage { get; set; }
+
         [Required, MaxLength(100)]
         public string CustomerName { get; set; } = string.Empty;
 

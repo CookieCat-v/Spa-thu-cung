@@ -90,13 +90,97 @@ namespace QuanLy.Services
                 if (services.Count != serviceIds.Count)
                     throw new Exception("Một hoặc nhiều dịch vụ không hợp lệ.");
 
-                // 5. Tạo Appointment
+                // 5. Resolve pet identity: owner customer + pet name.
+                Pet? pet = null;
+                bool needsReview = false;
+
+                if (!string.IsNullOrWhiteSpace(request.PetName))
+                {
+                    var petName = request.PetName.Trim();
+                    pet = await _context.Pets
+                        .Include(p => p.PetType)
+                        .FirstOrDefaultAsync(p =>
+                            p.CustomerId == customer.CustomerId &&
+                            p.PetName.ToLower() == petName.ToLower());
+
+                    if (pet == null)
+                    {
+                        PetType? petType = null;
+                        if (!string.IsNullOrWhiteSpace(request.PetTypeName))
+                        {
+                            petType = await _context.PetTypes
+                                .FirstOrDefaultAsync(t => t.TypeName == request.PetTypeName);
+                        }
+                        if (petType == null && request.PetTypeId > 0)
+                        {
+                            petType = await _context.PetTypes
+                                .FirstOrDefaultAsync(t => t.PetTypeId == request.PetTypeId);
+                        }
+
+                        petType ??= await _context.PetTypes
+                            .FirstOrDefaultAsync(t => t.TypeName == "Other")
+                            ?? await _context.PetTypes.FirstOrDefaultAsync();
+
+                        if (petType == null)
+                            throw new Exception("Chưa có loại thú cưng trong hệ thống.");
+
+                        pet = new Pet
+                        {
+                            CustomerId = customer.CustomerId,
+                            PetTypeId = petType.PetTypeId,
+                            PetName = petName,
+                            Breed = string.IsNullOrWhiteSpace(request.Breed)
+                                ? null
+                                : request.Breed.Trim()
+                        };
+                        _context.Pets.Add(pet);
+                        await _context.SaveChangesAsync();
+                    }
+                    else
+                    {
+                        PetType? submittedType = null;
+                        if (!string.IsNullOrWhiteSpace(request.PetTypeName))
+                        {
+                            submittedType = await _context.PetTypes
+                                .FirstOrDefaultAsync(t => t.TypeName == request.PetTypeName);
+                        }
+                        submittedType ??= request.PetTypeId > 0
+                            ? await _context.PetTypes
+                                .FirstOrDefaultAsync(t => t.PetTypeId == request.PetTypeId)
+                            : null;
+                        var typeMatches = submittedType == null ||
+                            submittedType.PetTypeId == pet.PetTypeId;
+                        var breedMatches = string.IsNullOrWhiteSpace(request.Breed) ||
+                            string.Equals(pet.Breed?.Trim(), request.Breed.Trim(),
+                                StringComparison.OrdinalIgnoreCase);
+
+                        needsReview = !typeMatches || !breedMatches;
+                    }
+                }
+
+                // 6. Tạo Appointment
                 var appointment = new Appointment
                 {
                     CustomerId = customer.CustomerId,
-
-                    // Chưa chọn Pet
-                    PetId = null,
+                    PetId = pet?.PetId,
+                    PetNameSnapshot = string.IsNullOrWhiteSpace(request.PetName)
+                        ? null
+                        : request.PetName.Trim(),
+                    PetTypeSnapshot = !string.IsNullOrWhiteSpace(request.PetTypeName)
+                        ? request.PetTypeName.Trim()
+                        : request.PetTypeId > 0
+                            ? await _context.PetTypes
+                                .Where(t => t.PetTypeId == request.PetTypeId)
+                                .Select(t => t.TypeName)
+                                .FirstOrDefaultAsync()
+                            : null,
+                    PetBreedSnapshot = string.IsNullOrWhiteSpace(request.Breed)
+                        ? null
+                        : request.Breed.Trim(),
+                    NeedsReview = needsReview,
+                    ClerkMessage = needsReview
+                        ? "Pet information needs clerk verification."
+                        : null,
 
                     // Lưu thông tin Customer tại thời điểm booking
                     CustomerName = request.CustomerName.Trim(),
@@ -104,7 +188,7 @@ namespace QuanLy.Services
                     Email = request.Email?.Trim(),
 
                     AppointmentDate = request.AppointmentDate,
-                    Status = "Pending",
+                    Status = needsReview ? "Needs Review" : "Pending",
                     Notes = request.Notes,
                     CreatedAt = DateTime.Now
                 };
