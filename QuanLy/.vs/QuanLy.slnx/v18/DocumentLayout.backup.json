@@ -3,6 +3,26 @@
   "WorkspaceRootPath": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\pages\\adminemployeespage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\adminemployeespage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\pages\\customerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\customerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\mainmenu.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\mainmenu.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\employeeeditorwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\employeeeditorwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\adminemployeeswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\adminemployeeswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\pages\\appointmentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\appointmentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
@@ -11,20 +31,12 @@
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\customerdashboard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\pages\\customerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\customerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\customerappointmentswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\customerappointmentswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\pages\\petpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\petpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\mainmenu.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\mainmenu.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\peteditorwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -292,6 +304,18 @@
     {
       "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\customerappointmentswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\customerappointmentswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\employeeeditorwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\employeeeditorwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\adminemployeeswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\adminemployeeswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|c:\\users\\tuong\\documents\\github\\spa-thu-cung\\quanly\\views\\pages\\adminemployeespage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B91EB291-10B2-3C1B-279B-95C2EF5FB637}|QuanLy.csproj|solutionrelative:views\\pages\\adminemployeespage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -301,19 +325,69 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 58,
+          "SelectedChildIndex": 19,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EmployeeEditorWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\EmployeeEditorWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\EmployeeEditorWindow.xaml",
+              "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\EmployeeEditorWindow.xaml",
+              "RelativeToolTip": "Views\\EmployeeEditorWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2027-01-01T14:55:19.678Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 72,
+              "DocumentIndex": 4,
+              "Title": "AdminEmployeesWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\AdminEmployeesWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\AdminEmployeesWindow.xaml",
+              "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\AdminEmployeesWindow.xaml",
+              "RelativeToolTip": "Views\\AdminEmployeesWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2027-01-01T14:55:19.488Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "AdminEmployeesWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\AdminEmployeesWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\AdminEmployeesWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\AdminEmployeesWindow.xaml.cs",
+              "RelativeToolTip": "Views\\AdminEmployeesWindow.xaml.cs",
+              "ViewState": "AgIAAIUAAAAAAAAAAABBwOYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2027-01-01T14:55:19.385Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "EmployeeEditorWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\EmployeeEditorWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\EmployeeEditorWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\EmployeeEditorWindow.xaml.cs",
+              "RelativeToolTip": "Views\\EmployeeEditorWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2027-01-01T14:55:19.298Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
               "Title": "CustomerAppointmentsWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\CustomerAppointmentsWindow.xaml.cs",
               "RelativeDocumentMoniker": "Views\\CustomerAppointmentsWindow.xaml.cs",
@@ -326,7 +400,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "CustomerAppointmentsWindow.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\CustomerAppointmentsWindow.xaml",
               "RelativeDocumentMoniker": "Views\\CustomerAppointmentsWindow.xaml",
@@ -338,7 +412,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 67,
+              "DocumentIndex": 70,
               "Title": "PetDetailWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\PetDetailWindow.xaml.cs",
               "RelativeDocumentMoniker": "Views\\PetDetailWindow.xaml.cs",
@@ -351,7 +425,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 11,
               "Title": "PetDetailWindow.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\PetDetailWindow.xaml",
               "RelativeDocumentMoniker": "Views\\PetDetailWindow.xaml",
@@ -363,7 +437,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 12,
               "Title": "CustomerDashboardViewModel.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\ViewModels\\CustomerDashboardViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\CustomerDashboardViewModel.cs",
@@ -376,7 +450,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 14,
               "Title": "BookingRequest.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\BookingRequest.cs",
               "RelativeDocumentMoniker": "Models\\BookingRequest.cs",
@@ -389,7 +463,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 6,
               "Title": "CustomerDashboard.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\CustomerDashboard.xaml",
               "RelativeDocumentMoniker": "Views\\CustomerDashboard.xaml",
@@ -397,25 +471,25 @@
               "RelativeToolTip": "Views\\CustomerDashboard.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-11-24T08:14:10.429Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "App.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\App.xaml.cs",
               "RelativeDocumentMoniker": "App.xaml.cs",
               "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\App.xaml.cs",
               "RelativeToolTip": "App.xaml.cs",
-              "ViewState": "AgIAAFQAAAAAAAAAAABBwGgAAAA/AAAAAAAAAA==",
+              "ViewState": "AgIAAGIAAAAAAAAAAIBJwGkAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-12T03:29:08.474Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 15,
               "Title": "CustomerDashboard.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\CustomerDashboard.xaml.cs",
               "RelativeDocumentMoniker": "Views\\CustomerDashboard.xaml.cs",
@@ -428,7 +502,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "AppopintmentDetailWindow.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\AppopintmentDetailWindow.xaml",
               "RelativeDocumentMoniker": "Views\\AppopintmentDetailWindow.xaml",
@@ -440,7 +514,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 17,
               "Title": "AppointmentService.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Services\\AppointmentService.cs",
               "RelativeDocumentMoniker": "Services\\AppointmentService.cs",
@@ -449,12 +523,11 @@
               "ViewState": "AgIAAGoAAAAAAAAAAIBJwCoAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T08:05:20.968Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 20,
               "Title": "MainMenuViewModel.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\ViewModels\\MainMenuViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\MainMenuViewModel.cs",
@@ -467,7 +540,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
               "Title": "DashboardPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\DashboardPage.xaml.cs",
               "RelativeDocumentMoniker": "Views\\Pages\\DashboardPage.xaml.cs",
@@ -480,7 +553,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 19,
               "Title": "DashboardPage.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\DashboardPage.xaml",
               "RelativeDocumentMoniker": "Views\\Pages\\DashboardPage.xaml",
@@ -492,7 +565,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 2,
               "Title": "MainMenu.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\MainMenu.xaml",
               "RelativeDocumentMoniker": "Views\\MainMenu.xaml",
@@ -500,11 +573,12 @@
               "RelativeToolTip": "Views\\MainMenu.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-11-24T08:10:26.859Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 66,
+              "DocumentIndex": 69,
               "Title": "20261229082934_AddCustomerSnapshotToAppointment.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Migrations\\20261229082934_AddCustomerSnapshotToAppointment.cs",
               "RelativeDocumentMoniker": "Migrations\\20261229082934_AddCustomerSnapshotToAppointment.cs",
@@ -517,7 +591,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 22,
               "Title": "CurrentCustomer.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\CurrentCustomer.cs",
               "RelativeDocumentMoniker": "Models\\CurrentCustomer.cs",
@@ -530,7 +604,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 21,
               "Title": "LoginWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\LoginWindow.xaml.cs",
               "RelativeDocumentMoniker": "Views\\LoginWindow.xaml.cs",
@@ -543,7 +617,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 23,
               "Title": "Appointment.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\Appointment.cs",
               "RelativeDocumentMoniker": "Models\\Appointment.cs",
@@ -556,7 +630,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 24,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\User.cs",
               "RelativeDocumentMoniker": "Models\\User.cs",
@@ -569,7 +643,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 25,
               "Title": "Customer.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\Customer.cs",
               "RelativeDocumentMoniker": "Models\\Customer.cs",
@@ -582,7 +656,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 26,
               "Title": "Service.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\Service.cs",
               "RelativeDocumentMoniker": "Models\\Service.cs",
@@ -595,7 +669,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 27,
               "Title": "Pet.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\Pet.cs",
               "RelativeDocumentMoniker": "Models\\Pet.cs",
@@ -608,7 +682,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 28,
               "Title": "AppointmentDetail.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\AppointmentDetail.cs",
               "RelativeDocumentMoniker": "Models\\AppointmentDetail.cs",
@@ -621,7 +695,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 29,
               "Title": "ServiceSelectionViewModel.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\ViewModels\\ServiceSelectionViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\ServiceSelectionViewModel.cs",
@@ -634,7 +708,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 30,
               "Title": "ServiceSelectionView.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Controls\\ServiceSelectionView.xaml",
               "RelativeDocumentMoniker": "Views\\Controls\\ServiceSelectionView.xaml",
@@ -646,7 +720,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 31,
               "Title": "ServiceSelectionView.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Controls\\ServiceSelectionView.xaml.cs",
               "RelativeDocumentMoniker": "Views\\Controls\\ServiceSelectionView.xaml.cs",
@@ -659,7 +733,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 32,
               "Title": "ServiceSeeder.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Data\\Seeders\\ServiceSeeder.cs",
               "RelativeDocumentMoniker": "Data\\Seeders\\ServiceSeeder.cs",
@@ -672,7 +746,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 33,
               "Title": "ServiceCategorySeeder.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Data\\Seeders\\ServiceCategorySeeder.cs",
               "RelativeDocumentMoniker": "Data\\Seeders\\ServiceCategorySeeder.cs",
@@ -685,7 +759,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 34,
               "Title": "ServiceCategory.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\ServiceCategory.cs",
               "RelativeDocumentMoniker": "Models\\ServiceCategory.cs",
@@ -698,7 +772,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 35,
               "Title": "ServiceItemViewModel.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\ViewModels\\ServiceItemViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\ServiceItemViewModel.cs",
@@ -711,7 +785,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 36,
               "Title": "ServiceCatalogService.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Services\\ServiceCatalogService.cs",
               "RelativeDocumentMoniker": "Services\\ServiceCatalogService.cs",
@@ -724,20 +798,21 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 37,
               "Title": "DataSeeder.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Data\\DataSeeder.cs",
               "RelativeDocumentMoniker": "Data\\DataSeeder.cs",
               "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Data\\DataSeeder.cs",
               "RelativeToolTip": "Data\\DataSeeder.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABIAAAAXAAAAAAAAAA==",
+              "ViewState": "AgIAAAcAAAAAAAAAAIBQwB0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-29T06:50:06.234Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 38,
               "Title": "Employee.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\Employee.cs",
               "RelativeDocumentMoniker": "Models\\Employee.cs",
@@ -750,7 +825,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 39,
               "Title": "AppDbContextFactory.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Data\\AppDbContextFactory.cs",
               "RelativeDocumentMoniker": "Data\\AppDbContextFactory.cs",
@@ -763,7 +838,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 41,
               "Title": "AuthenticationService.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Services\\AuthenticationService.cs",
               "RelativeDocumentMoniker": "Services\\AuthenticationService.cs",
@@ -776,7 +851,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 40,
               "Title": "DatabaseConfig.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Data\\DatabaseConfig.cs",
               "RelativeDocumentMoniker": "Data\\DatabaseConfig.cs",
@@ -789,7 +864,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 42,
               "Title": "IWindowService.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Services\\IWindowService.cs",
               "RelativeDocumentMoniker": "Services\\IWindowService.cs",
@@ -802,7 +877,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 44,
               "Title": "AsyncRelayCommand.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Commands\\AsyncRelayCommand.cs",
               "RelativeDocumentMoniker": "Commands\\AsyncRelayCommand.cs",
@@ -815,7 +890,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 43,
               "Title": "AppDBContext.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Data\\AppDBContext.cs",
               "RelativeDocumentMoniker": "Data\\AppDBContext.cs",
@@ -828,7 +903,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 63,
+              "DocumentIndex": 66,
               "Title": "20261228100841_AddUser.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Migrations\\20261228100841_AddUser.cs",
               "RelativeDocumentMoniker": "Migrations\\20261228100841_AddUser.cs",
@@ -841,7 +916,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 64,
+              "DocumentIndex": 67,
               "Title": "20261228101107_AddUsersTable.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Migrations\\20261228101107_AddUsersTable.cs",
               "RelativeDocumentMoniker": "Migrations\\20261228101107_AddUsersTable.cs",
@@ -854,7 +929,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 45,
               "Title": "LoginWindow.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\LoginWindow.xaml",
               "RelativeDocumentMoniker": "Views\\LoginWindow.xaml",
@@ -866,7 +941,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 46,
               "Title": "LoginViewModel.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\ViewModels\\LoginViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\LoginViewModel.cs",
@@ -879,7 +954,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 47,
               "Title": "App.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\App.xaml",
               "RelativeDocumentMoniker": "App.xaml",
@@ -892,7 +967,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 48,
               "Title": "RegistrationService.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Services\\RegistrationService.cs",
               "RelativeDocumentMoniker": "Services\\RegistrationService.cs",
@@ -905,7 +980,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 49,
               "Title": "PasswordHasher.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Services\\PasswordHasher.cs",
               "RelativeDocumentMoniker": "Services\\PasswordHasher.cs",
@@ -918,7 +993,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 65,
+              "DocumentIndex": 68,
               "Title": "20261228090921_AddAppointmentDetail.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Migrations\\20261228090921_AddAppointmentDetail.cs",
               "RelativeDocumentMoniker": "Migrations\\20261228090921_AddAppointmentDetail.cs",
@@ -931,7 +1006,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 50,
               "Title": "AppointmentDetailViewModel.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\ViewModels\\AppointmentDetailViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\AppointmentDetailViewModel.cs",
@@ -944,7 +1019,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 51,
               "Title": "AppointmentPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\AppointmentPage.xaml.cs",
               "RelativeDocumentMoniker": "Views\\Pages\\AppointmentPage.xaml.cs",
@@ -953,12 +1028,11 @@
               "ViewState": "AgIAAKYAAAAAAAAAAIBQwEQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T04:31:22.311Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 52,
               "Title": "WindowService.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Services\\WindowService.cs",
               "RelativeDocumentMoniker": "Services\\WindowService.cs",
@@ -971,7 +1045,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 53,
               "Title": "PetType.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Models\\PetType.cs",
               "RelativeDocumentMoniker": "Models\\PetType.cs",
@@ -984,7 +1058,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 54,
               "Title": "20261127102919_AddCustomerAndPetIdToAppointment.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Migrations\\20261127102919_AddCustomerAndPetIdToAppointment.cs",
               "RelativeDocumentMoniker": "Migrations\\20261127102919_AddCustomerAndPetIdToAppointment.cs",
@@ -997,7 +1071,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 55,
               "Title": "PetPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\PetPage.xaml.cs",
               "RelativeDocumentMoniker": "Views\\Pages\\PetPage.xaml.cs",
@@ -1010,7 +1084,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "PetPage.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\PetPage.xaml",
               "RelativeDocumentMoniker": "Views\\Pages\\PetPage.xaml",
@@ -1022,20 +1096,21 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 56,
               "Title": "MainMenu.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\MainMenu.xaml.cs",
               "RelativeDocumentMoniker": "Views\\MainMenu.xaml.cs",
               "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\MainMenu.xaml.cs",
               "RelativeToolTip": "Views\\MainMenu.xaml.cs",
-              "ViewState": "AgIAADcAAAAAAAAAAIBJwEgAAAAtAAAAAAAAAA==",
+              "ViewState": "AgIAAEcAAAAAAAAAAIBJwFUAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T04:29:30.43Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "AppointmentPage.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\AppointmentPage.xaml",
               "RelativeDocumentMoniker": "Views\\Pages\\AppointmentPage.xaml",
@@ -1048,7 +1123,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 57,
               "Title": "AppopintmentDetailWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\AppopintmentDetailWindow.xaml.cs",
               "RelativeDocumentMoniker": "Views\\AppopintmentDetailWindow.xaml.cs",
@@ -1061,7 +1136,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 58,
               "Title": "RelayCommand.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Commands\\RelayCommand.cs",
               "RelativeDocumentMoniker": "Commands\\RelayCommand.cs",
@@ -1074,7 +1149,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 59,
               "Title": "FieldsViewModel.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\ViewModels\\FieldsViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\FieldsViewModel.cs",
@@ -1087,7 +1162,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 60,
               "Title": "QuanLy.csproj",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\QuanLy.csproj",
               "RelativeDocumentMoniker": "QuanLy.csproj",
@@ -1100,7 +1175,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 61,
               "Title": "NavigationButtonConverter.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\NavigationButtonConverter.cs",
               "RelativeDocumentMoniker": "NavigationButtonConverter.cs",
@@ -1113,7 +1188,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
+              "DocumentIndex": 62,
               "Title": "AssemblyInfo.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\AssemblyInfo.cs",
               "RelativeDocumentMoniker": "AssemblyInfo.cs",
@@ -1126,7 +1201,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 62,
+              "DocumentIndex": 65,
               "Title": "ViewModelBase.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\ViewModels\\ViewModelBase.cs",
               "RelativeDocumentMoniker": "ViewModels\\ViewModelBase.cs",
@@ -1139,7 +1214,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 63,
               "Title": "ResourcePart.cs",
               "DocumentMoniker": "C:\\Users\\TUF\\AppData\\Local\\Temp\\.vsdbgsrc\\8646a45aed9b4ef7416dfd57c3236af05a7ffe9a232b7b6c9cfed2434fb72a85\\ResourcePart.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\TUF\\AppData\\Local\\Temp\\.vsdbgsrc\\8646a45aed9b4ef7416dfd57c3236af05a7ffe9a232b7b6c9cfed2434fb72a85\\ResourcePart.cs",
@@ -1153,7 +1228,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 61,
+              "DocumentIndex": 64,
               "Title": "NotEmptyValidationRule.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\ViewModels\\NotEmptyValidationRule.cs",
               "RelativeDocumentMoniker": "ViewModels\\NotEmptyValidationRule.cs",
@@ -1176,7 +1251,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "CustomerPage.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\CustomerPage.xaml",
               "RelativeDocumentMoniker": "Views\\Pages\\CustomerPage.xaml",
@@ -1189,7 +1264,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 9,
               "Title": "PetEditorWindow.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\PetEditorWindow.xaml",
               "RelativeDocumentMoniker": "Views\\PetEditorWindow.xaml",
@@ -1201,7 +1276,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 71,
+              "DocumentIndex": 74,
               "Title": "PetTypeSeeder.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Data\\Seeders\\PetTypeSeeder.cs",
               "RelativeDocumentMoniker": "Data\\Seeders\\PetTypeSeeder.cs",
@@ -1214,7 +1289,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 70,
+              "DocumentIndex": 73,
               "Title": "CustomerPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\CustomerPage.xaml.cs",
               "RelativeDocumentMoniker": "Views\\Pages\\CustomerPage.xaml.cs",
@@ -1227,7 +1302,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 69,
+              "DocumentIndex": 72,
               "Title": "PetEditorWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\PetEditorWindow.xaml.cs",
               "RelativeDocumentMoniker": "Views\\PetEditorWindow.xaml.cs",
@@ -1240,7 +1315,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 68,
+              "DocumentIndex": 71,
               "Title": "CustomerEditorWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\CustomerEditorWindow.xaml.cs",
               "RelativeDocumentMoniker": "Views\\CustomerEditorWindow.xaml.cs",
@@ -1253,7 +1328,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 10,
               "Title": "CustomerEditorWindow.xaml",
               "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\CustomerEditorWindow.xaml",
               "RelativeDocumentMoniker": "Views\\CustomerEditorWindow.xaml",
@@ -1267,11 +1342,38 @@
         },
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "AdminEmployeesPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\AdminEmployeesPage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\Pages\\AdminEmployeesPage.xaml.cs",
+              "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\AdminEmployeesPage.xaml.cs",
+              "RelativeToolTip": "Views\\Pages\\AdminEmployeesPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAO4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2027-01-01T16:07:30.362Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminEmployeesPage.xaml",
+              "DocumentMoniker": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\AdminEmployeesPage.xaml",
+              "RelativeDocumentMoniker": "Views\\Pages\\AdminEmployeesPage.xaml",
+              "ToolTip": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\Views\\Pages\\AdminEmployeesPage.xaml",
+              "RelativeToolTip": "Views\\Pages\\AdminEmployeesPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2027-01-01T16:07:30.145Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

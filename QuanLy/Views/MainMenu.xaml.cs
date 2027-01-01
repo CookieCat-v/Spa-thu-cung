@@ -28,12 +28,20 @@ namespace QuanLy.Views
         private readonly MainMenuViewModel _vm;
         private readonly IWindowService _windowService;
         private readonly IServiceProvider _services;
+        private readonly User _user;
         public MainMenu(User user, IServiceProvider services, MainMenuViewModel vm, IWindowService windowService)
         {
             InitializeComponent();
             _vm = vm;
             _services = services;
             _windowService = windowService;
+            _user = user;
+            AccountRoleText.Text = user.Role == UserRole.Manager
+                ? "Administrator"
+                : "Employee";
+            AdminMenuButton.Visibility = user.Role == UserRole.Manager
+                ? Visibility.Visible
+                : Visibility.Collapsed;
             DataContext = _vm;
             _vm.NavigationRequested += NavigateToPage;
              MainFrame.Navigate(services.GetRequiredService<DashboardPage>());
@@ -58,6 +66,11 @@ namespace QuanLy.Views
 
                 case "Pets":
                     MainFrame.Navigate(_services.GetRequiredService<PetPage>());
+                    break;
+
+                case "Employees":
+                    if (_user.Role == UserRole.Manager)
+                        MainFrame.Navigate(_services.GetRequiredService<AdminEmployeesPage>());
                     break;
 
                 case "Logout":
