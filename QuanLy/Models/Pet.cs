@@ -29,6 +29,10 @@ namespace QuanLy.Models
 
         public string? ImagePath { get; set; }
 
+        public bool IsInShop { get; set; }
+
+        public DateTime? ShopStatusOverrideAt { get; set; }
+
         // Navigation Properties
         public Customer Customer { get; set; } = null!;
 

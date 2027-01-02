@@ -82,10 +82,11 @@ namespace QuanLy
                 var windowService = provider.GetRequiredService<IWindowService>();
 
                 var vm = provider.GetRequiredService<ServiceSelectionViewModel>();
+                var context = provider.GetRequiredService<AppDbContext>();
                 var customerId =
        provider.GetRequiredService<CurrentCustomer>().CustomerId;
                 return new CustomerDashboardViewModel(customerId,
-                    appointmentService,windowService, vm);
+                    appointmentService, windowService, vm, context);
             });
             services.AddTransient<AppointmentDetailViewModel>();
             services.AddTransient<AppopintmentDetailWindow>();
@@ -94,8 +95,10 @@ namespace QuanLy
             services.AddTransient<MainWindow>();
             services.AddTransient<LoginWindow>();
             services.AddTransient<MainMenu>();
-            services.AddTransient<AppointmentPage>();
-            services.AddTransient<DashboardPage>();
+            services.AddTransient<AppointmentEditorWindow>();
+            services.AddTransient<CustomerAppointmentDetailWindow>();
+            services.AddTransient<CustomerPage>();
+            services.AddTransient<AdminEmployeesPage>();
             services.AddTransient<PetPage>();
             services.AddTransient<EmployeePage>();
             services.AddTransient<EmployeeService>();
@@ -120,6 +123,7 @@ namespace QuanLy
 
                 // Áp dụng migration trước khi tạo tài khoản
                 await db.Database.MigrateAsync();
+                await PetTypeSeeder.SeedAsync(db);
                 await ServiceCategorySeeder.SeedAsync(db);
                 await ServiceSeeder.SeedAsync(db);
                 await DataSeeder.SeedEmployeeAsync(db);

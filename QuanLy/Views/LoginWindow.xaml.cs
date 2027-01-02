@@ -1,6 +1,7 @@
 ﻿
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using Microsoft.Extensions.DependencyInjection;
 
 using QuanLy.Models;
@@ -29,6 +30,50 @@ namespace QuanLy.Views
                 RegisterPasswordBox.Clear();
                 ConfirmPasswordBox.Clear();
             };
+        }
+
+        private void LoginWindow_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter || Keyboard.Modifiers != ModifierKeys.None)
+                return;
+
+            Control[] inputs;
+            System.Windows.Input.ICommand? submitCommand;
+            switch (AuthTabs.SelectedIndex)
+            {
+                case 0:
+                    inputs = new Control[] { EmployeeUsernameTextBox, PasswordBox };
+                    submitCommand = (DataContext as LoginViewModel)?.LoginCommand;
+                    break;
+                case 1:
+                    inputs = new Control[] { CustomerUsernameTextBox, CustomerPasswordBox };
+                    submitCommand = (DataContext as LoginViewModel)?.CustomerLoginCommand;
+                    break;
+                case 2:
+                    inputs = new Control[]
+                    {
+                        RegisterFullNameTextBox, RegisterPhoneTextBox, RegisterEmailTextBox,
+                        RegisterUsernameTextBox, RegisterPasswordBox, ConfirmPasswordBox
+                    };
+                    submitCommand = (DataContext as LoginViewModel)?.RegisterCommand;
+                    break;
+                default:
+                    return;
+            }
+
+            int currentIndex = Array.FindIndex(inputs, input => input.IsKeyboardFocusWithin);
+            if (currentIndex < 0)
+                return;
+
+            e.Handled = true;
+            if (currentIndex < inputs.Length - 1)
+            {
+                inputs[currentIndex + 1].Focus();
+                return;
+            }
+
+            if (submitCommand?.CanExecute(null) == true)
+                submitCommand.Execute(null);
         }
 
         private void PasswordBox_PasswordChanged(

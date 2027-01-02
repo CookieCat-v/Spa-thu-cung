@@ -2,7 +2,8 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-      Background="#F7F6FA">
+      Background="#F7F6FA"
+      PreviewKeyDown="PetPage_PreviewKeyDown">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="30">
@@ -26,9 +27,9 @@
                         Style="{StaticResource MaterialDesignRaisedButton}"
                         Background="#8064A2"
                         Foreground="White"
-                        FontSize="8"
-                        Padding="10"
-                        />
+                        FontSize="13"
+                        Padding="12,8"
+                        Click="AddPet_Click"/>
             </Grid>
 
             <!-- STATISTICS -->
@@ -73,14 +74,14 @@
                              Grid.Column="0"
                              Style="{StaticResource MaterialDesignOutlinedTextBox}"
                              ToolTip="Search pet or owner..."
-                             
+                             TextChanged="SearchTextBox_TextChanged"
                              Margin="0,0,15,0"/>
 
                     <ComboBox x:Name="PetTypeFilter"
                               Grid.Column="1"
                               Style="{StaticResource MaterialDesignOutlinedComboBox}"
                               SelectedIndex="0"
-                              >
+                              SelectionChanged="PetTypeFilter_SelectionChanged">
 
                         <ComboBoxItem Content="All Pets"/>
                         <ComboBoxItem Content="Dog"/>
@@ -91,11 +92,13 @@
                 </Grid>
             </Border>
 
-            <!-- PET LIST HEADER -->
-            <TextBlock Text="Registered Pets"
-                       FontSize="20"
-                       FontWeight="Bold"
-                       Margin="0,0,0,15"/>
+            <TabControl x:Name="PetSectionsTabControl"
+                        SelectedIndex="1"
+                        SelectionChanged="PetSectionsTabControl_SelectionChanged"
+                        Margin="0,0,0,15">
+                <TabItem Header="Currently at Shop"/>
+                <TabItem Header="All Registered Pets"/>
+            </TabControl>
 
             <!-- PET CARDS -->
             <ItemsControl x:Name="PetsItemsControl">
@@ -113,7 +116,9 @@
                                 Background="White"
                                 CornerRadius="15"
                                 Padding="18"
-                                Margin="0,0,18,18">
+                                Margin="0,0,18,18"
+                                Cursor="Hand"
+                                MouseLeftButtonUp="PetCard_MouseLeftButtonUp">
 
                             <StackPanel>
 
@@ -123,22 +128,36 @@
                                         CornerRadius="12"
                                         Margin="0,0,0,15">
 
-                                    <TextBlock Text="{Binding PetEmoji}"
+                                    <TextBlock Text="🐾"
                                                FontSize="65"
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Center"/>
                                 </Border>
 
                                 <!-- PET NAME -->
-                                <TextBlock Text="{Binding Name}"
+                                <TextBlock Text="{Binding PetName}"
                                            FontSize="19"
                                            FontWeight="Bold"
                                            Foreground="#302B3D"/>
 
-                                <TextBlock Text="{Binding PetType}"
-                                           Foreground="#8064A2"
-                                           FontWeight="SemiBold"
-                                           Margin="0,4,0,12"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,12">
+                                    <TextBlock Text="{Binding PetType.TypeName}"
+                                               Foreground="#8064A2" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <Border x:Name="InShopTag" Background="#46A77B" CornerRadius="8" Padding="7,3"
+                                            Margin="8,0,0,0">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsInShop}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="IN SHOP" Foreground="White" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                </StackPanel>
 
                                 <Separator/>
 
@@ -153,7 +172,7 @@
                                                Foreground="#999999"/>
 
                                     <TextBlock Grid.Column="1"
-                                               Text="{Binding Breed}"
+                                               Text="{Binding Breed, TargetNullValue=Not specified}"
                                                HorizontalAlignment="Right"/>
                                 </Grid>
 
@@ -163,11 +182,11 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <TextBlock Text="Age"
+                                    <TextBlock Text="Date of birth"
                                                Foreground="#999999"/>
 
                                     <TextBlock Grid.Column="1"
-                                               Text="{Binding Age}"
+                                               Text="{Binding DateOfBirth, StringFormat={}{0:dd/MM/yyyy}}"
                                                HorizontalAlignment="Right"/>
                                 </Grid>
 
@@ -181,7 +200,7 @@
                                                Foreground="#999999"/>
 
                                     <TextBlock Grid.Column="1"
-                                               Text="{Binding OwnerName}"
+                                               Text="{Binding Customer.FullName}"
                                                HorizontalAlignment="Right"/>
                                 </Grid>
 
@@ -193,19 +212,20 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
 
                                     <Button Content="View Details"
                                             Style="{StaticResource MaterialDesignOutlinedButton}"
-                                            Margin="0,0,5,0"
-                                            />
-
-                                    <Button Grid.Column="1"
-                                            Content="Edit"
-                                            Style="{StaticResource MaterialDesignRaisedButton}"
-                                            Background="#8064A2"
-                                            Foreground="White"
-                                            Margin="5,0,0,0"
-                                            />
+                                            Click="ViewDetails_Click" Margin="0,0,4,5"/>
+                                    <Button Grid.Column="1" Content="Edit"
+                                            Style="{StaticResource MaterialDesignOutlinedButton}"
+                                            Click="EditPet_Click" Margin="4,0,0,5"/>
+                                    <Button Grid.Row="1" Grid.ColumnSpan="2" Content="Delete Pet"
+                                            Style="{StaticResource MaterialDesignOutlinedButton}"
+                                            Click="DeletePet_Click" Foreground="#B3261E"/>
                                 </Grid>
 
                             </StackPanel>

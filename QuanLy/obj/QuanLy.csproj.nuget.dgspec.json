@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\study\\IT008\\Spa thu cung\\QuanLy\\QuanLy.csproj": {}
+    "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\QuanLy.csproj": {}
   },
   "projects": {
-    "D:\\study\\IT008\\Spa thu cung\\QuanLy\\QuanLy.csproj": {
+    "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\QuanLy.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\QuanLy.csproj",
+        "projectUniqueName": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\QuanLy.csproj",
         "projectName": "QuanLy",
-        "projectPath": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\QuanLy.csproj",
-        "packagesPath": "C:\\Users\\TUF\\.nuget\\packages\\",
-        "outputPath": "D:\\study\\IT008\\Spa thu cung\\QuanLy\\obj\\",
+        "projectPath": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\QuanLy.csproj",
+        "packagesPath": "C:\\Users\\TUONG\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\TUONG\\Documents\\GitHub\\Spa-thu-cung\\QuanLy\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\TUF\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\TUONG\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -45,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0-windows": {
@@ -126,7 +126,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

@@ -6,8 +6,16 @@ namespace QuanLy.Models
     {
         Customer,
         Employee,
-        Manager
+        Manager,
+        Admin
     }
+
+    public static class UserRoleExtensions
+    {
+        public static bool CanManageEmployees(this UserRole role) =>
+            role is UserRole.Manager or UserRole.Admin;
+    }
+
     public class User
     {
         [Key]
