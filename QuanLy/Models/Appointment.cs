@@ -1,87 +1,83 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using System.Runtime.CompilerServices;
-using System.Text;
-
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 namespace QuanLy.Models
 {
-    public class Appointment : INotifyPropertyChanged
+    public class Appointment
     {
-        private string _customerName = "";
-        public string CustomerName
-        {
-            get => _customerName;
-            set
-            {
-                _customerName = value;
-                OnPropertyChanged();
-            }
-        }
+        [Key]
+        public int AppointmentId { get; set; }
 
-        private string _phone = "";
-        public string Phone
-        {
-            get => _phone;
-            set
-            {
-                _phone = value;
-                OnPropertyChanged();
-            }
-        }
-
-        private string _petName = "";
-        public string PetName
-        {
-            get => _petName;
-            set
-            {
-                _petName = value;
-                OnPropertyChanged();
-            }
-        }
-
-        private string _petType = "";
-        public string PetType
-        {
-            get => _petType;
-            set
-            {
-                _petType = value;
-                OnPropertyChanged();
-            }
-        }
-
-        private string _serviceName = "";
-        public string ServiceName
-        {
-            get => _serviceName;
-            set
-            {
-                _serviceName = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public int Id { get; set; }
-
+        [Required]
         public int CustomerId { get; set; }
-        public int PetId { get; set; }
+
+        public int? PetId { get; set; }
+        [MaxLength(100)]
+        public string? PetNameSnapshot { get; set; }
+
+        [MaxLength(50)]
+        public string? PetTypeSnapshot { get; set; }
+
+        [MaxLength(100)]
+        public string? PetBreedSnapshot { get; set; }
+
+        public bool NeedsReview { get; set; }
+
+        [MaxLength(500)]
+        public string? ClerkMessage { get; set; }
+        [Required, MaxLength(100)]
+        public string CustomerName { get; set; } = string.Empty;
+
+        [Required, MaxLength(15)]
+        public string Phone { get; set; } = string.Empty;
+
+        public string? Email { get; set; }
+
+        [Required]
         public DateTime AppointmentDate { get; set; }
+        public DateTime? ProposedAppointmentDate { get; set; }
 
+        [Required]
         public string Status { get; set; } = "Pending";
+        [NotMapped]
+        public bool CanBeCancelled => Status is not "Cancelled" and not "Completed";
 
-        public string Notes { get; set; } = "";
+        [NotMapped]
+        public bool CanConfirmReschedule => Status == "Reschedule Pending" && ProposedAppointmentDate.HasValue;
 
-        public event PropertyChangedEventHandler? PropertyChanged;
+        [NotMapped]
+        public DateTime DisplaySchedule => ProposedAppointmentDate ?? AppointmentDate;
 
-        protected void OnPropertyChanged(
-            [CallerMemberName] string propertyName = "")
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propertyName));
-        }
+        public string? Notes { get; set; }
+
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+
+        // Navigation Properties
+        public Customer Customer { get; set; } = null!;
+
+        public Pet? Pet { get; set; }
+        public string? RequestedPetName { get; set; }
+
+        [NotMapped]
+        public string ServiceNames =>
+            string.Join(", ", Details.Select(d => d.Service?.ServiceName));
+
+        [NotMapped]
+        public string? DisplayPetName =>
+            Pet?.PetName ??
+            (string.IsNullOrWhiteSpace(RequestedPetName)
+                ? null : $"{RequestedPetName}");
+        [NotMapped]
+        public string ServiceSummary => string.Join(", ",
+            Details.Select(detail => detail.Service?.ServiceName).Where(name => !string.IsNullOrWhiteSpace(name)));
+
+        [NotMapped]
+        public string AssignedGroomers => string.Join(", ", Details
+            .Select(detail => detail.Employee?.FullName)
+            .Where(name => !string.IsNullOrWhiteSpace(name))
+            .Distinct());
+
+        public ICollection<AppointmentDetail> Details { get; set; }
+            = new List<AppointmentDetail>();
+        public string? RequestedPetType { get; set; }
     }
 }

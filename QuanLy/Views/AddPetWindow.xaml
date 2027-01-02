@@ -1,0 +1,28 @@
+﻿<Window x:Class="QuanLy.Views.AddPetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Thêm thú cưng" Width="400" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20">
+        <TextBlock Text="Tên"/>
+        <TextBox x:Name="NameBox" MaxLength="100" Margin="0,0,0,8"/>
+        <TextBlock Text="Loại"/>
+        <ComboBox x:Name="TypeBox" DisplayMemberPath="TypeName" Margin="0,0,0,8"
+          SelectionChanged="TypeBox_SelectionChanged"/>
+        <StackPanel x:Name="OtherPanel" Visibility="Collapsed">
+            <TextBlock Text="Đó là con gì?"/>
+            <TextBox x:Name="OtherBox" MaxLength="50" Margin="0,0,0,8"/>
+        </StackPanel>
+        <TextBlock Text="Giống"/>
+        <TextBox x:Name="BreedBox" Margin="0,0,0,8"/>
+        <TextBlock Text="Giới tính"/>
+        <TextBox x:Name="GenderBox" Margin="0,0,0,8"/>
+        <TextBlock Text="Ngày sinh"/>
+        <DatePicker x:Name="BirthBox" Margin="0,0,0,8"/>
+        <TextBlock Text="Cân nặng (kg)"/>
+        <TextBox x:Name="WeightBox" Margin="0,0,0,8"/>
+        <TextBlock Text="Ghi chú"/>
+        <TextBox x:Name="NotesBox" Margin="0,0,0,12"/>
+        <Button Content="Lưu pet" Click="Save_Click"/>
+    </StackPanel>
+</Window>

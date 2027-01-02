@@ -1,6 +1,10 @@
-﻿using QuanLy.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using QuanLy.Commands;
+using QuanLy.Data;
+using QuanLy.Models;
 using QuanLy.Services;
 using QuanLy.Views;
+using QuanLy.Views.Pages;
 using Serilog;
 using System;
 using System.Collections.Generic;
@@ -14,46 +18,78 @@ namespace QuanLy.ViewModels
 {
     public class CustomerDashboardViewModel : INotifyPropertyChanged
     {
-        private Appointment _selectedAppointment = new Appointment();
+        private readonly int _customerId;
+        private BookingRequest _selectedBooking = new BookingRequest();
+        private readonly ServiceSelectionViewModel _serviceSelectionVM;
         private readonly IWindowService _windowService;
+        private readonly AppDbContext _context;
 
-        
-        public RelayCommand BookAppointmentCommand { get; set; }
+        public AsyncRelayCommand BookAppointmentCommand { get; set; }
         public RelayCommand LogOutCommand { get; set; }
        
         private AppointmentService _appointmentService;
-        public Appointment SelectedAppointment
+        public BookingRequest SelectedBooking
         {
-            get => _selectedAppointment;
+            get => _selectedBooking;
             set
             {
-                if (_selectedAppointment!=null)
-                    _selectedAppointment.PropertyChanged -= Appointement_PropertyChanged;
-                _selectedAppointment = value;
-                if (_selectedAppointment!=null)
-                    _selectedAppointment.PropertyChanged += Appointement_PropertyChanged;
+                if (_selectedBooking != null)
+                    _selectedBooking.PropertyChanged -= Booking_PropertyChanged;
+                _selectedBooking = value;
+                if (_selectedBooking != null)
+                    _selectedBooking.PropertyChanged += Booking_PropertyChanged;
                 OnPropertyChanged();
                 BookAppointmentCommand.RaiseCanExecuteChanged();
             }
         }
 
-        public CustomerDashboardViewModel(AppointmentService appointmentService, IWindowService windowService)
+        public CustomerDashboardViewModel(
+    int customerId,
+    AppointmentService appointmentService,
+    IWindowService windowService,
+    ServiceSelectionViewModel serviceSelectionVM, AppDbContext context)
         {
+            _customerId = customerId;
+            _context = context;
             _appointmentService = appointmentService;
+            _serviceSelectionVM = serviceSelectionVM;
             _windowService = windowService;
-            BookAppointmentCommand = new RelayCommand
-            (
-                execute: _ => BookAppointment(),
-               // canExecute: _ => true
-                canExecute: _ => _selectedAppointment != null && !string.IsNullOrWhiteSpace(_selectedAppointment.CustomerName) && !string.IsNullOrWhiteSpace(_selectedAppointment.Phone) && !string.IsNullOrWhiteSpace(_selectedAppointment.PetType) && !string.IsNullOrWhiteSpace(_selectedAppointment.ServiceName)
-                );
-            LogOutCommand = new RelayCommand(
-                execute: _ => LogOut()
-                );
-            _selectedAppointment.PropertyChanged += Appointement_PropertyChanged;
 
+            BookAppointmentCommand = new AsyncRelayCommand(
+                async () => await BookAppointment(),
+                CanBookAppointment);
+
+            LogOutCommand = new RelayCommand(execute: _ => LogOut());
+
+            _selectedBooking.PropertyChanged += Booking_PropertyChanged;
+            _serviceSelectionVM.PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(
+                    ServiceSelectionViewModel.HasSelectedServices))
+                {
+                    BookAppointmentCommand.RaiseCanExecuteChanged();
+                }
+            };
         }
-        
+        private bool CanBookAppointment()
+        {
+            if (string.IsNullOrWhiteSpace(_selectedBooking.PetName)
+                || _selectedBooking.AppointmentDate == default
+                || !_serviceSelectionVM.HasSelectedServices
+                || !TimeSpan.TryParseExact(_selectedBooking.StartTime.Trim(), new[] { @"h\:mm", @"hh\:mm" },
+                    System.Globalization.CultureInfo.InvariantCulture, out var startTime))
+                return false;
+
+            return _selectedBooking.AppointmentDate.Date.Add(startTime) > DateTime.Now;
+        }
+        public void ShowAppointments(Window owner)
+        {
+            var window = new CustomerAppointmentsWindow(_context, _customerId)
+            {
+                Owner = owner
+            };
+            window.ShowDialog();
+        }
         private void LogOut()
         {
 
@@ -61,35 +97,54 @@ namespace QuanLy.ViewModels
 
 
         }
-        private void Appointement_PropertyChanged(object? sender,PropertyChangedEventArgs e)
+        private void Booking_PropertyChanged(object? sender,PropertyChangedEventArgs e)
         {
 
             BookAppointmentCommand.RaiseCanExecuteChanged();
         }
-        private void BookAppointment()
+        private async Task BookAppointment()
         {
-            var s = _selectedAppointment;
-            var newAppointment = new Appointment
-            {
-                PetName = s.PetName,
-                PetType = s.PetType,
-                CustomerName = s.CustomerName,
-                Phone = s.Phone,
-                Notes = s.Notes,
-                ServiceName = s.ServiceName,
-                AppointmentDate = s.AppointmentDate,
-                Status = "Pending"
+            if (!_serviceSelectionVM.ValidateSelection()) return;
+            var b = _selectedBooking;
 
-            };
-            _appointmentService.AddAppointment(newAppointment);
-            Clear();
-            MessageBox.Show("Book successfully");
-            
+            string? error =
+                string.IsNullOrWhiteSpace(b.PetName) ? "Vui lòng nhập tên thú cưng."
+                : b.PetType == "Other" && string.IsNullOrWhiteSpace(b.OtherPetType) ? "Vui lòng nhập đó là con gì."
+                : !System.Text.RegularExpressions.Regex.IsMatch(b.Phone.Trim(), @"^[0-9]{9,15}$") ? "Số điện thoại không hợp lệ."
+                : b.AppointmentDate.Date < DateTime.Today ? "Không thể đặt ngày đã qua."
+                : null;
+
+            if (error != null) { MessageBox.Show(error); return; }
+
+            try
+            {
+                await _appointmentService.AddAppointmentAsync(new BookingRequest
+                {
+                    CustomerId = _customerId,
+                    CustomerName = b.CustomerName,
+                    Phone = b.Phone,
+                    Email = b.Email,
+                    PetName = b.PetName,
+                    PetType = b.PetType,
+                    OtherPetType = b.OtherPetType,
+                    AppointmentDate = b.AppointmentDate,
+                    Notes = b.Notes,
+                    ServiceIds = _serviceSelectionVM.SelectedServiceIds
+                });
+                MessageBox.Show("Đặt lịch thành công! Nhân viên sẽ gọi để xác nhận.");
+                Clear();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Đặt lịch thất bại: {ex.Message}");
+            }
         }
-        
+
         private void Clear()
         {
-            SelectedAppointment = new Appointment();
+            SelectedBooking = new BookingRequest();
+            foreach (var item in _serviceSelectionVM.Services)
+                item.IsSelected = false;
         }
         public event PropertyChangedEventHandler? PropertyChanged;
 

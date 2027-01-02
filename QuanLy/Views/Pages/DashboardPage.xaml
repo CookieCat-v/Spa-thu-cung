@@ -7,14 +7,13 @@
         <StackPanel Margin="30">
 
             <!-- HEADER -->
-            <TextBlock Text="Dashboard"
-                       FontSize="28"
-                       FontWeight="Bold"
-                       Foreground="#302B3D"/>
-
-            <TextBlock Text="Welcome back! Here's what's happening at PawSpa today."
-                       Foreground="#888888"
-                       Margin="0,5,0,25"/>
+            <Grid Margin="0,0,0,25">
+                <StackPanel>
+                    <TextBlock Text="Dashboard" FontSize="28" FontWeight="Bold" Foreground="#302B3D"/>
+                    <TextBlock Text="Welcome back! Here's what's happening at PawSpa today."
+                               Foreground="#888888" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
 
             <!-- STATISTICS -->
             <UniformGrid Columns="4"
@@ -27,7 +26,7 @@
                     <StackPanel>
                         <TextBlock Text="Total Appointments"
                                    Foreground="#888888"/>
-                        <TextBlock Text="128"
+                        <TextBlock x:Name="TotalAppointmentsText" Text="0"
                                    FontSize="30"
                                    FontWeight="Bold"
                                    Foreground="#8064A2"
@@ -45,10 +44,10 @@
                     <StackPanel>
                         <TextBlock Text="Pending"
                                    Foreground="#888888"/>
-                        <TextBlock Text="18"
-                                   FontSize="30"
-                                   FontWeight="Bold"
-                                   Foreground="#E6A23C"
+                        <TextBlock x:Name="PendingAppointmentsText" Text="0"
+                                    FontSize="30"
+                                    FontWeight="Bold"
+                                    Foreground="#E6A23C"
                                    Margin="0,10"/>
                         <TextBlock Text="Awaiting confirmation"
                                    Foreground="#999999"
@@ -63,10 +62,10 @@
                     <StackPanel>
                         <TextBlock Text="Completed"
                                    Foreground="#888888"/>
-                        <TextBlock Text="95"
-                                   FontSize="30"
-                                   FontWeight="Bold"
-                                   Foreground="#46A77B"
+                        <TextBlock x:Name="CompletedAppointmentsText" Text="0"
+                                    FontSize="30"
+                                    FontWeight="Bold"
+                                    Foreground="#46A77B"
                                    Margin="0,10"/>
                         <TextBlock Text="Successfully served"
                                    Foreground="#999999"
@@ -81,7 +80,8 @@
                     <StackPanel>
                         <TextBlock Text="Today"
                                    Foreground="#888888"/>
-                        <TextBlock Text="12"
+
+                        <TextBlock x:Name="TodayAppointmentsText" Text="0"
                                    FontSize="30"
                                    FontWeight="Bold"
                                    Foreground="#5B91C9"
@@ -94,60 +94,58 @@
 
             </UniformGrid>
 
-            <!-- RECENT APPOINTMENTS -->
-            <Border Background="White"
-                    CornerRadius="12"
-                    Padding="20">
-
-                <StackPanel>
-
-                    <Grid Margin="0,0,0,20">
-                        <TextBlock Text="Recent Appointments"
-                                   FontSize="20"
-                                   FontWeight="Bold"
-                                   Foreground="#302B3D"/>
-
-                        <Button Content="View All"
-                                HorizontalAlignment="Right"
-                                Style="{StaticResource MaterialDesignRaisedButton}"
-                                Foreground="White"/>
-                    </Grid>
-
-                    <DataGrid x:Name="RecentAppointmentsGrid"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              HeadersVisibility="Column"
-                              GridLinesVisibility="Horizontal"
-                              RowHeight="48"
-                              Background="White">
-
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Customer"
-                                Binding="{Binding CustomerName}"
-                                Width="*"/>
-
-                            <DataGridTextColumn Header="Pet"
-                                Binding="{Binding PetName}"
-                                Width="*"/>
-
-                            <DataGridTextColumn Header="Service"
-                                Binding="{Binding ServiceName}"
-                                Width="1.5*"/>
-
-                            <DataGridTextColumn Header="Date"
-                                Binding="{Binding AppointmentDate, StringFormat={}{0:dd/MM/yyyy}}"
-                                Width="*"/>
-
-                            <DataGridTextColumn Header="Status"
-                                Binding="{Binding Status}"
-                                Width="*"/>
-                        </DataGrid.Columns>
-
-                    </DataGrid>
-
-                </StackPanel>
-            </Border>
+            <!-- IN-PROGRESS AND REVENUE TABS -->
+            <TabControl Margin="0,0,0,20">
+                <TabItem Header="In Progress">
+                    <Border Background="White" CornerRadius="12" Padding="20" Margin="0,10,0,0">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="In Progress and Upcoming Appointments"
+                                       FontSize="20" FontWeight="Bold" Foreground="#302B3D" Margin="0,0,0,20"/>
+                            <DataGrid x:Name="RecentAppointmentsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                      CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                      RowHeight="48" Background="White">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="*"/>
+                                    <DataGridTextColumn Header="Pet" Binding="{Binding PetNameSnapshot}" Width="*"/>
+                                    <DataGridTextColumn Header="Service" Binding="{Binding ServiceSummary}" Width="1.5*"/>
+                                    <DataGridTextColumn Header="Date and Start Time" Binding="{Binding DisplaySchedule, StringFormat={}{0:dd/MM/yyyy HH:mm}}" Width="1.5*"/>
+                                    <DataGridTextColumn Header="Assigned Groomer(s)" Binding="{Binding AssignedGroomers}" Width="1.4*"/>
+                                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                </TabItem>
+                <TabItem x:Name="DashboardRevenueTab" Header="Revenue">
+                    <Border Background="White" CornerRadius="12" Padding="20" Margin="0,10,0,0">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,15">
+                                <StackPanel>
+                                    <TextBlock Text="Revenue" FontSize="20" FontWeight="Bold" Foreground="#302B3D"/>
+                                    <TextBlock x:Name="DashboardRevenueTotalText" Text="0 VND" Foreground="#8064A2" FontSize="22" FontWeight="Bold" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button x:Name="DeleteClosedAppointmentsButton" Content="Delete Completed/Cancelled"
+                                            Click="DeleteClosedAppointments_Click" Margin="0,0,10,0"
+                                            Background="#B3261E" Foreground="White" Padding="12,8"
+                                            Style="{StaticResource MaterialDesignRaisedButton}" Visibility="Collapsed"/>
+                                    <Button x:Name="CalculateRevenueButton" Content="Calculate and Save Revenue"
+                                            Click="CalculateRevenue_Click"
+                                            Background="#8064A2" Foreground="White" Padding="12,8"
+                                            Style="{StaticResource MaterialDesignRaisedButton}" Visibility="Collapsed"/>
+                                </StackPanel>
+                            </Grid>
+                            <DataGrid x:Name="DashboardRevenueGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                      CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="48">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Calculated" Binding="{Binding CalculatedAt, StringFormat={}{0:dd/MM/yyyy HH:mm}}" Width="*"/>
+                                    <DataGridTextColumn Header="Total" Binding="{Binding TotalAmount, StringFormat={}{0:N0} VND}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                </TabItem>
+            </TabControl>
 
         </StackPanel>
     </ScrollViewer>
