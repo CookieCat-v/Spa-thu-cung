@@ -72,15 +72,15 @@
                             Padding="5"
                             Margin="0,0,0,5"/>
 
-                    
 
-                    
+
+
 
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Bottom"
                             Margin="0,20">
-                
+
                     <Separator Margin="0,0,0,15"/>
 
                     <Button Content="Log out"
@@ -174,7 +174,7 @@
                                        MaxWidth="480"
                                        Margin="0,0,0,20"/>
 
-                           
+
                         </StackPanel>
 
                         <TextBlock Grid.Column="1"
@@ -354,68 +354,27 @@
                                 <ComboBox x:Name="PetTypeComboBox"
                                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                                           ToolTip="Select pet type"
-                                           SelectedValuePath="Content"
-                                          SelectedValue="{Binding SelectedBooking.PetType}"
+                                          SelectedValuePath="Content"
+                                          SelectedValue="{Binding SelectedBooking.PetTypeName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                           Margin="0,0,0,15">
                                     <ComboBoxItem Content="Dog"/>
                                     <ComboBoxItem Content="Cat"/>
                                     <ComboBoxItem Content="Other"/>
                                 </ComboBox>
 
-                                <StackPanel>
-                                    <StackPanel.Style>
-                                        <Style TargetType="StackPanel">
-                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding SelectedBooking.PetType}" Value="Other">
-                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </StackPanel.Style>
-                                    <TextBlock Text="Đó là con gì?" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                                    <TextBox Style="{StaticResource MaterialDesignOutlinedTextBox}" MaxLength="50"
-                                             Text="{Binding SelectedBooking.OtherPetType, UpdateSourceTrigger=PropertyChanged}"
-                                             Margin="0,0,0,15"/>
-                                </StackPanel>
-                                
-                                <TextBlock Text="Email"
+                                <TextBlock Text="Breed"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,5"/>
-
-                                <TextBox x:Name="EmailTextBox"
-                                           Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                                           ToolTip="Enter your pet's name"
-                                           Text="{Binding SelectedBooking.Email,UpdateSourceTrigger=PropertyChanged}"
-  Margin="0,0,0,15">
-                                </TextBox>
+                                <TextBox Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                         Text="{Binding SelectedBooking.Breed, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="Enter the pet breed"
+                                         Margin="0,0,0,15"/>
 
                             </StackPanel>
 
                             <!-- RIGHT COLUMN -->
                             <StackPanel Grid.Column="1"
                                         Margin="15,0,0,0">
-
-                                <TextBlock Text="Customer Name"
-                                           FontWeight="SemiBold"
-                                           Margin="0,0,0,5"/>
-
-                                <TextBox x:Name="CustomerNameTextBox"
-                                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                                         ToolTip="Enter your name"
-                                         Text="{Binding SelectedBooking.CustomerName,UpdateSourceTrigger=PropertyChanged}"
-                                         Margin="0,0,0,15"/>
-
-                                <TextBlock Text="Phone Number"
-                                           FontWeight="SemiBold"
-                                          
-                                           Margin="0,0,0,5"/>
-
-                                <TextBox x:Name="PhoneTextBox"
-                                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                                         ToolTip="Enter your phone number"
-                                          Text="{Binding SelectedBooking.Phone,UpdateSourceTrigger=PropertyChanged}"
-                                         Margin="0,0,0,15"/>
 
                                 <TextBlock Text="Appointment Date"
                                            FontWeight="SemiBold"
@@ -430,6 +389,18 @@
     SelectedDateFormat="Long"
     Margin="0,0,0,15"/>
 
+                                <TextBlock Text="Start Time (24-hour)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                    <TextBox x:Name="StartHourTextBox" Width="70" MaxLength="2" Text="09"
+                                             PreviewTextInput="TimeDigit_PreviewTextInput" TextChanged="StartHourTextBox_TextChanged"
+                                             GotKeyboardFocus="TimeField_GotKeyboardFocus"
+                                             Style="{StaticResource MaterialDesignOutlinedTextBox}" ToolTip="Hour (00-23)"/>
+                                    <TextBlock Text=":" FontSize="20" VerticalAlignment="Center" Margin="8,0"/>
+                                    <TextBox x:Name="StartMinuteTextBox" Width="70" MaxLength="2" Text="00"
+                                             PreviewTextInput="TimeDigit_PreviewTextInput" TextChanged="StartMinuteTextBox_TextChanged"
+                                             GotKeyboardFocus="TimeField_GotKeyboardFocus"
+                                             Style="{StaticResource MaterialDesignOutlinedTextBox}" ToolTip="Minute (00-59)"/>
+                                </StackPanel>
                             </StackPanel>
                         </Grid>
                         <ContentControl
@@ -437,7 +408,7 @@
                         <TextBlock Text="Additional Notes"
                                    FontWeight="SemiBold"
                                    Margin="0,5,0,5"/>
-                        
+
                         <TextBox x:Name="NotesTextBox"
                                  Style="{StaticResource MaterialDesignOutlinedTextBox}"
                                  ToolTip="Special requests or information about your pet..."
@@ -447,14 +418,19 @@
                                  MinHeight="80"
                                  Margin="0,0,0,20"/>
 
-                        <Button Content="Register Appointment"
-                                Style="{StaticResource MaterialDesignRaisedButton}"
-                                Background="LightSeaGreen"
-                                Foreground="White"
-                                Padding="20,0"
-                                HorizontalAlignment="Right"
-                                Command="{Binding BookAppointmentCommand}"
-                                />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="My Requests &amp; History"
+                                    x:Name="MyAppointmentsButton"
+                                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                                    Margin="0,0,10,0"
+                                    Click="MyAppointments_Click"/>
+                            <Button Content="Register Appointment"
+                                    Style="{StaticResource MaterialDesignRaisedButton}"
+                                    Background="LightSeaGreen"
+                                    Foreground="White"
+                                    Padding="20,0"
+                                    Command="{Binding BookAppointmentCommand}"/>
+                        </StackPanel>
 
                     </StackPanel>
                 </Border>

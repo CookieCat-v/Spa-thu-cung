@@ -104,7 +104,7 @@ namespace QuanLy
             services.AddTransient<EmployeeService>();
             services.AddTransient<ServiceCatalogService>();
             services.AddTransient<AppointmentService>();
-
+            services.AddTransient<DashboardPage>();
             services.AddSingleton<ServiceSelectionViewModel>();
 
             services.AddTransient<ServiceSelectionView>(provider =>

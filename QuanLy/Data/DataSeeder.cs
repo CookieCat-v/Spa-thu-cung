@@ -16,6 +16,7 @@ namespace QuanLy.Data
                     new Employee { FullName = "Vũ Nguyễn Sỹ Tường", Phone = "1234567890", Position = "Groomer" });
                 await context.SaveChangesAsync();
             }
+           
             if (!await context.PetTypes.AnyAsync())
             {
                 context.PetTypes.AddRange(
@@ -27,7 +28,8 @@ namespace QuanLy.Data
 
             var clerkUser = await EnsureUserAsync(context, "clerk01", "12345678", UserRole.Employee);
             await EnsureEmployeeProfileAsync(context, clerkUser, "Nhân viên lễ tân 01", "0900000001", "Lễ tân");
-
+            var adminUser = await EnsureUserAsync(context, "admin01", "12345678", UserRole.Admin);
+            await EnsureEmployeeProfileAsync(context, adminUser, "Admin 01", "0989529921", "Admin");
             var managerUser = await EnsureUserAsync(context, "manager01", "12345678", UserRole.Manager);
             await EnsureEmployeeProfileAsync(context, managerUser, "Quản lý 01", "0900000002", "Quản lý");
         }

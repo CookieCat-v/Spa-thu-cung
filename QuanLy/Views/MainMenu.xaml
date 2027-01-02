@@ -122,7 +122,11 @@
                            />
 
                     <!-- CUSTOMERS -->
-                    
+                    <Button Content="Customers"
+                            Tag="Customers"
+                            CommandParameter="Customers"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Command="{Binding NavigationCommand}"/>
 
                     <!-- PETS -->
                     <Button Content="Pets"
@@ -132,17 +136,15 @@
                              Command="{Binding NavigationCommand}"
                             />
 
-                    <!-- EMPLOYEES (MANAGER ONLY) -->
-                    <Button Content="Employees"
+                    <!-- ADMINISTRATION -->
+                    <Button x:Name="AdminMenuButton"
+                            Content="Employee Management"
                             Tag="Employees"
                             CommandParameter="Employees"
                             Style="{StaticResource SidebarButtonStyle}"
-                            Command="{Binding NavigationCommand}"
-                            Visibility="{Binding EmployeesMenuVisibility}"
-                            />
+                            Command="{Binding NavigationCommand}"/>
 
                     <!-- SERVICES -->
-                  
 
                 </StackPanel>
 
@@ -151,31 +153,35 @@
 
                     <Separator Margin="0,10,0,15"/>
 
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5,0,0,15">
+                    <Border x:Name="AccountProfileArea"
+                            Margin="5,0,0,15"
+                            Cursor="Hand"
+                            MouseLeftButtonUp="AccountProfileArea_MouseLeftButtonUp">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#EDE4F6"
+                                    Width="40"
+                                    Height="40"
+                                    CornerRadius="20">
 
-                        <Border Background="#EDE4F6"
-                                Width="40"
-                                Height="40"
-                                CornerRadius="20">
+                                <TextBlock Text="👤"
+                                           FontSize="20"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
 
-                            <TextBlock Text="👤"
-                                       FontSize="20"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"/>
-                        </Border>
+                            <StackPanel Margin="10,0,0,0"
+                                        VerticalAlignment="Center">
 
-                        <StackPanel Margin="10,0,0,0"
-                                    VerticalAlignment="Center">
+                                <TextBlock x:Name="AccountRoleText"
+                                           Text="Employee"
+                                           FontWeight="SemiBold"/>
 
-                            <TextBlock Text="{Binding DisplayName}"
-                                       FontWeight="SemiBold"/>
-
-                            <TextBlock Text="{Binding RoleLabel}"
-                                       FontSize="11"
-                                       Foreground="#999999"/>
+                                <TextBlock Text="Staff Account"
+                                           FontSize="11"
+                                           Foreground="#999999"/>
+                            </StackPanel>
                         </StackPanel>
-                    </StackPanel>
+                    </Border>
 
                     <Button Content="Logout"
                             Tag="Logout"

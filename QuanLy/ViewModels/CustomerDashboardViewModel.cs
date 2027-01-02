@@ -1,4 +1,6 @@
-﻿using QuanLy.Commands;
+﻿using Microsoft.EntityFrameworkCore;
+using QuanLy.Commands;
+using QuanLy.Data;
 using QuanLy.Models;
 using QuanLy.Services;
 using QuanLy.Views;
@@ -20,8 +22,8 @@ namespace QuanLy.ViewModels
         private BookingRequest _selectedBooking = new BookingRequest();
         private readonly ServiceSelectionViewModel _serviceSelectionVM;
         private readonly IWindowService _windowService;
+        private readonly AppDbContext _context;
 
-        
         public AsyncRelayCommand BookAppointmentCommand { get; set; }
         public RelayCommand LogOutCommand { get; set; }
        
@@ -45,10 +47,10 @@ namespace QuanLy.ViewModels
     int customerId,
     AppointmentService appointmentService,
     IWindowService windowService,
-    ServiceSelectionViewModel serviceSelectionVM)
+    ServiceSelectionViewModel serviceSelectionVM, AppDbContext context)
         {
             _customerId = customerId;
-
+            _context = context;
             _appointmentService = appointmentService;
             _serviceSelectionVM = serviceSelectionVM;
             _windowService = windowService;
@@ -71,10 +73,22 @@ namespace QuanLy.ViewModels
         }
         private bool CanBookAppointment()
         {
-            return !string.IsNullOrWhiteSpace(_selectedBooking.CustomerName)
-                && !string.IsNullOrWhiteSpace(_selectedBooking.Phone)
-                && _selectedBooking.AppointmentDate != default
-                && _serviceSelectionVM.HasSelectedServices;
+            if (string.IsNullOrWhiteSpace(_selectedBooking.PetName)
+                || _selectedBooking.AppointmentDate == default
+                || !_serviceSelectionVM.HasSelectedServices
+                || !TimeSpan.TryParseExact(_selectedBooking.StartTime.Trim(), new[] { @"h\:mm", @"hh\:mm" },
+                    System.Globalization.CultureInfo.InvariantCulture, out var startTime))
+                return false;
+
+            return _selectedBooking.AppointmentDate.Date.Add(startTime) > DateTime.Now;
+        }
+        public void ShowAppointments(Window owner)
+        {
+            var window = new CustomerAppointmentsWindow(_context, _customerId)
+            {
+                Owner = owner
+            };
+            window.ShowDialog();
         }
         private void LogOut()
         {

@@ -14,6 +14,7 @@ namespace QuanLy.Models
         private string? _otherPetType;
         private string? _breed;
         private DateTime _appointmentDate = DateTime.Now.Date;
+        private string _startTime = DateTime.Now.AddHours(1).ToString("HH:mm");
         private string? _notes;
 
         public int? CustomerId
@@ -68,6 +69,11 @@ namespace QuanLy.Models
         {
             get => _appointmentDate;
             set => SetProperty(ref _appointmentDate, value);
+        }
+        public string StartTime
+        {
+            get => _startTime;
+            set => SetProperty(ref _startTime, value);
         }
 
         public string? Notes

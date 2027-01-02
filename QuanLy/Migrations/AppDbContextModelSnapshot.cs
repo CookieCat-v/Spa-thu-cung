@@ -26,6 +26,10 @@ namespace QuanLy.Migrations
                     b.Property<DateTime>("AppointmentDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ClerkMessage")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
@@ -40,15 +44,33 @@ namespace QuanLy.Migrations
                     b.Property<string>("Email")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("NeedsReview")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Notes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PetBreedSnapshot")
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.Property<int?>("PetId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("PetNameSnapshot")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PetTypeSnapshot")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Phone")
                         .IsRequired()
                         .HasMaxLength(15)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ProposedAppointmentDate")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("RequestedPetName")
@@ -147,6 +169,9 @@ namespace QuanLy.Migrations
                     b.Property<string>("Address")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Email")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("FullName")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -195,6 +220,9 @@ namespace QuanLy.Migrations
                     b.Property<string>("ImagePath")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsInShop")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Notes")
                         .HasColumnType("TEXT");
 
@@ -205,6 +233,9 @@ namespace QuanLy.Migrations
 
                     b.Property<int>("PetTypeId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("ShopStatusOverrideAt")
+                        .HasColumnType("TEXT");
 
                     b.Property<double?>("Weight")
                         .HasColumnType("REAL");
@@ -235,6 +266,58 @@ namespace QuanLy.Migrations
                     b.HasKey("PetTypeId");
 
                     b.ToTable("PetTypes");
+                });
+
+            modelBuilder.Entity("QuanLy.Models.RevenueReport", b =>
+                {
+                    b.Property<int>("RevenueReportId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CalculatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("RevenueReportId");
+
+                    b.ToTable("RevenueReports");
+                });
+
+            modelBuilder.Entity("QuanLy.Models.RevenueReportItem", b =>
+                {
+                    b.Property<int>("RevenueReportItemId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("AppointmentDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("AppointmentIdSnapshot")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("RevenueReportId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("RevenueReportItemId");
+
+                    b.HasIndex("RevenueReportId");
+
+                    b.ToTable("RevenueReportItems");
                 });
 
             modelBuilder.Entity("QuanLy.Models.Service", b =>
@@ -391,6 +474,17 @@ namespace QuanLy.Migrations
                     b.Navigation("PetType");
                 });
 
+            modelBuilder.Entity("QuanLy.Models.RevenueReportItem", b =>
+                {
+                    b.HasOne("QuanLy.Models.RevenueReport", "RevenueReport")
+                        .WithMany("Items")
+                        .HasForeignKey("RevenueReportId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RevenueReport");
+                });
+
             modelBuilder.Entity("QuanLy.Models.Service", b =>
                 {
                     b.HasOne("QuanLy.Models.ServiceCategory", "Category")
@@ -427,6 +521,11 @@ namespace QuanLy.Migrations
             modelBuilder.Entity("QuanLy.Models.PetType", b =>
                 {
                     b.Navigation("Pets");
+                });
+
+            modelBuilder.Entity("QuanLy.Models.RevenueReport", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("QuanLy.Models.Service", b =>
